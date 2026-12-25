@@ -33,12 +33,16 @@ Visualization Manager:
     - Class: rviz_default_plugins/Odometry
       Name: Estimate
       Enabled: true
+      Covariance:
+        Value: false
       Topic:
         Value: /riva/localization/pose
       Keep: 1
     - Class: rviz_default_plugins/Odometry
       Name: Ground truth (simulator)
       Enabled: true
+      Covariance:
+        Value: false
       Topic:
         Value: /riva/sim/ground_truth/odom
       Keep: 1
