@@ -54,6 +54,12 @@ def main(args=None) -> None:
     deadline = time.time() + 3.0
     while pub.get_subscription_count() == 0 and time.time() < deadline:
         rclpy.spin_once(node, timeout_sec=0.1)
+    if pub.get_subscription_count() == 0:
+        node.get_logger().warn("no navigation node connected to /riva/navigation/goal; publishing anyway")
+    # matching is not always complete on both sides at the same instant: give discovery a moment
+    end = time.time() + 1.0
+    while time.time() < end:
+        rclpy.spin_once(node, timeout_sec=0.1)
     pub.publish(msg)
     rclpy.spin_once(node, timeout_sec=0.3)
     node.get_logger().info(f"sent {ns.type} goal with {len(msg.waypoints)} waypoint(s)")

@@ -43,5 +43,5 @@ def generate_launch_description():
         node("riva_control", "heartbeat_node", condition=IfCondition(LaunchConfiguration("heartbeat"))),
         Node(package="rviz2", executable="rviz2", arguments=["-d", rviz_cfg],
              condition=IfCondition(LaunchConfiguration("rviz"))),
-        TimerAction(period=5.0, actions=[demo_waypoints, demo_coverage]),
+        TimerAction(period=8.0, actions=[demo_waypoints, demo_coverage]),
     ])

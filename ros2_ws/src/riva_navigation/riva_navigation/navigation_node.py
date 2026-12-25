@@ -45,6 +45,7 @@ class NavigationNode(Node):
         self.map_frame = self.declare_parameter("map_frame", "map").value
         self.nav = Navigator(self.fence, self.params)
         self.pose: NavPose | None = None
+        self.pending_goal: NavigationGoal | None = None
         self.pose_stamp = -math.inf
         self.loc_state = LocalizationStatus.STATE_INITIALIZING
         self.pos_std = math.inf
@@ -83,6 +84,8 @@ class NavigationNode(Node):
                             (c * u - s * v) if vel_ok else 0.0, (s * u + c * v) if vel_ok else 0.0,
                             True, True, self.pos_std)
         self.pose_stamp = self.now_s()
+        if self.pending_goal is not None:
+            self._apply_goal(self.pending_goal)
 
     def on_loc_status(self, msg: LocalizationStatus) -> None:
         self.loc_state = msg.state
@@ -93,8 +96,14 @@ class NavigationNode(Node):
             self.get_logger().error(f"goal in frame '{msg.header.frame_id}' rejected: use '{self.map_frame}'")
             return
         if self.pose is None:
-            self.get_logger().error("goal rejected: no pose yet")
+            # localization not ready yet (start-up): keep the latest goal and apply it on the first pose
+            self.pending_goal = msg
+            self.get_logger().warn("goal received before the first pose: queued until localization is ready")
             return
+        self._apply_goal(msg)
+
+    def _apply_goal(self, msg: NavigationGoal) -> None:
+        self.pending_goal = None
         start = (self.pose.x, self.pose.y)
         pts = [(p.x, p.y) for p in msg.waypoints]
         if msg.tolerance_m > 0:
