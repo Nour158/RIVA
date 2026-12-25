@@ -1,0 +1,38 @@
+{
+ "scenario": "control_disturbance",
+ "seed": 12,
+ "duration_s": 70.0,
+ "final_nav_state": null,
+ "final_nav_reason": null,
+ "events": [
+  [
+   20.0,
+   "yaw disturbance ON 2.4 N m (one blocked wing)"
+  ],
+  [
+   35.0,
+   "yaw disturbance OFF"
+  ]
+ ],
+ "position_rmse_m": 0.5245215601919473,
+ "position_max_err_m": 2.509983828910113,
+ "heading_rmse_deg": 0.5350089400695192,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 70.1,
+  "DEGRADED": 0.0,
+  "LOST": 0.0
+ },
+ "max_surge_m_s": 0.32117875259068096,
+ "battery_used_wh_estimate": 1.2699583525963476,
+ "min_true_boundary_margin_m": 183.25021510149,
+ "boundary_violated": false,
+ "heading_steps": [],
+ "abs_heading_error_mean_deg_auto": 2.2561823963502463,
+ "disturbance": {
+  "max_abs_err_during_deg": 11.897098190673107,
+  "mean_abs_err_last5s_of_pulse_deg": 0.6858104006791343,
+  "mean_abs_err_after_deg": 0.37413358802153984
+ },
+ "wall_time_s": 0.8
+}

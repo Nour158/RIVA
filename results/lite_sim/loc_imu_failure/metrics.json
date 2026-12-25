@@ -1,0 +1,26 @@
+{
+ "scenario": "loc_imu_failure",
+ "seed": 32,
+ "duration_s": 90.0,
+ "final_nav_state": "LOCALIZATION_HOLD",
+ "final_nav_reason": "localization not valid: holding",
+ "events": [],
+ "position_rmse_m": 0.569963034628862,
+ "position_max_err_m": 2.140743753437471,
+ "heading_rmse_deg": 16.696297609927544,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 40.2,
+  "DEGRADED": 0.0,
+  "LOST": 49.9
+ },
+ "max_surge_m_s": 0.35896220008908286,
+ "battery_used_wh_estimate": 1.7056976740294658,
+ "min_true_boundary_margin_m": 5.0,
+ "boundary_violated": false,
+ "time_in_nav_state_s": {
+  "NAVIGATING": 40.2,
+  "LOCALIZATION_HOLD": 49.9
+ },
+ "wall_time_s": 0.8
+}

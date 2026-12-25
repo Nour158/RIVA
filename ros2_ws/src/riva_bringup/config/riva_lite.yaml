@@ -1,0 +1,66 @@
+# Parameters for the lite-simulator bringup (sim_lite.launch.py).
+# Every value not listed here keeps the default from the Python dataclass, which is
+# documented next to the field. SIMULATION values: re-tune on the water.
+riva_sim_lite:
+  ros__parameters:
+    seed: 1
+    datum_lat: 31.2001          # illustrative datum (Alexandria); must match riva_localization
+    datum_lon: 29.9187
+    datum_alt: 0.0
+    start_x: 0.0
+    start_y: 0.0
+    start_yaw: 0.0
+    obstacles: [18.0, 0.0, 1.0]  # x, y, radius triples in the map frame
+    target: [22.0, 4.0]          # simulated floating bottle for the vision stand-in
+    mcu_watchdog_s: 0.5
+    current:
+      east: 0.0
+      north: 0.0
+
+riva_localization:
+  ros__parameters:
+    datum_lat: 31.2001
+    datum_lon: 29.9187
+    datum_alt: 0.0
+    gnss_lever_arm_x: 0.0        # the lite simulator reports base_link position directly
+    gnss_lever_arm_y: 0.0
+    publish_tf: true
+    publish_rate_hz: 20.0
+
+riva_localization_evaluator:
+  ros__parameters:
+    csv_path: ""
+
+riva_navigation:
+  ros__parameters:
+    geofence: [-5.0, -15.0, 40.0, -15.0, 40.0, 20.0, -5.0, 20.0]
+    battery_capacity_wh: 348.0
+    navigator:
+      los:
+        tolerance_m: 2.0          # realistic GNSS (2.5 m CEP): 0.5 m is only meaningful with ideal sensors
+        cruise_speed_m_s: 0.4
+        lookahead_m: 3.0
+      geofence:
+        margin_m: 2.0
+
+riva_motion_controller:
+  ros__parameters:
+    accept_cmd_vel: true
+    controller:
+      command_timeout_s: 0.5
+      heading_gains:              # SIMULATION gains (results/lite_sim/heading_gain_search.json)
+        kp: 1.2
+        ki: 0.2
+        kd: 2.0
+      mixer:
+        reversible: true          # false for a forward-only thruster/ESC
+
+riva_safety_arbiter:
+  ros__parameters:
+    arbiter:
+      auto_timeout_s: 0.5
+      manual_timeout_s: 0.5
+      heartbeat_timeout_s: 1.0
+      require_heartbeat: true
+      rise_per_s: 0.8
+      fall_per_s: 1.5

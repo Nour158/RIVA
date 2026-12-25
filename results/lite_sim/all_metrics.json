@@ -1,0 +1,527 @@
+{
+ "control_steps": {
+  "scenario": "control_steps",
+  "seed": 11,
+  "duration_s": 170.0,
+  "final_nav_state": null,
+  "final_nav_reason": null,
+  "events": [],
+  "position_rmse_m": 0.029554476195008974,
+  "position_max_err_m": 0.08868040910099603,
+  "heading_rmse_deg": 0.07015673631654902,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 170.1,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.34755677123207956,
+  "battery_used_wh_estimate": 2.9972585460408823,
+  "min_true_boundary_margin_m": 185.93811311479547,
+  "boundary_violated": false,
+  "heading_steps": [
+   {
+    "step_deg": 90.0,
+    "overshoot_deg": 2.5609548274595175,
+    "settling_time_s": 5.900000000000002,
+    "steady_state_error_deg": 0.056682048506505205,
+    "t_start": 20.0,
+    "target_deg": 90.0
+   },
+   {
+    "step_deg": -90.0,
+    "overshoot_deg": 2.603004874391947,
+    "settling_time_s": 5.899999999999999,
+    "steady_state_error_deg": 0.16420550887312907,
+    "t_start": 50.0,
+    "target_deg": 0.0
+   },
+   {
+    "step_deg": 170.0,
+    "overshoot_deg": 2.419219661595823,
+    "settling_time_s": 8.5,
+    "steady_state_error_deg": 0.14239349193117048,
+    "t_start": 80.0,
+    "target_deg": 170.0
+   },
+   {
+    "step_deg": 19.99999999999998,
+    "overshoot_deg": 2.9727180313047015,
+    "settling_time_s": 2.9000000000000057,
+    "steady_state_error_deg": 0.15922386505061495,
+    "t_start": 115.0,
+    "target_deg": -170.0
+   }
+  ],
+  "abs_heading_error_mean_deg_auto": 10.832814187777839,
+  "wall_time_s": 1.9
+ },
+ "control_disturbance": {
+  "scenario": "control_disturbance",
+  "seed": 12,
+  "duration_s": 70.0,
+  "final_nav_state": null,
+  "final_nav_reason": null,
+  "events": [
+   [
+    20.0,
+    "yaw disturbance ON 2.4 N m (one blocked wing)"
+   ],
+   [
+    35.0,
+    "yaw disturbance OFF"
+   ]
+  ],
+  "position_rmse_m": 0.5245215601919473,
+  "position_max_err_m": 2.509983828910113,
+  "heading_rmse_deg": 0.5350089400695192,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 70.1,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.32117875259068096,
+  "battery_used_wh_estimate": 1.2699583525963476,
+  "min_true_boundary_margin_m": 183.25021510149,
+  "boundary_violated": false,
+  "heading_steps": [],
+  "abs_heading_error_mean_deg_auto": 2.2561823963502463,
+  "disturbance": {
+   "max_abs_err_during_deg": 11.897098190673107,
+   "mean_abs_err_last5s_of_pulse_deg": 0.6858104006791343,
+   "mean_abs_err_after_deg": 0.37413358802153984
+  },
+  "wall_time_s": 0.8
+ },
+ "control_saturation": {
+  "scenario": "control_saturation",
+  "seed": 13,
+  "duration_s": 75.0,
+  "final_nav_state": null,
+  "final_nav_reason": null,
+  "events": [],
+  "position_rmse_m": 0.030720349664075754,
+  "position_max_err_m": 0.08374657867687449,
+  "heading_rmse_deg": 0.06153017235871676,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 75.1,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.4717211241354328,
+  "battery_used_wh_estimate": 3.324518235715061,
+  "min_true_boundary_margin_m": 188.7791556513733,
+  "boundary_violated": false,
+  "heading_steps": [
+   {
+    "step_deg": 179.0,
+    "overshoot_deg": 2.171051441758919,
+    "settling_time_s": 8.5,
+    "steady_state_error_deg": 0.15138919310573684,
+    "t_start": 15.0,
+    "target_deg": 179.0
+   }
+  ],
+  "abs_heading_error_mean_deg_auto": 13.781447385307846,
+  "wall_time_s": 0.8
+ },
+ "safety_timeouts": {
+  "scenario": "safety_timeouts",
+  "seed": 14,
+  "duration_s": 100.0,
+  "final_nav_state": null,
+  "final_nav_reason": null,
+  "events": [
+   [
+    10.0,
+    "controller stops publishing (lost command)"
+   ],
+   [
+    20.0,
+    "controller resumes"
+   ],
+   [
+    30.0,
+    "manual override ON (turn left)"
+   ],
+   [
+    40.0,
+    "manual override OFF"
+   ],
+   [
+    50.0,
+    "software E-stop"
+   ],
+   [
+    55.0,
+    "E-stop reset: auto source is still commanding motion"
+   ],
+   [
+    55.0,
+    "E-stop reset attempt while auto still commands"
+   ],
+   [
+    60.0,
+    "controller idle for reset"
+   ],
+   [
+    61.0,
+    "E-stop reset: E-stop reset"
+   ],
+   [
+    61.0,
+    "E-stop reset attempt with inputs stale"
+   ],
+   [
+    62.0,
+    "controller resumes"
+   ],
+   [
+    75.0,
+    "supervisor heartbeat stops"
+   ]
+  ],
+  "position_rmse_m": 0.03284024463689641,
+  "position_max_err_m": 0.16606725653504043,
+  "heading_rmse_deg": 0.07232400375898701,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 100.1,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.36457523355033794,
+  "battery_used_wh_estimate": 1.7344315954202898,
+  "min_true_boundary_margin_m": 189.95362908109928,
+  "boundary_violated": false,
+  "heading_steps": [],
+  "abs_heading_error_mean_deg_auto": 26.925483792946107,
+  "safety_checks": {
+   "lost_command_to_neutral_s": 0.5,
+   "manual_takes_over_s": 0.0,
+   "estop_to_neutral_s": 0.0,
+   "estop_still_latched_at_58s": true,
+   "auto_resumed_after_reset_s": 0.0,
+   "heartbeat_loss_to_neutral_s": 1.0,
+   "note": "resolution is the 0.1 s log period; the timeout itself is 0.5 s (command) / 1.0 s (heartbeat)"
+  },
+  "wall_time_s": 1.1
+ },
+ "nav_waypoints_ideal": {
+  "scenario": "nav_waypoints_ideal",
+  "seed": 21,
+  "duration_s": 237.4,
+  "final_nav_state": "COMPLETED",
+  "final_nav_reason": "all waypoints reached",
+  "events": [],
+  "position_rmse_m": 0.03132423345198599,
+  "position_max_err_m": 0.12283784444343308,
+  "heading_rmse_deg": 0.06899188208905067,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 237.5,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.3581873201332168,
+  "battery_used_wh_estimate": 6.363433254927941,
+  "min_true_boundary_margin_m": 5.0,
+  "boundary_violated": false,
+  "closest_true_approach_m": [
+   0.01725363858763716,
+   0.07506773556095267,
+   0.11032430158632481,
+   0.04997020998997217,
+   0.2550170043477593
+  ],
+  "tolerance_m": 0.5,
+  "waypoints_within_tolerance_truth": 5,
+  "time_in_nav_state_s": {
+   "NAVIGATING": 227.4,
+   "COMPLETED": 10.1
+  },
+  "wall_time_s": 2.8
+ },
+ "nav_waypoints_realistic_gnss": {
+  "scenario": "nav_waypoints_realistic_gnss",
+  "seed": 21,
+  "duration_s": 207.9,
+  "final_nav_state": "COMPLETED",
+  "final_nav_reason": "all waypoints reached",
+  "events": [],
+  "position_rmse_m": 0.717658512542398,
+  "position_max_err_m": 5.259671013140334,
+  "heading_rmse_deg": 1.225237952546827,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 208.0,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.35079979710190273,
+  "battery_used_wh_estimate": 5.746111895329932,
+  "min_true_boundary_margin_m": 5.0,
+  "boundary_violated": false,
+  "closest_true_approach_m": [
+   0.43116309104046024,
+   0.8776113316601625,
+   0.6424236405284158,
+   1.0783571729831896,
+   1.633023806428825
+  ],
+  "tolerance_m": 2.0,
+  "waypoints_within_tolerance_truth": 5,
+  "time_in_nav_state_s": {
+   "NAVIGATING": 197.9,
+   "COMPLETED": 10.1
+  },
+  "wall_time_s": 2.6
+ },
+ "nav_coverage": {
+  "scenario": "nav_coverage",
+  "seed": 22,
+  "duration_s": 365.90000000000003,
+  "final_nav_state": "COMPLETED",
+  "final_nav_reason": "all waypoints reached",
+  "events": [],
+  "position_rmse_m": 0.031192054587614846,
+  "position_max_err_m": 0.10109929259407675,
+  "heading_rmse_deg": 0.06590865315122824,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 366.0,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.40070729531317373,
+  "battery_used_wh_estimate": 10.088595829677786,
+  "min_true_boundary_margin_m": 3.0,
+  "boundary_violated": false,
+  "time_in_nav_state_s": {
+   "COVERAGE": 355.9,
+   "COMPLETED": 10.1
+  },
+  "wall_time_s": 4.6
+ },
+ "nav_geofence": {
+  "scenario": "nav_geofence",
+  "seed": 23,
+  "duration_s": 220.0,
+  "final_nav_state": "GEOFENCE_STOP",
+  "final_nav_reason": "drifting toward the boundary (-1.5 m): keep-in",
+  "events": [
+   [
+    0.0,
+    "goal with a point outside the fence accepted=False: 1 waypoint(s) outside the geofence margin"
+   ]
+  ],
+  "position_rmse_m": 0.10163507422435716,
+  "position_max_err_m": 0.6940303210542421,
+  "heading_rmse_deg": 1.2988197956023917,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 220.1,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.47071245900425324,
+  "battery_used_wh_estimate": 4.71657342868923,
+  "min_true_boundary_margin_m": -1.6011123287781857,
+  "boundary_violated": true,
+  "time_in_nav_state_s": {
+   "IDLE": 4.1,
+   "NAVIGATING": 132.2,
+   "GEOFENCE_STOP": 74.5,
+   "COMPLETED": 9.3
+  },
+  "wall_time_s": 2.6
+ },
+ "nav_obstacle": {
+  "scenario": "nav_obstacle",
+  "seed": 24,
+  "duration_s": 180.1,
+  "final_nav_state": "COMPLETED",
+  "final_nav_reason": "all waypoints reached",
+  "events": [],
+  "position_rmse_m": 0.031391463913832254,
+  "position_max_err_m": 0.07597343937928114,
+  "heading_rmse_deg": 0.062043584286780015,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 180.2,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.35369559692621905,
+  "battery_used_wh_estimate": 3.429083388041761,
+  "min_true_boundary_margin_m": 5.0,
+  "boundary_violated": false,
+  "min_clearance_to_obstacle_surface_m": 1.5989223176368261,
+  "replans": 1,
+  "time_in_nav_state_s": {
+   "NAVIGATING": 160.1,
+   "HOLD_OBSTACLE": 10.0,
+   "COMPLETED": 10.1
+  },
+  "wall_time_s": 2.6
+ },
+ "nav_return_home_ok": {
+  "scenario": "nav_return_home_ok",
+  "seed": 25,
+  "duration_s": 191.1,
+  "final_nav_state": "COMPLETED",
+  "final_nav_reason": "home reached",
+  "events": [
+   [
+    90.0,
+    "return-to-home accepted=True: returning home (31.9 m, needs ~11 Wh)"
+   ],
+   [
+    90.0,
+    "return-to-home requested"
+   ]
+  ],
+  "position_rmse_m": 1.3982886551629283,
+  "position_max_err_m": 4.951279638383067,
+  "heading_rmse_deg": 1.4724115498763013,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 191.2,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.350753718012259,
+  "battery_used_wh_estimate": 5.273974607791843,
+  "min_true_boundary_margin_m": 5.0,
+  "boundary_violated": false,
+  "time_in_nav_state_s": {
+   "NAVIGATING": 90.0,
+   "RETURN_HOME": 91.1,
+   "COMPLETED": 10.1
+  },
+  "wall_time_s": 3.6
+ },
+ "nav_return_home_low_battery": {
+  "scenario": "nav_return_home_low_battery",
+  "seed": 25,
+  "duration_s": 260.0,
+  "final_nav_state": "REJECTED",
+  "final_nav_reason": "return-to-home rejected: insufficient energy: need 10.6 Wh + 30 Wh reserve, have 12.4 Wh",
+  "events": [
+   [
+    90.0,
+    "return-to-home accepted=False: return-to-home rejected: insufficient energy: need 10.6 Wh + 30 Wh reserve, have 12.4 Wh"
+   ],
+   [
+    90.0,
+    "return-to-home requested"
+   ]
+  ],
+  "position_rmse_m": 1.3705887100936163,
+  "position_max_err_m": 4.951279638383067,
+  "heading_rmse_deg": 1.3675716517887266,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 260.1,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.350753718012259,
+  "battery_used_wh_estimate": 4.4656871383318215,
+  "min_true_boundary_margin_m": 5.0,
+  "boundary_violated": false,
+  "time_in_nav_state_s": {
+   "NAVIGATING": 90.0,
+   "REJECTED": 170.1
+  },
+  "wall_time_s": 4.4
+ },
+ "nav_target_approach": {
+  "scenario": "nav_target_approach",
+  "seed": 26,
+  "duration_s": 153.70000000000002,
+  "final_nav_state": "COMPLETED",
+  "final_nav_reason": "all waypoints reached",
+  "events": [
+   [
+    26.0,
+    "vision target detected: approach"
+   ]
+  ],
+  "position_rmse_m": 0.030645591492604023,
+  "position_max_err_m": 0.09714772827550425,
+  "heading_rmse_deg": 0.055990516325107056,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 153.8,
+   "DEGRADED": 0.0,
+   "LOST": 0.0
+  },
+  "max_surge_m_s": 0.35071466180098554,
+  "battery_used_wh_estimate": 3.6171031982173645,
+  "min_true_boundary_margin_m": 5.0,
+  "boundary_violated": false,
+  "closest_approach_to_target_m": 3.740645299603671,
+  "time_in_nav_state_s": {
+   "NAVIGATING": 115.6,
+   "APPROACH_TARGET": 20.0,
+   "TARGET_LOST": 8.1,
+   "COMPLETED": 10.1
+  },
+  "wall_time_s": 1.8
+ },
+ "loc_gnss_dropout": {
+  "scenario": "loc_gnss_dropout",
+  "seed": 31,
+  "duration_s": 200.0,
+  "final_nav_state": "NAVIGATING",
+  "final_nav_reason": "to waypoint 5/5",
+  "events": [],
+  "position_rmse_m": 2.554258173833074,
+  "position_max_err_m": 11.466824029820735,
+  "heading_rmse_deg": 1.397912276114028,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 171.0,
+   "DEGRADED": 19.3,
+   "LOST": 9.8
+  },
+  "max_surge_m_s": 0.3558093531762922,
+  "battery_used_wh_estimate": 5.295364915734069,
+  "min_true_boundary_margin_m": 5.0,
+  "boundary_violated": false,
+  "time_in_nav_state_s": {
+   "NAVIGATING": 190.3,
+   "LOCALIZATION_HOLD": 9.8
+  },
+  "wall_time_s": 2.3
+ },
+ "loc_imu_failure": {
+  "scenario": "loc_imu_failure",
+  "seed": 32,
+  "duration_s": 90.0,
+  "final_nav_state": "LOCALIZATION_HOLD",
+  "final_nav_reason": "localization not valid: holding",
+  "events": [],
+  "position_rmse_m": 0.569963034628862,
+  "position_max_err_m": 2.140743753437471,
+  "heading_rmse_deg": 16.696297609927544,
+  "time_in_loc_state_s": {
+   "INIT": 0.0,
+   "OK": 40.2,
+   "DEGRADED": 0.0,
+   "LOST": 49.9
+  },
+  "max_surge_m_s": 0.35896220008908286,
+  "battery_used_wh_estimate": 1.7056976740294658,
+  "min_true_boundary_margin_m": 5.0,
+  "boundary_violated": false,
+  "time_in_nav_state_s": {
+   "NAVIGATING": 40.2,
+   "LOCALIZATION_HOLD": 49.9
+  },
+  "wall_time_s": 0.8
+ }
+}

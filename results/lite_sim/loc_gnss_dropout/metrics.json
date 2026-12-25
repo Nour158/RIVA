@@ -1,0 +1,26 @@
+{
+ "scenario": "loc_gnss_dropout",
+ "seed": 31,
+ "duration_s": 200.0,
+ "final_nav_state": "NAVIGATING",
+ "final_nav_reason": "to waypoint 5/5",
+ "events": [],
+ "position_rmse_m": 2.554258173833074,
+ "position_max_err_m": 11.466824029820735,
+ "heading_rmse_deg": 1.397912276114028,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 171.0,
+  "DEGRADED": 19.3,
+  "LOST": 9.8
+ },
+ "max_surge_m_s": 0.3558093531762922,
+ "battery_used_wh_estimate": 5.295364915734069,
+ "min_true_boundary_margin_m": 5.0,
+ "boundary_violated": false,
+ "time_in_nav_state_s": {
+  "NAVIGATING": 190.3,
+  "LOCALIZATION_HOLD": 9.8
+ },
+ "wall_time_s": 2.3
+}

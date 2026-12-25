@@ -1,0 +1,50 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid (5 m)
+      Enabled: true
+      Cell Size: 5
+      Plane Cell Count: 20
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Marker Scale: 2
+    - Class: rviz_default_plugins/Path
+      Name: Estimated trajectory
+      Enabled: true
+      Topic:
+        Value: /riva/localization/path
+      Color: 0; 170; 255
+    - Class: rviz_default_plugins/Path
+      Name: Active plan
+      Enabled: true
+      Topic:
+        Value: /riva/navigation/plan
+      Color: 255; 170; 0
+    - Class: rviz_default_plugins/MarkerArray
+      Name: Geofence and waypoints
+      Enabled: true
+      Topic:
+        Value: /riva/navigation/markers
+    - Class: rviz_default_plugins/Odometry
+      Name: Estimate
+      Enabled: true
+      Topic:
+        Value: /riva/localization/pose
+      Keep: 1
+    - Class: rviz_default_plugins/Odometry
+      Name: Ground truth (simulator)
+      Enabled: true
+      Topic:
+        Value: /riva/sim/ground_truth/odom
+      Keep: 1
+  Global Options:
+    Fixed Frame: map
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Scale: 12

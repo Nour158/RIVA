@@ -1,0 +1,26 @@
+{
+ "scenario": "nav_coverage",
+ "seed": 22,
+ "duration_s": 365.90000000000003,
+ "final_nav_state": "COMPLETED",
+ "final_nav_reason": "all waypoints reached",
+ "events": [],
+ "position_rmse_m": 0.031192054587614846,
+ "position_max_err_m": 0.10109929259407675,
+ "heading_rmse_deg": 0.06590865315122824,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 366.0,
+  "DEGRADED": 0.0,
+  "LOST": 0.0
+ },
+ "max_surge_m_s": 0.40070729531317373,
+ "battery_used_wh_estimate": 10.088595829677786,
+ "min_true_boundary_margin_m": 3.0,
+ "boundary_violated": false,
+ "time_in_nav_state_s": {
+  "COVERAGE": 355.9,
+  "COMPLETED": 10.1
+ },
+ "wall_time_s": 4.6
+}

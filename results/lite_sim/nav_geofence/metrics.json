@@ -1,0 +1,33 @@
+{
+ "scenario": "nav_geofence",
+ "seed": 23,
+ "duration_s": 220.0,
+ "final_nav_state": "IDLE",
+ "final_nav_reason": "back inside the keep-in margin",
+ "events": [
+  [
+   0.0,
+   "goal with a point outside the fence accepted=False: 1 waypoint(s) outside the geofence margin"
+  ]
+ ],
+ "position_rmse_m": 0.10166795154702976,
+ "position_max_err_m": 0.6940303210542421,
+ "heading_rmse_deg": 1.29888491705043,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 220.1,
+  "DEGRADED": 0.0,
+  "LOST": 0.0
+ },
+ "max_surge_m_s": 0.47071245900425324,
+ "battery_used_wh_estimate": 5.010419920308607,
+ "min_true_boundary_margin_m": 0.8527454372592729,
+ "boundary_violated": false,
+ "time_in_nav_state_s": {
+  "IDLE": 57.1,
+  "NAVIGATING": 132.2,
+  "GEOFENCE_STOP": 21.5,
+  "COMPLETED": 9.3
+ },
+ "wall_time_s": 2.8
+}

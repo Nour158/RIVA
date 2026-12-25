@@ -1,0 +1,302 @@
+{
+ "note": "lite simulator, estimated hydrodynamics; SIMULATION gains only",
+ "best": {
+  "kp": 1.2,
+  "ki": 0.0,
+  "kd": 2.0,
+  "cost": 12.48,
+  "overshoot_deg": 0.8,
+  "settling_s": 5.8,
+  "worst_ss_err_deg": 0.18
+ },
+ "all": [
+  {
+   "kp": 1.2,
+   "ki": 0.0,
+   "kd": 2.0,
+   "cost": 12.48,
+   "overshoot_deg": 0.8,
+   "settling_s": 5.8,
+   "worst_ss_err_deg": 0.18
+  },
+  {
+   "kp": 0.9,
+   "ki": 0.0,
+   "kd": 1.5,
+   "cost": 14.09,
+   "overshoot_deg": 2.4,
+   "settling_s": 5.9,
+   "worst_ss_err_deg": 0.19
+  },
+  {
+   "kp": 0.9,
+   "ki": 0.0,
+   "kd": 2.0,
+   "cost": 14.23,
+   "overshoot_deg": 0.3,
+   "settling_s": 7.0,
+   "worst_ss_err_deg": 0.2
+  },
+  {
+   "kp": 0.7,
+   "ki": 0.0,
+   "kd": 1.5,
+   "cost": 14.56,
+   "overshoot_deg": 1.0,
+   "settling_s": 6.8,
+   "worst_ss_err_deg": 0.21
+  },
+  {
+   "kp": 0.5,
+   "ki": 0.0,
+   "kd": 1.0,
+   "cost": 16.9,
+   "overshoot_deg": 3.4,
+   "settling_s": 6.7,
+   "worst_ss_err_deg": 0.23
+  },
+  {
+   "kp": 0.7,
+   "ki": 0.0,
+   "kd": 2.0,
+   "cost": 17.31,
+   "overshoot_deg": 0.3,
+   "settling_s": 8.5,
+   "worst_ss_err_deg": 0.23
+  },
+  {
+   "kp": 0.5,
+   "ki": 0.0,
+   "kd": 1.5,
+   "cost": 17.93,
+   "overshoot_deg": 0.3,
+   "settling_s": 8.8,
+   "worst_ss_err_deg": 0.25
+  },
+  {
+   "kp": 1.2,
+   "ki": 0.05,
+   "kd": 2.0,
+   "cost": 18.24,
+   "overshoot_deg": 4.8,
+   "settling_s": 6.7,
+   "worst_ss_err_deg": 1.88
+  },
+  {
+   "kp": 1.2,
+   "ki": 0.0,
+   "kd": 1.5,
+   "cost": 19.08,
+   "overshoot_deg": 4.8,
+   "settling_s": 7.1,
+   "worst_ss_err_deg": 0.17
+  },
+  {
+   "kp": 0.5,
+   "ki": 0.0,
+   "kd": 2.0,
+   "cost": 23.37,
+   "overshoot_deg": 0.2,
+   "settling_s": 11.6,
+   "worst_ss_err_deg": 0.24
+  },
+  {
+   "kp": 0.7,
+   "ki": 0.0,
+   "kd": 1.0,
+   "cost": 23.5,
+   "overshoot_deg": 6.2,
+   "settling_s": 8.7,
+   "worst_ss_err_deg": 0.18
+  },
+  {
+   "kp": 1.2,
+   "ki": 0.05,
+   "kd": 1.5,
+   "cost": 23.51,
+   "overshoot_deg": 7.5,
+   "settling_s": 8.0,
+   "worst_ss_err_deg": 1.12
+  },
+  {
+   "kp": 0.9,
+   "ki": 0.0,
+   "kd": 1.0,
+   "cost": 24.85,
+   "overshoot_deg": 8.5,
+   "settling_s": 8.2,
+   "worst_ss_err_deg": 0.21
+  },
+  {
+   "kp": 1.2,
+   "ki": 0.0,
+   "kd": 1.0,
+   "cost": 28.43,
+   "overshoot_deg": 11.5,
+   "settling_s": 8.5,
+   "worst_ss_err_deg": 0.13
+  },
+  {
+   "kp": 0.9,
+   "ki": 0.05,
+   "kd": 1.5,
+   "cost": 30.68,
+   "overshoot_deg": 8.4,
+   "settling_s": 11.1,
+   "worst_ss_err_deg": 2.02
+  },
+  {
+   "kp": 0.5,
+   "ki": 0.0,
+   "kd": 0.6,
+   "cost": 30.7,
+   "overshoot_deg": 10.6,
+   "settling_s": 10.0,
+   "worst_ss_err_deg": 0.41
+  },
+  {
+   "kp": 1.2,
+   "ki": 0.05,
+   "kd": 1.0,
+   "cost": 31.09,
+   "overshoot_deg": 13.3,
+   "settling_s": 8.9,
+   "worst_ss_err_deg": 0.71
+  },
+  {
+   "kp": 0.9,
+   "ki": 0.05,
+   "kd": 1.0,
+   "cost": 32.58,
+   "overshoot_deg": 12.5,
+   "settling_s": 10.0,
+   "worst_ss_err_deg": 1.1
+  },
+  {
+   "kp": 0.7,
+   "ki": 0.05,
+   "kd": 1.0,
+   "cost": 38.67,
+   "overshoot_deg": 14.2,
+   "settling_s": 12.3,
+   "worst_ss_err_deg": 1.59
+  },
+  {
+   "kp": 0.7,
+   "ki": 0.0,
+   "kd": 0.6,
+   "cost": 39.27,
+   "overshoot_deg": 13.6,
+   "settling_s": 12.9,
+   "worst_ss_err_deg": 0.38
+  },
+  {
+   "kp": 0.9,
+   "ki": 0.05,
+   "kd": 2.0,
+   "cost": 40.26,
+   "overshoot_deg": 7.3,
+   "settling_s": 16.5,
+   "worst_ss_err_deg": 3.12
+  },
+  {
+   "kp": 0.9,
+   "ki": 0.0,
+   "kd": 0.6,
+   "cost": 40.55,
+   "overshoot_deg": 15.8,
+   "settling_s": 12.4,
+   "worst_ss_err_deg": 0.6
+  },
+  {
+   "kp": 1.2,
+   "ki": 0.0,
+   "kd": 0.6,
+   "cost": 40.74,
+   "overshoot_deg": 17.6,
+   "settling_s": 11.6,
+   "worst_ss_err_deg": 0.48
+  },
+  {
+   "kp": 0.7,
+   "ki": 0.05,
+   "kd": 1.5,
+   "cost": 43.46,
+   "overshoot_deg": 10.7,
+   "settling_s": 16.4,
+   "worst_ss_err_deg": 2.78
+  },
+  {
+   "kp": 0.9,
+   "ki": 0.05,
+   "kd": 0.6,
+   "cost": 44.39,
+   "overshoot_deg": 18.6,
+   "settling_s": 12.9,
+   "worst_ss_err_deg": 1.05
+  },
+  {
+   "kp": 0.7,
+   "ki": 0.05,
+   "kd": 0.6,
+   "cost": 46.29,
+   "overshoot_deg": 19.1,
+   "settling_s": 13.6,
+   "worst_ss_err_deg": 0.85
+  },
+  {
+   "kp": 0.7,
+   "ki": 0.05,
+   "kd": 2.0,
+   "cost": 46.87,
+   "overshoot_deg": 8.9,
+   "settling_s": 19.0,
+   "worst_ss_err_deg": 3.53
+  },
+  {
+   "kp": 1.2,
+   "ki": 0.05,
+   "kd": 0.6,
+   "cost": 47.23,
+   "overshoot_deg": 18.8,
+   "settling_s": 14.2,
+   "worst_ss_err_deg": 0.88
+  },
+  {
+   "kp": 0.5,
+   "ki": 0.05,
+   "kd": 1.0,
+   "cost": 48.55,
+   "overshoot_deg": 16.8,
+   "settling_s": 15.9,
+   "worst_ss_err_deg": 1.54
+  },
+  {
+   "kp": 0.5,
+   "ki": 0.05,
+   "kd": 0.6,
+   "cost": 50.57,
+   "overshoot_deg": 24.0,
+   "settling_s": 13.3,
+   "worst_ss_err_deg": 1.52
+  },
+  {
+   "kp": 0.5,
+   "ki": 0.05,
+   "kd": 1.5,
+   "cost": 52.74,
+   "overshoot_deg": 12.4,
+   "settling_s": 20.2,
+   "worst_ss_err_deg": 1.88
+  },
+  {
+   "kp": 0.5,
+   "ki": 0.05,
+   "kd": 2.0,
+   "cost": 53.26,
+   "overshoot_deg": 10.8,
+   "settling_s": 21.2,
+   "worst_ss_err_deg": 3.97
+  }
+ ]
+}

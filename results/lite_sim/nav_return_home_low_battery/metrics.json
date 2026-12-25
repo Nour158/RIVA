@@ -1,0 +1,35 @@
+{
+ "scenario": "nav_return_home_low_battery",
+ "seed": 25,
+ "duration_s": 260.0,
+ "final_nav_state": "REJECTED",
+ "final_nav_reason": "return-to-home rejected: insufficient energy: need 10.6 Wh + 30 Wh reserve, have 12.4 Wh",
+ "events": [
+  [
+   90.0,
+   "return-to-home accepted=False: return-to-home rejected: insufficient energy: need 10.6 Wh + 30 Wh reserve, have 12.4 Wh"
+  ],
+  [
+   90.0,
+   "return-to-home requested"
+  ]
+ ],
+ "position_rmse_m": 1.3705887100936163,
+ "position_max_err_m": 4.951279638383067,
+ "heading_rmse_deg": 1.3675716517887266,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 260.1,
+  "DEGRADED": 0.0,
+  "LOST": 0.0
+ },
+ "max_surge_m_s": 0.350753718012259,
+ "battery_used_wh_estimate": 4.4656871383318215,
+ "min_true_boundary_margin_m": 5.0,
+ "boundary_violated": false,
+ "time_in_nav_state_s": {
+  "NAVIGATING": 90.0,
+  "REJECTED": 170.1
+ },
+ "wall_time_s": 4.4
+}
