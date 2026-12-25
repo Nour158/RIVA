@@ -254,3 +254,19 @@ The Buildboard is a separate **project-management checklist**; the robot telemet
 **AQUA V3 · Graduation Project · 2026**
 
 </div>
+
+---
+
+## Software sprint: Team A (branch `feat/riva-team-a-sprint`)
+
+The project is now named **RIVA** ("Reviving the River"); packages use the `riva_*` names of the Rev G engineering
+package instead of the `aqua_*` names planned above.
+
+| Where | What |
+|---|---|
+| `ros2_ws/src/` | `riva_description` (Rev G, unchanged), `riva_interfaces`, `riva_common`, `riva_localization` (P1), `riva_navigation` (P2), `riva_control` (P3), `riva_simulation`, `riva_bridge`, `riva_bringup` |
+| `tests/`, `experiments/`, `results/` | integration tests, scenario runner, generated plots and metrics |
+| `docs/` | interface contract, architecture, technical report, audit, limitations, validation plan, hardware checklist, demo guide, contributions, academic discussion |
+
+Quick check without ROS: `pip install -r requirements-dev.txt && python3 -m pytest` (68 tests).
+ROS 2 / Gazebo parts are written but **not yet verified**; see `ros2_ws/README.md`.

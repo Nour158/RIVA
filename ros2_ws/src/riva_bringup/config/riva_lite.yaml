@@ -13,9 +13,7 @@ riva_sim_lite:
     obstacles: [18.0, 0.0, 1.0]  # x, y, radius triples in the map frame
     target: [22.0, 4.0]          # simulated floating bottle for the vision stand-in
     mcu_watchdog_s: 0.5
-    current:
-      east: 0.0
-      north: 0.0
+    battery_wh: 348.0
 
 riva_localization:
   ros__parameters:
