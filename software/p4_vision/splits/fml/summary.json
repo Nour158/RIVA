@@ -1,0 +1,329 @@
+{
+  "status": "PROPOSAL for review; not used for training",
+  "dataset": "fml",
+  "seed": 27,
+  "target_ratios": [
+    0.737,
+    0.155,
+    0.108
+  ],
+  "holdout_date": "20241118",
+  "grouping": "recording set",
+  "partitions": {
+    "train": {
+      "images": 3866,
+      "boxes": 11016,
+      "negatives": 1314,
+      "image_share": 0.73,
+      "groups": [
+        "set1",
+        "set10",
+        "set11",
+        "set12",
+        "set13",
+        "set15",
+        "set18",
+        "set19",
+        "set2",
+        "set20",
+        "set21",
+        "set22",
+        "set23",
+        "set24",
+        "set25",
+        "set27",
+        "set3",
+        "set4",
+        "set5",
+        "set6",
+        "set7",
+        "set8"
+      ],
+      "dates": [
+        "20241006",
+        "20241007"
+      ]
+    },
+    "val": {
+      "images": 860,
+      "boxes": 2618,
+      "negatives": 328,
+      "image_share": 0.162,
+      "groups": [
+        "set14",
+        "set16",
+        "set26",
+        "set9"
+      ],
+      "dates": [
+        "20241006",
+        "20241007"
+      ]
+    },
+    "test": {
+      "images": 573,
+      "boxes": 2823,
+      "negatives": 134,
+      "image_share": 0.108,
+      "groups": [
+        "set17"
+      ],
+      "dates": [
+        "20241004",
+        "20241118"
+      ]
+    }
+  },
+  "groups": {
+    "set1": {
+      "images": 242,
+      "boxes": 782,
+      "negatives": 89,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set10": {
+      "images": 116,
+      "boxes": 204,
+      "negatives": 51,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set11": {
+      "images": 174,
+      "boxes": 460,
+      "negatives": 45,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set12": {
+      "images": 145,
+      "boxes": 251,
+      "negatives": 65,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set13": {
+      "images": 137,
+      "boxes": 566,
+      "negatives": 32,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set14": {
+      "images": 121,
+      "boxes": 588,
+      "negatives": 28,
+      "partition": "val",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set15": {
+      "images": 108,
+      "boxes": 520,
+      "negatives": 21,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set16": {
+      "images": 461,
+      "boxes": 1513,
+      "negatives": 163,
+      "partition": "val",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set17": {
+      "images": 573,
+      "boxes": 2823,
+      "negatives": 134,
+      "partition": "test",
+      "dates": [
+        "20241004",
+        "20241118"
+      ]
+    },
+    "set18": {
+      "images": 546,
+      "boxes": 1459,
+      "negatives": 189,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set19": {
+      "images": 158,
+      "boxes": 466,
+      "negatives": 51,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set2": {
+      "images": 97,
+      "boxes": 363,
+      "negatives": 23,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set20": {
+      "images": 106,
+      "boxes": 271,
+      "negatives": 48,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set21": {
+      "images": 185,
+      "boxes": 359,
+      "negatives": 89,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set22": {
+      "images": 136,
+      "boxes": 438,
+      "negatives": 42,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set23": {
+      "images": 118,
+      "boxes": 512,
+      "negatives": 24,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set24": {
+      "images": 131,
+      "boxes": 592,
+      "negatives": 32,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set25": {
+      "images": 126,
+      "boxes": 150,
+      "negatives": 79,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set26": {
+      "images": 105,
+      "boxes": 116,
+      "negatives": 65,
+      "partition": "val",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set27": {
+      "images": 116,
+      "boxes": 153,
+      "negatives": 65,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set3": {
+      "images": 97,
+      "boxes": 411,
+      "negatives": 27,
+      "partition": "train",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "set4": {
+      "images": 205,
+      "boxes": 635,
+      "negatives": 55,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set5": {
+      "images": 192,
+      "boxes": 519,
+      "negatives": 55,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set6": {
+      "images": 194,
+      "boxes": 526,
+      "negatives": 48,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set7": {
+      "images": 184,
+      "boxes": 435,
+      "negatives": 63,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set8": {
+      "images": 353,
+      "boxes": 944,
+      "negatives": 121,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    },
+    "set9": {
+      "images": 173,
+      "boxes": 401,
+      "negatives": 72,
+      "partition": "val",
+      "dates": [
+        "20241007"
+      ]
+    }
+  },
+  "leakage": {
+    "exact_duplicates_across_partitions": 0,
+    "pixel_near_pairs_across_partitions": 0,
+    "pixel_near_pairs_across_groups": 44,
+    "dhash6_pairs_across_partitions": 3247
+  }
+}

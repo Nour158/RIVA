@@ -1,0 +1,41 @@
+{
+  "split": "fml_by_date/val",
+  "scored_at": "2026-12-26T01:46:38",
+  "model": "riva_yolox_s_fml_by_date.onnx",
+  "model_sha256": "9099750673482f560a24364e599a3866c80b98785f754c5af2a551b9ecd0cba9",
+  "images": 1995,
+  "boxes": 6704,
+  "path": "OpenCV DNN, CPU",
+  "mAP50_95": 0.4647,
+  "mAP50": 0.8289,
+  "mAP75": 0.4776,
+  "AP_small": 0.2897,
+  "AP_medium": 0.5245,
+  "AP_large": 0.6872,
+  "chosen": {
+    "confidence": 0.15,
+    "nms": 0.45,
+    "detections": 6799,
+    "true_positives": 5344,
+    "false_positives": 1455,
+    "missed": 1360,
+    "precision": 0.786,
+    "recall": 0.7971,
+    "f1": 0.7915,
+    "negative_images": 690,
+    "negative_images_with_detection": 85
+  },
+  "at_p6_minimum_0.5": {
+    "confidence": 0.5,
+    "nms": 0.45,
+    "detections": 4847,
+    "true_positives": 4357,
+    "false_positives": 490,
+    "missed": 2347,
+    "precision": 0.8989,
+    "recall": 0.6499,
+    "f1": 0.7544,
+    "negative_images": 690,
+    "negative_images_with_detection": 24
+  }
+}

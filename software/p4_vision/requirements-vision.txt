@@ -1,0 +1,4 @@
+# Baseline computer vision environment (no ROS)
+# Optional Ultralytics install is subject to team licensing approval.
+opencv-python>=4.8,<5
+numpy>=1.24,<3

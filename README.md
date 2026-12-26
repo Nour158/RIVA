@@ -254,3 +254,8 @@ The Buildboard is a separate **project-management checklist**; the robot telemet
 **AQUA V3 · Graduation Project · 2026**
 
 </div>
+
+
+## Project I software
+
+- [P4 computer vision](software/p4_vision/README.md) — floating litter detection, target tracking, and recorded-input evaluation by Andrew Elkess.

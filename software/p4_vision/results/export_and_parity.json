@@ -1,0 +1,25 @@
+{
+  "checkpoint": {
+    "file": "best_ckpt.pth",
+    "sha256": "8d1a68e12bc2618e9567da98156c7f847452adb990a83f1d012d41005ad6aa80",
+    "epoch": 30,
+    "best_ap": 0.45824262710505526,
+    "curr_ap": 0.45824262710505526,
+    "model_tensors": 462,
+    "all_finite": true
+  },
+  "onnx": "riva_yolox_s_fml_by_date.onnx",
+  "onnx_sha256": "9099750673482f560a24364e599a3866c80b98785f754c5af2a551b9ecd0cba9",
+  "torch": "2.14.1",
+  "opencv": "4.14.0",
+  "parity": {
+    "validation_images": 100,
+    "max_raw_output_difference": 7.385015487670898e-05,
+    "raw_tolerance": 0.01,
+    "detections_compared_at_conf_0.25": 260,
+    "images_with_different_count": 0,
+    "max_box_difference_px": 0.000171661376953125,
+    "max_score_difference": 3.606081008911133e-06,
+    "passed": true
+  }
+}

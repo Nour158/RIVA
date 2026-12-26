@@ -1,0 +1,87 @@
+{
+  "status": "PROPOSAL for review; not used for training",
+  "dataset": "fml",
+  "seed": 27,
+  "target_ratios": [
+    0.515,
+    0.377,
+    0.108
+  ],
+  "holdout_date": "20241118",
+  "grouping": "recording date",
+  "partitions": {
+    "train": {
+      "images": 2731,
+      "boxes": 6930,
+      "negatives": 952,
+      "image_share": 0.515,
+      "groups": [
+        "date20241007"
+      ],
+      "dates": [
+        "20241007"
+      ]
+    },
+    "val": {
+      "images": 1995,
+      "boxes": 6704,
+      "negatives": 690,
+      "image_share": 0.376,
+      "groups": [
+        "date20241006"
+      ],
+      "dates": [
+        "20241006"
+      ]
+    },
+    "test": {
+      "images": 573,
+      "boxes": 2823,
+      "negatives": 134,
+      "image_share": 0.108,
+      "groups": [
+        "date20241004"
+      ],
+      "dates": [
+        "20241004",
+        "20241118"
+      ]
+    }
+  },
+  "groups": {
+    "date20241004": {
+      "images": 573,
+      "boxes": 2823,
+      "negatives": 134,
+      "partition": "test",
+      "dates": [
+        "20241004",
+        "20241118"
+      ]
+    },
+    "date20241006": {
+      "images": 1995,
+      "boxes": 6704,
+      "negatives": 690,
+      "partition": "val",
+      "dates": [
+        "20241006"
+      ]
+    },
+    "date20241007": {
+      "images": 2731,
+      "boxes": 6930,
+      "negatives": 952,
+      "partition": "train",
+      "dates": [
+        "20241007"
+      ]
+    }
+  },
+  "leakage": {
+    "exact_duplicates_across_partitions": 0,
+    "pixel_near_pairs_across_partitions": 0,
+    "pixel_near_pairs_across_groups": 0,
+    "dhash6_pairs_across_partitions": 874
+  }
+}

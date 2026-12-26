@@ -1,0 +1,84 @@
+{
+  "split": "fml_by_date/test",
+  "scored_at": "2026-12-26T01:47:48",
+  "model": "riva_yolox_s_fml_by_date.onnx",
+  "model_sha256": "9099750673482f560a24364e599a3866c80b98785f754c5af2a551b9ecd0cba9",
+  "images": 573,
+  "boxes": 2823,
+  "path": "OpenCV DNN, CPU",
+  "mAP50_95": 0.538,
+  "mAP50": 0.8813,
+  "mAP75": 0.5902,
+  "AP_small": 0.3595,
+  "AP_medium": 0.5854,
+  "AP_large": 0.6792,
+  "frozen": {
+    "model": "riva_yolox_s_fml_by_date.onnx",
+    "model_sha256": "9099750673482f560a24364e599a3866c80b98785f754c5af2a551b9ecd0cba9",
+    "classes": [
+      "litter"
+    ],
+    "channels": "bgr",
+    "confidence": 0.15,
+    "nms": 0.45,
+    "selected_on": "fml_by_date validation split only",
+    "frozen_at": "2026-12-26T01:46:38",
+    "rule": "max F1 at IoU 0.5; tie to higher confidence"
+  },
+  "at_frozen_threshold": {
+    "confidence": 0.15,
+    "nms": 0.45,
+    "detections": 2597,
+    "true_positives": 2349,
+    "false_positives": 248,
+    "missed": 474,
+    "precision": 0.9045,
+    "recall": 0.8321,
+    "f1": 0.8668,
+    "negative_images": 134,
+    "negative_images_with_detection": 5
+  },
+  "at_p6_minimum_0.5": {
+    "confidence": 0.5,
+    "nms": 0.45,
+    "detections": 2161,
+    "true_positives": 2076,
+    "false_positives": 85,
+    "missed": 747,
+    "precision": 0.9607,
+    "recall": 0.7354,
+    "f1": 0.8331,
+    "negative_images": 134,
+    "negative_images_with_detection": 0
+  },
+  "by_recording_date": {
+    "20241004": {
+      "images": 354,
+      "confidence": 0.15,
+      "nms": 0.45,
+      "detections": 1426,
+      "true_positives": 1285,
+      "false_positives": 141,
+      "missed": 286,
+      "precision": 0.9011,
+      "recall": 0.818,
+      "f1": 0.8575,
+      "negative_images": 103,
+      "negative_images_with_detection": 3
+    },
+    "20241118": {
+      "images": 219,
+      "confidence": 0.15,
+      "nms": 0.45,
+      "detections": 1171,
+      "true_positives": 1064,
+      "false_positives": 107,
+      "missed": 188,
+      "precision": 0.9086,
+      "recall": 0.8498,
+      "f1": 0.8783,
+      "negative_images": 31,
+      "negative_images_with_detection": 2
+    }
+  }
+}

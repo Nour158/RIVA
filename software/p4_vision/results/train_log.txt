@@ -1,0 +1,1504 @@
+2026-12-25 20:07:51.337 +00:00 | INFO     | yolox.core.trainer:before_train:132 - args: Namespace(experiment_name='riva_yolox_s_fml_by_date', name=None, dist_backend='nccl', dist_url=None, batch_size=16, devices=1, exp_file='/content/riva_full_exp.py', resume=False, ckpt='/content/yolox_s.pth', start_epoch=None, num_machines=1, machine_rank=0, fp16=True, cache=None, occupy=False, logger='tensorboard', opts=[])
+2026-12-25 20:07:51.340 +00:00 | INFO     | yolox.core.trainer:before_train:133 - exp value:
+╒═══════════════════╤═══════════════════════════════════════╕
+│ keys              │ values                                │
+╞═══════════════════╪═══════════════════════════════════════╡
+│ seed              │ 27                                    │
+├───────────────────┼───────────────────────────────────────┤
+│ output_dir        │ '/content/drive/MyDrive/riva_p4_runs' │
+├───────────────────┼───────────────────────────────────────┤
+│ print_interval    │ 20                                    │
+├───────────────────┼───────────────────────────────────────┤
+│ eval_interval     │ 5                                     │
+├───────────────────┼───────────────────────────────────────┤
+│ dataset           │ None                                  │
+├───────────────────┼───────────────────────────────────────┤
+│ num_classes       │ 1                                     │
+├───────────────────┼───────────────────────────────────────┤
+│ depth             │ 0.33                                  │
+├───────────────────┼───────────────────────────────────────┤
+│ width             │ 0.5                                   │
+├───────────────────┼───────────────────────────────────────┤
+│ act               │ 'silu'                                │
+├───────────────────┼───────────────────────────────────────┤
+│ data_num_workers  │ 2                                     │
+├───────────────────┼───────────────────────────────────────┤
+│ input_size        │ (640, 640)                            │
+├───────────────────┼───────────────────────────────────────┤
+│ multiscale_range  │ 5                                     │
+├───────────────────┼───────────────────────────────────────┤
+│ data_dir          │ '/content/coco_fml_by_date'           │
+├───────────────────┼───────────────────────────────────────┤
+│ train_ann         │ 'instances_train2017.json'            │
+├───────────────────┼───────────────────────────────────────┤
+│ val_ann           │ 'instances_val2017.json'              │
+├───────────────────┼───────────────────────────────────────┤
+│ test_ann          │ 'instances_test2017.json'             │
+├───────────────────┼───────────────────────────────────────┤
+│ mosaic_prob       │ 1.0                                   │
+├───────────────────┼───────────────────────────────────────┤
+│ mixup_prob        │ 1.0                                   │
+├───────────────────┼───────────────────────────────────────┤
+│ hsv_prob          │ 1.0                                   │
+├───────────────────┼───────────────────────────────────────┤
+│ flip_prob         │ 0.5                                   │
+├───────────────────┼───────────────────────────────────────┤
+│ degrees           │ 10.0                                  │
+├───────────────────┼───────────────────────────────────────┤
+│ translate         │ 0.1                                   │
+├───────────────────┼───────────────────────────────────────┤
+│ mosaic_scale      │ (0.1, 2)                              │
+├───────────────────┼───────────────────────────────────────┤
+│ enable_mixup      │ True                                  │
+├───────────────────┼───────────────────────────────────────┤
+│ mixup_scale       │ (0.5, 1.5)                            │
+├───────────────────┼───────────────────────────────────────┤
+│ shear             │ 2.0                                   │
+├───────────────────┼───────────────────────────────────────┤
+│ warmup_epochs     │ 3                                     │
+├───────────────────┼───────────────────────────────────────┤
+│ max_epoch         │ 40                                    │
+├───────────────────┼───────────────────────────────────────┤
+│ warmup_lr         │ 0                                     │
+├───────────────────┼───────────────────────────────────────┤
+│ min_lr_ratio      │ 0.05                                  │
+├───────────────────┼───────────────────────────────────────┤
+│ basic_lr_per_img  │ 0.00015625                            │
+├───────────────────┼───────────────────────────────────────┤
+│ scheduler         │ 'yoloxwarmcos'                        │
+├───────────────────┼───────────────────────────────────────┤
+│ no_aug_epochs     │ 10                                    │
+├───────────────────┼───────────────────────────────────────┤
+│ ema               │ True                                  │
+├───────────────────┼───────────────────────────────────────┤
+│ weight_decay      │ 0.0005                                │
+├───────────────────┼───────────────────────────────────────┤
+│ momentum          │ 0.9                                   │
+├───────────────────┼───────────────────────────────────────┤
+│ save_history_ckpt │ True                                  │
+├───────────────────┼───────────────────────────────────────┤
+│ exp_name          │ 'riva_yolox_s_fml_by_date'            │
+├───────────────────┼───────────────────────────────────────┤
+│ test_size         │ (640, 640)                            │
+├───────────────────┼───────────────────────────────────────┤
+│ test_conf         │ 0.01                                  │
+├───────────────────┼───────────────────────────────────────┤
+│ nmsthre           │ 0.65                                  │
+╘═══════════════════╧═══════════════════════════════════════╛
+2026-12-25 20:07:51.837 +00:00 | INFO     | yolox.core.trainer:before_train:138 - Model Summary: Params: 8.94M, Gflops: 26.76
+2026-12-25 20:07:51.866 +00:00 | INFO     | yolox.core.trainer:resume_train:338 - loading checkpoint for fine tuning
+2026-12-25 20:07:52.068 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.0.weight in checkpoint is torch.Size([80, 128, 1, 1]), while shape of head.cls_preds.0.weight in model is torch.Size([1, 128, 1, 1]).
+2026-12-25 20:07:52.069 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.0.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.0.bias in model is torch.Size([1]).
+2026-12-25 20:07:52.070 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.1.weight in checkpoint is torch.Size([80, 128, 1, 1]), while shape of head.cls_preds.1.weight in model is torch.Size([1, 128, 1, 1]).
+2026-12-25 20:07:52.071 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.1.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.1.bias in model is torch.Size([1]).
+2026-12-25 20:07:52.072 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.2.weight in checkpoint is torch.Size([80, 128, 1, 1]), while shape of head.cls_preds.2.weight in model is torch.Size([1, 128, 1, 1]).
+2026-12-25 20:07:52.073 +00:00 | WARNING  | yolox.utils.checkpoint:load_ckpt:24 - Shape of head.cls_preds.2.bias in checkpoint is torch.Size([80]), while shape of head.cls_preds.2.bias in model is torch.Size([1]).
+2026-12-25 20:07:52.086 +00:00 | INFO     | yolox.data.datasets.coco:__init__:63 - loading annotations into memory...
+2026-12-25 20:07:52.109 +00:00 | INFO     | yolox.data.datasets.coco:__init__:63 - Done (t=0.02s)
+2026-12-25 20:07:52.109 +00:00 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-12-25 20:07:52.114 +00:00 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-12-25 20:07:52.360 +00:00 | INFO     | yolox.core.trainer:before_train:157 - init prefetcher, this might take one minute or less...
+2026-12-25 20:07:55.616 +00:00 | INFO     | yolox.data.datasets.coco:__init__:63 - loading annotations into memory...
+2026-12-25 20:07:55.711 +00:00 | INFO     | yolox.data.datasets.coco:__init__:63 - Done (t=0.09s)
+2026-12-25 20:07:55.711 +00:00 | INFO     | pycocotools.coco:__init__:86 - creating index...
+2026-12-25 20:07:55.722 +00:00 | INFO     | pycocotools.coco:__init__:86 - index created!
+2026-12-25 20:07:56.890 +00:00 | INFO     | yolox.core.trainer:before_train:196 - Training start...
+2026-12-25 20:07:56.909 +00:00 | INFO     | yolox.core.trainer:before_train:197 -
+YOLOX(
+  (backbone): YOLOPAFPN(
+    (backbone): CSPDarknet(
+      (stem): Focus(
+        (conv): BaseConv(
+          (conv): Conv2d(12, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(32, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+      (dark2): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(32, 64, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(32, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(64, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(32, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(32, 32, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(32, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(32, 32, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(32, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark3): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(64, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(128, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (2): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark4): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(128, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (1): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+            (2): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+      (dark5): Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(256, 512, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(512, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): SPPBottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): ModuleList(
+            (0): MaxPool2d(kernel_size=5, stride=1, padding=2, dilation=1, ceil_mode=False)
+            (1): MaxPool2d(kernel_size=9, stride=1, padding=4, dilation=1, ceil_mode=False)
+            (2): MaxPool2d(kernel_size=13, stride=1, padding=6, dilation=1, ceil_mode=False)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(1024, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(512, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+        (2): CSPLayer(
+          (conv1): BaseConv(
+            (conv): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv3): BaseConv(
+            (conv): Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(512, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (m): Sequential(
+            (0): Bottleneck(
+              (conv1): BaseConv(
+                (conv): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+                (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+              (conv2): BaseConv(
+                (conv): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+                (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+                (act): SiLU(inplace=True)
+              )
+            )
+          )
+        )
+      )
+    )
+    (upsample): Upsample(scale_factor=2.0, mode='nearest')
+    (lateral_conv0): BaseConv(
+      (conv): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_p4): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (reduce_conv1): BaseConv(
+      (conv): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+      (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_p3): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(256, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(64, 64, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(64, 64, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(64, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (bu_conv2): BaseConv(
+      (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_n3): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+    (bu_conv1): BaseConv(
+      (conv): Conv2d(256, 256, kernel_size=(3, 3), stride=(2, 2), padding=(1, 1), bias=False)
+      (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+      (act): SiLU(inplace=True)
+    )
+    (C3_n4): CSPLayer(
+      (conv1): BaseConv(
+        (conv): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv2): BaseConv(
+        (conv): Conv2d(512, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (conv3): BaseConv(
+        (conv): Conv2d(512, 512, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(512, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (m): Sequential(
+        (0): Bottleneck(
+          (conv1): BaseConv(
+            (conv): Conv2d(256, 256, kernel_size=(1, 1), stride=(1, 1), bias=False)
+            (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+          (conv2): BaseConv(
+            (conv): Conv2d(256, 256, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+            (bn): BatchNorm2d(256, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+            (act): SiLU(inplace=True)
+          )
+        )
+      )
+    )
+  )
+  (head): YOLOXHead(
+    (cls_convs): ModuleList(
+      (0-2): 3 x Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (reg_convs): ModuleList(
+      (0-2): 3 x Sequential(
+        (0): BaseConv(
+          (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+        (1): BaseConv(
+          (conv): Conv2d(128, 128, kernel_size=(3, 3), stride=(1, 1), padding=(1, 1), bias=False)
+          (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+          (act): SiLU(inplace=True)
+        )
+      )
+    )
+    (cls_preds): ModuleList(
+      (0-2): 3 x Conv2d(128, 1, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (reg_preds): ModuleList(
+      (0-2): 3 x Conv2d(128, 4, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (obj_preds): ModuleList(
+      (0-2): 3 x Conv2d(128, 1, kernel_size=(1, 1), stride=(1, 1))
+    )
+    (stems): ModuleList(
+      (0): BaseConv(
+        (conv): Conv2d(128, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (1): BaseConv(
+        (conv): Conv2d(256, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+      (2): BaseConv(
+        (conv): Conv2d(512, 128, kernel_size=(1, 1), stride=(1, 1), bias=False)
+        (bn): BatchNorm2d(128, eps=0.001, momentum=0.03, affine=True, bias=True, track_running_stats=True)
+        (act): SiLU(inplace=True)
+      )
+    )
+    (l1_loss): L1Loss()
+    (bcewithlog_loss): BCEWithLogitsLoss()
+    (iou_loss): IOUloss()
+  )
+)
+2026-12-25 20:07:56.914 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch1
+2026-12-25 20:08:57.928 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 1/40, iter: 20/171, gpu mem: 7450Mb, mem: 4.8Gb, iter_time: 3.049s, data_time: 0.628s, total_loss: 10.4, iou_loss: 3.3, l1_loss: 0.0, conf_loss: 5.5, cls_loss: 1.6, lr: 3.800e-06, size: 800, ETA: 5:46:34
+2026-12-25 20:09:55.888 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 1/40, iter: 40/171, gpu mem: 7450Mb, mem: 5.1Gb, iter_time: 2.896s, data_time: 0.615s, total_loss: 8.2, iou_loss: 3.0, l1_loss: 0.0, conf_loss: 4.2, cls_loss: 0.9, lr: 1.520e-05, size: 608, ETA: 5:36:54
+2026-12-25 20:10:41.489 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 1/40, iter: 60/171, gpu mem: 7450Mb, mem: 5.6Gb, iter_time: 2.278s, data_time: 0.882s, total_loss: 6.3, iou_loss: 2.9, l1_loss: 0.0, conf_loss: 2.6, cls_loss: 0.8, lr: 3.420e-05, size: 576, ETA: 5:09:45
+2026-12-25 20:11:29.431 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 1/40, iter: 80/171, gpu mem: 7450Mb, mem: 5.7Gb, iter_time: 2.395s, data_time: 0.951s, total_loss: 6.9, iou_loss: 3.0, l1_loss: 0.0, conf_loss: 3.1, cls_loss: 0.8, lr: 6.080e-05, size: 512, ETA: 4:59:05
+2026-12-25 20:12:15.594 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 1/40, iter: 100/171, gpu mem: 7450Mb, mem: 5.9Gb, iter_time: 2.306s, data_time: 0.913s, total_loss: 5.3, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 2.1, cls_loss: 0.7, lr: 9.500e-05, size: 736, ETA: 4:50:22
+2026-12-25 20:12:49.328 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 1/40, iter: 120/171, gpu mem: 7450Mb, mem: 5.9Gb, iter_time: 1.684s, data_time: 1.183s, total_loss: 5.4, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 2.1, cls_loss: 0.6, lr: 1.368e-04, size: 608, ETA: 4:32:42
+2026-12-25 20:13:34.003 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 1/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.1Gb, iter_time: 2.232s, data_time: 0.888s, total_loss: 5.2, iou_loss: 2.7, l1_loss: 0.0, conf_loss: 1.9, cls_loss: 0.6, lr: 1.862e-04, size: 672, ETA: 4:28:39
+2026-12-25 20:14:17.259 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 1/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.2Gb, iter_time: 2.161s, data_time: 0.875s, total_loss: 4.3, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 2.432e-04, size: 576, ETA: 4:24:26
+2026-12-25 20:14:35.476 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:14:36.537 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch2
+2026-12-25 20:15:10.790 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 2/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.2Gb, iter_time: 1.711s, data_time: 1.173s, total_loss: 4.8, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.8, cls_loss: 0.6, lr: 3.466e-04, size: 800, ETA: 4:10:54
+2026-12-25 20:15:59.233 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 2/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 2.420s, data_time: 0.890s, total_loss: 4.3, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 4.229e-04, size: 800, ETA: 4:11:47
+2026-12-25 20:16:32.501 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 2/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.661s, data_time: 1.124s, total_loss: 5.0, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 2.0, cls_loss: 0.6, lr: 5.069e-04, size: 768, ETA: 4:05:07
+2026-12-25 20:17:06.658 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 2/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.706s, data_time: 1.155s, total_loss: 4.6, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 5.985e-04, size: 672, ETA: 3:59:50
+2026-12-25 20:17:53.730 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 2/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 2.352s, data_time: 0.992s, total_loss: 4.1, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 6.977e-04, size: 800, ETA: 4:00:28
+2026-12-25 20:18:27.170 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 2/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.670s, data_time: 1.077s, total_loss: 4.3, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 8.044e-04, size: 640, ETA: 3:55:47
+2026-12-25 20:19:00.518 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 2/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.665s, data_time: 1.221s, total_loss: 5.0, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.8, cls_loss: 0.6, lr: 9.188e-04, size: 800, ETA: 3:51:36
+2026-12-25 20:19:34.474 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 2/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.696s, data_time: 1.118s, total_loss: 5.1, iou_loss: 2.7, l1_loss: 0.0, conf_loss: 1.8, cls_loss: 0.6, lr: 1.041e-03, size: 608, ETA: 3:48:03
+2026-12-25 20:19:52.207 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:19:53.203 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch3
+2026-12-25 20:20:28.793 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 3/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.777s, data_time: 1.254s, total_loss: 4.3, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 1.245e-03, size: 640, ETA: 3:43:25
+2026-12-25 20:21:02.482 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 3/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.683s, data_time: 1.143s, total_loss: 4.4, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 1.386e-03, size: 800, ETA: 3:40:33
+2026-12-25 20:21:34.987 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 3/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.624s, data_time: 1.093s, total_loss: 4.6, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.6, cls_loss: 0.6, lr: 1.535e-03, size: 736, ETA: 3:37:36
+2026-12-25 20:22:07.774 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 3/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.5Gb, iter_time: 1.637s, data_time: 1.160s, total_loss: 5.0, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.8, cls_loss: 0.6, lr: 1.692e-03, size: 512, ETA: 3:34:56
+2026-12-25 20:22:41.290 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 3/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.674s, data_time: 1.199s, total_loss: 4.7, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 1.856e-03, size: 608, ETA: 3:32:39
+2026-12-25 20:23:14.560 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 3/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.661s, data_time: 1.213s, total_loss: 5.5, iou_loss: 2.9, l1_loss: 0.0, conf_loss: 2.0, cls_loss: 0.6, lr: 2.028e-03, size: 800, ETA: 3:30:27
+2026-12-25 20:23:48.985 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 3/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.719s, data_time: 1.112s, total_loss: 5.3, iou_loss: 3.0, l1_loss: 0.0, conf_loss: 1.6, cls_loss: 0.6, lr: 2.207e-03, size: 512, ETA: 3:28:39
+2026-12-25 20:24:22.777 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 3/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.687s, data_time: 1.244s, total_loss: 4.5, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 2.394e-03, size: 704, ETA: 3:26:48
+2026-12-25 20:24:41.817 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:24:42.462 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch4
+2026-12-25 20:25:16.939 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 4/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.722s, data_time: 1.249s, total_loss: 4.6, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 2.500e-03, size: 736, ETA: 3:24:22
+2026-12-25 20:25:49.814 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 4/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.642s, data_time: 1.156s, total_loss: 4.5, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 2.500e-03, size: 544, ETA: 3:22:34
+2026-12-25 20:26:23.268 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 4/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.671s, data_time: 1.140s, total_loss: 5.3, iou_loss: 2.9, l1_loss: 0.0, conf_loss: 1.8, cls_loss: 0.6, lr: 2.499e-03, size: 480, ETA: 3:20:58
+2026-12-25 20:26:57.493 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 4/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.709s, data_time: 1.217s, total_loss: 4.6, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 2.498e-03, size: 544, ETA: 3:19:34
+2026-12-25 20:27:32.067 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 4/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.726s, data_time: 1.220s, total_loss: 4.1, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.5, lr: 2.497e-03, size: 768, ETA: 3:18:17
+2026-12-25 20:28:07.238 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 4/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.757s, data_time: 1.217s, total_loss: 4.2, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 2.496e-03, size: 672, ETA: 3:17:09
+2026-12-25 20:28:41.558 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 4/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.714s, data_time: 1.223s, total_loss: 3.9, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.495e-03, size: 608, ETA: 3:15:54
+2026-12-25 20:29:16.040 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 4/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.722s, data_time: 1.211s, total_loss: 4.1, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.493e-03, size: 704, ETA: 3:14:44
+2026-12-25 20:29:33.740 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:29:34.376 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch5
+2026-12-25 20:30:10.186 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 5/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.788s, data_time: 1.281s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.490e-03, size: 640, ETA: 3:12:59
+2026-12-25 20:30:44.553 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 5/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.716s, data_time: 1.230s, total_loss: 4.9, iou_loss: 2.8, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 2.488e-03, size: 608, ETA: 3:11:52
+2026-12-25 20:31:17.729 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 5/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.657s, data_time: 1.170s, total_loss: 4.4, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 2.485e-03, size: 704, ETA: 3:10:37
+2026-12-25 20:31:51.052 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 5/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.664s, data_time: 1.123s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.483e-03, size: 736, ETA: 3:09:26
+2026-12-25 20:32:24.890 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 5/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.690s, data_time: 1.181s, total_loss: 4.1, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.480e-03, size: 736, ETA: 3:08:21
+2026-12-25 20:32:59.387 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 5/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.723s, data_time: 1.211s, total_loss: 4.7, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 2.477e-03, size: 544, ETA: 3:07:22
+2026-12-25 20:33:34.812 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 5/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.769s, data_time: 1.261s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.474e-03, size: 704, ETA: 3:06:31
+2026-12-25 20:34:10.766 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 5/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.6Gb, iter_time: 1.795s, data_time: 1.240s, total_loss: 4.8, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.6, cls_loss: 0.6, lr: 2.470e-03, size: 512, ETA: 3:05:45
+2026-12-25 20:34:30.583 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:35:27.450 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 20:35:28.597 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 20:35:29.136 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.54s)
+2026-12-25 20:35:29.138 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 20:35:29.202 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 20:35:29.207 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 20:35:29.209 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 20:35:34.877 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=5.67s).
+2026-12-25 20:35:34.878 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 20:35:35.700 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.82s).
+2026-12-25 20:35:35.765 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 9.38 ms, Average NMS time: 2.38 ms, Average inference time: 11.76 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.286
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.648
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.213
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.141
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.344
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.519
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.099
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.374
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.424
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.289
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.482
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.643
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 28.617 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 42.403 |
+
+2026-12-25 20:35:35.768 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:35:36.619 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:35:37.176 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch6
+2026-12-25 20:36:07.218 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 6/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.500s, data_time: 0.992s, total_loss: 4.1, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.464e-03, size: 480, ETA: 3:03:54
+2026-12-25 20:36:41.738 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 6/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.724s, data_time: 1.222s, total_loss: 4.5, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 2.460e-03, size: 640, ETA: 3:03:00
+2026-12-25 20:37:17.505 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 6/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.786s, data_time: 1.236s, total_loss: 4.3, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.456e-03, size: 512, ETA: 3:02:15
+2026-12-25 20:37:52.865 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 6/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.766s, data_time: 1.298s, total_loss: 4.1, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.451e-03, size: 608, ETA: 3:01:28
+2026-12-25 20:38:26.372 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 6/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.673s, data_time: 1.165s, total_loss: 4.1, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.447e-03, size: 512, ETA: 3:00:30
+2026-12-25 20:39:00.804 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 6/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.720s, data_time: 1.225s, total_loss: 4.1, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 2.442e-03, size: 704, ETA: 2:59:39
+2026-12-25 20:39:34.030 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 6/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.660s, data_time: 1.130s, total_loss: 4.5, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 2.437e-03, size: 608, ETA: 2:58:41
+2026-12-25 20:40:07.726 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 6/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.683s, data_time: 1.181s, total_loss: 4.4, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 2.431e-03, size: 512, ETA: 2:57:47
+2026-12-25 20:40:29.897 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:40:30.838 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch7
+2026-12-25 20:41:05.980 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 7/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.755s, data_time: 1.264s, total_loss: 3.9, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.423e-03, size: 608, ETA: 2:56:53
+2026-12-25 20:41:40.532 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 7/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.726s, data_time: 1.235s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.417e-03, size: 704, ETA: 2:56:05
+2026-12-25 20:42:14.681 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 7/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.706s, data_time: 1.152s, total_loss: 3.8, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 2.411e-03, size: 736, ETA: 2:55:15
+2026-12-25 20:42:49.400 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 7/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.734s, data_time: 1.162s, total_loss: 4.7, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.6, lr: 2.405e-03, size: 512, ETA: 2:54:29
+2026-12-25 20:43:24.304 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 7/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.743s, data_time: 1.263s, total_loss: 3.9, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.398e-03, size: 768, ETA: 2:53:44
+2026-12-25 20:43:58.111 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 7/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.689s, data_time: 1.204s, total_loss: 4.2, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.392e-03, size: 640, ETA: 2:52:54
+2026-12-25 20:44:31.590 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 7/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.672s, data_time: 1.220s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 2.385e-03, size: 608, ETA: 2:52:03
+2026-12-25 20:45:05.128 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 7/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.675s, data_time: 1.166s, total_loss: 4.1, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.378e-03, size: 512, ETA: 2:51:13
+2026-12-25 20:45:22.032 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:45:22.798 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch8
+2026-12-25 20:45:58.266 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 8/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.771s, data_time: 1.234s, total_loss: 4.5, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 2.366e-03, size: 672, ETA: 2:49:58
+2026-12-25 20:46:33.476 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 8/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.758s, data_time: 1.231s, total_loss: 4.0, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 2.359e-03, size: 704, ETA: 2:49:17
+2026-12-25 20:47:06.338 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 8/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.638s, data_time: 1.192s, total_loss: 4.5, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 2.351e-03, size: 544, ETA: 2:48:25
+2026-12-25 20:47:39.196 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 8/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.641s, data_time: 1.181s, total_loss: 4.4, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.5, cls_loss: 0.5, lr: 2.343e-03, size: 480, ETA: 2:47:34
+2026-12-25 20:48:12.432 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 8/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.660s, data_time: 1.164s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.335e-03, size: 576, ETA: 2:46:45
+2026-12-25 20:48:45.153 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 8/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.634s, data_time: 1.145s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 2.327e-03, size: 672, ETA: 2:45:55
+2026-12-25 20:49:18.359 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 8/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.657s, data_time: 1.192s, total_loss: 3.7, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 2.318e-03, size: 640, ETA: 2:45:07
+2026-12-25 20:49:50.725 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 8/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.617s, data_time: 1.152s, total_loss: 4.3, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.309e-03, size: 512, ETA: 2:44:16
+2026-12-25 20:50:10.731 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:50:11.787 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch9
+2026-12-25 20:50:46.163 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 9/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.717s, data_time: 1.262s, total_loss: 4.0, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.296e-03, size: 544, ETA: 2:43:15
+2026-12-25 20:51:18.727 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 9/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.626s, data_time: 1.174s, total_loss: 3.3, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 2.287e-03, size: 512, ETA: 2:42:25
+2026-12-25 20:51:51.247 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 9/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.625s, data_time: 1.165s, total_loss: 4.2, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.277e-03, size: 576, ETA: 2:41:37
+2026-12-25 20:52:24.095 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 9/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.641s, data_time: 1.124s, total_loss: 3.7, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 2.268e-03, size: 704, ETA: 2:40:50
+2026-12-25 20:52:56.674 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 9/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.627s, data_time: 1.068s, total_loss: 3.7, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 2.258e-03, size: 704, ETA: 2:40:02
+2026-12-25 20:53:28.839 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 9/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.606s, data_time: 1.145s, total_loss: 3.9, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 2.248e-03, size: 576, ETA: 2:39:13
+2026-12-25 20:54:01.540 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 9/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.633s, data_time: 1.108s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 2.238e-03, size: 640, ETA: 2:38:27
+2026-12-25 20:54:34.001 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 9/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.621s, data_time: 1.145s, total_loss: 4.5, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 2.228e-03, size: 480, ETA: 2:37:40
+2026-12-25 20:54:52.031 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 20:54:53.240 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch10
+2026-12-25 20:55:28.059 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 10/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.739s, data_time: 1.208s, total_loss: 4.0, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.212e-03, size: 544, ETA: 2:36:36
+2026-12-25 20:56:00.849 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 10/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.637s, data_time: 1.128s, total_loss: 3.8, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.201e-03, size: 736, ETA: 2:35:51
+2026-12-25 20:56:33.610 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 10/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.636s, data_time: 1.125s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 2.190e-03, size: 576, ETA: 2:35:07
+2026-12-25 20:57:05.559 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 10/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.595s, data_time: 1.100s, total_loss: 4.0, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.5, lr: 2.179e-03, size: 608, ETA: 2:34:19
+2026-12-25 20:57:38.217 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 10/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.631s, data_time: 1.099s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 2.168e-03, size: 576, ETA: 2:33:35
+2026-12-25 20:58:11.004 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 10/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.637s, data_time: 1.143s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.157e-03, size: 544, ETA: 2:32:51
+2026-12-25 20:58:44.041 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 10/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.650s, data_time: 1.128s, total_loss: 4.1, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 2.145e-03, size: 768, ETA: 2:32:08
+2026-12-25 20:59:16.571 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 10/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.625s, data_time: 1.166s, total_loss: 3.4, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 2.134e-03, size: 576, ETA: 2:31:24
+2026-12-25 20:59:34.952 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:00:28.995 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 21:00:29.840 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 21:00:30.095 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.25s)
+2026-12-25 21:00:30.096 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 21:00:30.126 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 21:00:30.128 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 21:00:30.129 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 21:00:36.039 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=5.91s).
+2026-12-25 21:00:36.040 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 21:00:36.678 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.64s).
+2026-12-25 21:00:36.736 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.77 ms, Average NMS time: 2.23 ms, Average inference time: 10.00 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.361
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.720
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.322
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.207
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.424
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.545
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.110
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.435
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.491
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.382
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.537
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.671
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 36.127 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 49.078 |
+
+2026-12-25 21:00:36.738 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:00:37.462 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:00:38.027 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch11
+2026-12-25 21:01:12.066 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 11/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.699s, data_time: 1.075s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.116e-03, size: 768, ETA: 2:30:22
+2026-12-25 21:01:47.135 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 11/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.751s, data_time: 1.192s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 2.104e-03, size: 768, ETA: 2:29:46
+2026-12-25 21:02:19.942 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 11/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.638s, data_time: 1.177s, total_loss: 3.8, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.6, lr: 2.091e-03, size: 576, ETA: 2:29:03
+2026-12-25 21:02:53.394 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 11/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.670s, data_time: 1.146s, total_loss: 3.9, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 2.079e-03, size: 640, ETA: 2:28:23
+2026-12-25 21:03:26.921 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 11/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.675s, data_time: 1.220s, total_loss: 4.2, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.5, lr: 2.067e-03, size: 480, ETA: 2:27:43
+2026-12-25 21:03:59.785 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 11/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.641s, data_time: 1.163s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 2.054e-03, size: 512, ETA: 2:27:01
+2026-12-25 21:04:33.752 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 11/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.696s, data_time: 1.174s, total_loss: 4.6, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 2.042e-03, size: 512, ETA: 2:26:22
+2026-12-25 21:05:08.881 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 11/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.754s, data_time: 1.250s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 2.029e-03, size: 576, ETA: 2:25:47
+2026-12-25 21:05:28.003 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:05:28.873 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch12
+2026-12-25 21:06:03.501 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 12/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.729s, data_time: 1.216s, total_loss: 4.2, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 2.009e-03, size: 544, ETA: 2:24:50
+2026-12-25 21:06:37.461 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 12/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.696s, data_time: 1.195s, total_loss: 4.0, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 1.995e-03, size: 480, ETA: 2:24:11
+2026-12-25 21:07:11.492 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 12/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.700s, data_time: 1.195s, total_loss: 3.9, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.5, lr: 1.982e-03, size: 768, ETA: 2:23:33
+2026-12-25 21:07:46.594 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 12/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.753s, data_time: 1.171s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 1.969e-03, size: 704, ETA: 2:22:58
+2026-12-25 21:08:20.662 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 12/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.701s, data_time: 1.146s, total_loss: 4.2, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 1.955e-03, size: 480, ETA: 2:22:20
+2026-12-25 21:08:53.940 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 12/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.662s, data_time: 1.212s, total_loss: 3.8, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 1.942e-03, size: 608, ETA: 2:21:40
+2026-12-25 21:09:27.381 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 12/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.670s, data_time: 1.155s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 1.928e-03, size: 576, ETA: 2:21:01
+2026-12-25 21:10:00.238 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 12/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.641s, data_time: 1.183s, total_loss: 4.2, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.6, lr: 1.914e-03, size: 736, ETA: 2:20:20
+2026-12-25 21:10:18.496 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:10:19.319 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch13
+2026-12-25 21:10:54.701 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 13/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.767s, data_time: 1.210s, total_loss: 3.7, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 1.892e-03, size: 704, ETA: 2:19:24
+2026-12-25 21:11:29.232 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 13/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.724s, data_time: 1.213s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.5, lr: 1.878e-03, size: 640, ETA: 2:18:47
+2026-12-25 21:12:02.728 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 13/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.672s, data_time: 1.113s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.864e-03, size: 736, ETA: 2:18:09
+2026-12-25 21:12:35.916 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 13/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.658s, data_time: 1.176s, total_loss: 3.3, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.849e-03, size: 672, ETA: 2:17:29
+2026-12-25 21:13:09.078 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 13/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.657s, data_time: 1.186s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.835e-03, size: 544, ETA: 2:16:50
+2026-12-25 21:13:41.498 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 13/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.619s, data_time: 1.158s, total_loss: 3.3, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.820e-03, size: 640, ETA: 2:16:09
+2026-12-25 21:14:14.202 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 13/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.634s, data_time: 1.178s, total_loss: 3.8, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 1.806e-03, size: 736, ETA: 2:15:30
+2026-12-25 21:14:46.857 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 13/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.631s, data_time: 1.138s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.791e-03, size: 640, ETA: 2:14:50
+2026-12-25 21:15:05.489 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:15:06.608 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch14
+2026-12-25 21:15:41.995 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 14/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.767s, data_time: 1.245s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 1.768e-03, size: 640, ETA: 2:13:55
+2026-12-25 21:16:14.655 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 14/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.630s, data_time: 1.153s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.753e-03, size: 576, ETA: 2:13:15
+2026-12-25 21:16:47.243 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 14/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.627s, data_time: 1.123s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.738e-03, size: 512, ETA: 2:12:35
+2026-12-25 21:17:20.425 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 14/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.657s, data_time: 1.162s, total_loss: 4.4, iou_loss: 2.5, l1_loss: 0.0, conf_loss: 1.4, cls_loss: 0.6, lr: 1.723e-03, size: 480, ETA: 2:11:57
+2026-12-25 21:17:54.509 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 14/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.702s, data_time: 1.186s, total_loss: 3.8, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.708e-03, size: 544, ETA: 2:11:20
+2026-12-25 21:18:28.291 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 14/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.688s, data_time: 1.207s, total_loss: 3.6, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.6, lr: 1.692e-03, size: 768, ETA: 2:10:43
+2026-12-25 21:19:01.718 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 14/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.669s, data_time: 1.110s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.677e-03, size: 736, ETA: 2:10:06
+2026-12-25 21:19:35.163 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 14/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.670s, data_time: 1.161s, total_loss: 3.8, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.5, lr: 1.662e-03, size: 704, ETA: 2:09:28
+2026-12-25 21:19:53.799 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:19:54.759 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch15
+2026-12-25 21:20:29.352 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 15/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.728s, data_time: 1.202s, total_loss: 3.7, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.6, lr: 1.638e-03, size: 544, ETA: 2:08:32
+2026-12-25 21:21:02.288 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 15/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.645s, data_time: 1.134s, total_loss: 4.1, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.5, lr: 1.622e-03, size: 800, ETA: 2:07:54
+2026-12-25 21:21:35.982 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 15/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.683s, data_time: 1.120s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.606e-03, size: 704, ETA: 2:07:17
+2026-12-25 21:22:08.981 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 15/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.7Gb, iter_time: 1.648s, data_time: 1.128s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 1.591e-03, size: 736, ETA: 2:06:39
+2026-12-25 21:22:42.013 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 15/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.649s, data_time: 1.106s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 1.575e-03, size: 672, ETA: 2:06:01
+2026-12-25 21:23:15.547 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 15/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.675s, data_time: 1.157s, total_loss: 3.5, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.559e-03, size: 768, ETA: 2:05:24
+2026-12-25 21:23:49.631 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 15/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.701s, data_time: 1.183s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.543e-03, size: 704, ETA: 2:04:48
+2026-12-25 21:24:23.858 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 15/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.709s, data_time: 1.183s, total_loss: 3.6, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.527e-03, size: 640, ETA: 2:04:12
+2026-12-25 21:24:40.915 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:25:33.207 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 21:25:33.528 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 21:25:33.624 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.09s)
+2026-12-25 21:25:33.624 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 21:25:33.634 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 21:25:33.635 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 21:25:33.635 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 21:25:38.764 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=5.13s).
+2026-12-25 21:25:38.764 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 21:25:39.090 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.32s).
+2026-12-25 21:25:39.125 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.58 ms, Average NMS time: 2.14 ms, Average inference time: 9.72 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.401
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.775
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.382
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.222
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.473
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.630
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.119
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.471
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.503
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.345
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.572
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.720
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 40.144 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 50.255 |
+
+2026-12-25 21:25:39.126 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:25:40.031 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:25:40.359 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch16
+2026-12-25 21:26:14.011 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 16/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.8Gb, iter_time: 1.681s, data_time: 1.144s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.503e-03, size: 704, ETA: 2:03:13
+2026-12-25 21:26:47.292 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 16/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.662s, data_time: 1.162s, total_loss: 3.7, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 1.487e-03, size: 768, ETA: 2:02:36
+2026-12-25 21:27:20.122 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 16/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.639s, data_time: 1.073s, total_loss: 3.4, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.471e-03, size: 576, ETA: 2:01:58
+2026-12-25 21:27:53.999 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 16/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.692s, data_time: 1.155s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.455e-03, size: 768, ETA: 2:01:22
+2026-12-25 21:28:28.771 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 16/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.736s, data_time: 1.197s, total_loss: 3.5, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.439e-03, size: 576, ETA: 2:00:47
+2026-12-25 21:29:01.886 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 16/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.654s, data_time: 1.190s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.423e-03, size: 640, ETA: 2:00:10
+2026-12-25 21:29:35.757 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 16/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.691s, data_time: 1.230s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 1.407e-03, size: 608, ETA: 1:59:34
+2026-12-25 21:30:09.708 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 16/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.696s, data_time: 1.191s, total_loss: 3.6, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 1.390e-03, size: 800, ETA: 1:58:58
+2026-12-25 21:30:27.578 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:30:28.671 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch17
+2026-12-25 21:31:04.006 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 17/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.764s, data_time: 1.215s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.365e-03, size: 704, ETA: 1:58:03
+2026-12-25 21:31:37.292 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 17/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.663s, data_time: 1.147s, total_loss: 4.1, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.5, lr: 1.349e-03, size: 672, ETA: 1:57:26
+2026-12-25 21:32:10.336 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 17/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 1.650s, data_time: 1.176s, total_loss: 3.4, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.333e-03, size: 480, ETA: 1:56:49
+2026-12-25 21:32:43.419 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 17/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.652s, data_time: 1.201s, total_loss: 3.7, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.317e-03, size: 512, ETA: 1:56:12
+2026-12-25 21:33:17.439 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 17/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.700s, data_time: 1.145s, total_loss: 3.6, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.301e-03, size: 704, ETA: 1:55:37
+2026-12-25 21:33:52.324 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 17/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.742s, data_time: 1.226s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.285e-03, size: 480, ETA: 1:55:02
+2026-12-25 21:34:26.669 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 17/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.715s, data_time: 1.246s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.268e-03, size: 704, ETA: 1:54:27
+2026-12-25 21:35:00.166 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 17/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.673s, data_time: 1.204s, total_loss: 3.9, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 1.252e-03, size: 608, ETA: 1:53:51
+2026-12-25 21:35:19.193 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:35:20.043 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch18
+2026-12-25 21:35:56.456 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 18/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.818s, data_time: 1.365s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.227e-03, size: 544, ETA: 1:52:59
+2026-12-25 21:36:30.001 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 18/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.675s, data_time: 1.217s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.211e-03, size: 608, ETA: 1:52:23
+2026-12-25 21:37:03.714 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 18/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.684s, data_time: 1.148s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.195e-03, size: 768, ETA: 1:51:47
+2026-12-25 21:37:38.291 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 18/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.726s, data_time: 1.178s, total_loss: 3.3, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.179e-03, size: 768, ETA: 1:51:12
+2026-12-25 21:38:13.243 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 18/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.746s, data_time: 1.244s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 1.163e-03, size: 608, ETA: 1:50:38
+2026-12-25 21:38:48.548 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 18/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.760s, data_time: 1.256s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.147e-03, size: 480, ETA: 1:50:04
+2026-12-25 21:39:22.747 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 18/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.708s, data_time: 1.217s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.131e-03, size: 800, ETA: 1:49:29
+2026-12-25 21:39:56.128 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 18/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.667s, data_time: 1.153s, total_loss: 3.5, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.115e-03, size: 704, ETA: 1:48:53
+2026-12-25 21:40:13.088 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:40:13.927 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch19
+2026-12-25 21:40:48.028 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 19/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.703s, data_time: 1.242s, total_loss: 3.6, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.6, lr: 1.090e-03, size: 576, ETA: 1:47:56
+2026-12-25 21:41:21.811 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 19/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.687s, data_time: 1.182s, total_loss: 3.6, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.075e-03, size: 640, ETA: 1:47:20
+2026-12-25 21:41:55.842 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 19/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.700s, data_time: 1.083s, total_loss: 3.9, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 1.059e-03, size: 800, ETA: 1:46:45
+2026-12-25 21:42:28.117 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 19/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.612s, data_time: 1.130s, total_loss: 4.1, iou_loss: 2.4, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 1.043e-03, size: 512, ETA: 1:46:07
+2026-12-25 21:43:00.752 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 19/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 1.630s, data_time: 1.186s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 1.027e-03, size: 576, ETA: 1:45:31
+2026-12-25 21:43:33.805 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 19/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.651s, data_time: 1.141s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.6, lr: 1.012e-03, size: 736, ETA: 1:44:54
+2026-12-25 21:44:08.669 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 19/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.741s, data_time: 1.218s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 9.960e-04, size: 704, ETA: 1:44:20
+2026-12-25 21:44:41.942 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 19/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.662s, data_time: 1.209s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.5, lr: 9.804e-04, size: 480, ETA: 1:43:44
+2026-12-25 21:45:00.133 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:45:00.965 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch20
+2026-12-25 21:45:35.120 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 20/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.705s, data_time: 1.178s, total_loss: 3.5, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 9.565e-04, size: 512, ETA: 1:42:49
+2026-12-25 21:46:08.720 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 20/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.678s, data_time: 1.186s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 9.411e-04, size: 480, ETA: 1:42:13
+2026-12-25 21:46:42.849 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 20/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.704s, data_time: 1.216s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 9.258e-04, size: 608, ETA: 1:41:38
+2026-12-25 21:47:17.388 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 20/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.725s, data_time: 1.206s, total_loss: 3.1, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 9.105e-04, size: 512, ETA: 1:41:04
+2026-12-25 21:47:50.796 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 20/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.668s, data_time: 1.235s, total_loss: 4.1, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.5, lr: 8.954e-04, size: 544, ETA: 1:40:28
+2026-12-25 21:48:23.812 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 20/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.649s, data_time: 1.164s, total_loss: 4.0, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 8.803e-04, size: 544, ETA: 1:39:52
+2026-12-25 21:48:56.709 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 20/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.643s, data_time: 1.229s, total_loss: 3.8, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 8.653e-04, size: 480, ETA: 1:39:15
+2026-12-25 21:49:31.297 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 20/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.727s, data_time: 1.227s, total_loss: 3.8, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 8.503e-04, size: 608, ETA: 1:38:41
+2026-12-25 21:49:49.664 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:50:41.779 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 21:50:42.114 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 21:50:42.227 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.11s)
+2026-12-25 21:50:42.228 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 21:50:42.237 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 21:50:42.239 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 21:50:42.239 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 21:50:45.600 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=3.36s).
+2026-12-25 21:50:45.601 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 21:50:46.242 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.64s).
+2026-12-25 21:50:46.294 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 8.60 ms, Average NMS time: 2.17 ms, Average inference time: 10.76 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.421
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.789
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.405
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.240
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.486
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.647
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.123
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.489
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.523
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.399
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.576
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.730
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 42.134 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 52.287 |
+
+2026-12-25 21:50:46.296 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:50:47.220 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:50:47.790 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch21
+2026-12-25 21:51:19.973 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 21/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.608s, data_time: 1.043s, total_loss: 3.3, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 8.274e-04, size: 480, ETA: 1:37:45
+2026-12-25 21:51:53.021 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 21/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.650s, data_time: 1.137s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 8.127e-04, size: 768, ETA: 1:37:09
+2026-12-25 21:52:25.908 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 21/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.642s, data_time: 1.148s, total_loss: 3.3, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 7.980e-04, size: 704, ETA: 1:36:32
+2026-12-25 21:52:58.992 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 21/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.653s, data_time: 1.130s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 7.835e-04, size: 544, ETA: 1:35:57
+2026-12-25 21:53:32.668 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 21/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.682s, data_time: 1.182s, total_loss: 3.8, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.5, lr: 7.691e-04, size: 704, ETA: 1:35:21
+2026-12-25 21:54:07.111 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 21/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 1.720s, data_time: 1.200s, total_loss: 3.5, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 7.548e-04, size: 608, ETA: 1:34:47
+2026-12-25 21:54:41.670 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 21/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.726s, data_time: 1.196s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 7.406e-04, size: 768, ETA: 1:34:12
+2026-12-25 21:55:14.607 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 21/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.645s, data_time: 1.149s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 7.265e-04, size: 608, ETA: 1:33:37
+2026-12-25 21:55:31.508 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 21:55:32.314 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch22
+2026-12-25 21:56:06.853 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 22/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.725s, data_time: 1.194s, total_loss: 3.1, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 7.048e-04, size: 704, ETA: 1:32:41
+2026-12-25 21:56:40.285 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 22/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.669s, data_time: 1.097s, total_loss: 3.7, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.6, lr: 6.910e-04, size: 544, ETA: 1:32:06
+2026-12-25 21:57:14.589 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 22/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.713s, data_time: 1.259s, total_loss: 4.0, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 6.773e-04, size: 672, ETA: 1:31:31
+2026-12-25 21:57:47.584 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 22/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.648s, data_time: 1.111s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 6.637e-04, size: 672, ETA: 1:30:56
+2026-12-25 21:58:20.929 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 22/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.665s, data_time: 1.135s, total_loss: 3.0, iou_loss: 1.7, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 6.502e-04, size: 800, ETA: 1:30:20
+2026-12-25 21:58:54.559 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 22/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 1.680s, data_time: 1.083s, total_loss: 3.1, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 6.368e-04, size: 768, ETA: 1:29:45
+2026-12-25 21:59:27.215 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 22/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.631s, data_time: 1.097s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 6.236e-04, size: 640, ETA: 1:29:09
+2026-12-25 22:00:00.983 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 22/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.686s, data_time: 1.174s, total_loss: 3.1, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 6.105e-04, size: 672, ETA: 1:28:34
+2026-12-25 22:00:19.991 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:00:20.708 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch23
+2026-12-25 22:00:54.912 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 23/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.707s, data_time: 1.216s, total_loss: 3.6, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 5.905e-04, size: 512, ETA: 1:27:41
+2026-12-25 22:01:27.409 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 23/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.623s, data_time: 1.174s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 5.777e-04, size: 800, ETA: 1:27:05
+2026-12-25 22:02:00.182 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 23/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.636s, data_time: 1.091s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 5.651e-04, size: 576, ETA: 1:26:29
+2026-12-25 22:02:35.223 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 23/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.749s, data_time: 1.239s, total_loss: 3.3, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 5.526e-04, size: 608, ETA: 1:25:55
+2026-12-25 22:03:09.478 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 23/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.710s, data_time: 1.188s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 5.403e-04, size: 736, ETA: 1:25:20
+2026-12-25 22:03:42.728 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 23/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.660s, data_time: 1.125s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 5.280e-04, size: 640, ETA: 1:24:45
+2026-12-25 22:04:16.056 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 23/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.664s, data_time: 1.185s, total_loss: 3.1, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.6, cls_loss: 0.5, lr: 5.160e-04, size: 608, ETA: 1:24:10
+2026-12-25 22:04:49.094 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 23/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.650s, data_time: 1.183s, total_loss: 3.4, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 5.041e-04, size: 512, ETA: 1:23:35
+2026-12-25 22:05:07.661 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:05:08.801 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch24
+2026-12-25 22:05:44.565 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 24/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 1.786s, data_time: 1.316s, total_loss: 3.8, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.3, cls_loss: 0.5, lr: 4.859e-04, size: 704, ETA: 1:22:42
+2026-12-25 22:06:18.031 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 24/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.671s, data_time: 1.166s, total_loss: 3.2, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 4.744e-04, size: 672, ETA: 1:22:07
+2026-12-25 22:06:50.884 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 24/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.641s, data_time: 1.183s, total_loss: 3.4, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 4.630e-04, size: 736, ETA: 1:21:31
+2026-12-25 22:07:24.459 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 24/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.677s, data_time: 1.153s, total_loss: 4.4, iou_loss: 2.6, l1_loss: 0.0, conf_loss: 1.2, cls_loss: 0.6, lr: 4.518e-04, size: 480, ETA: 1:20:56
+2026-12-25 22:07:57.410 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 24/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.646s, data_time: 1.206s, total_loss: 3.1, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 4.407e-04, size: 800, ETA: 1:20:21
+2026-12-25 22:08:33.278 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 24/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.792s, data_time: 1.188s, total_loss: 3.4, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 4.299e-04, size: 544, ETA: 1:19:48
+2026-12-25 22:09:06.895 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 24/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.679s, data_time: 1.198s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 4.191e-04, size: 736, ETA: 1:19:13
+2026-12-25 22:09:40.589 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 24/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.682s, data_time: 1.136s, total_loss: 3.9, iou_loss: 2.3, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 4.086e-04, size: 480, ETA: 1:18:38
+2026-12-25 22:09:57.203 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:09:58.004 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch25
+2026-12-25 22:10:32.880 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 25/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.741s, data_time: 1.158s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.925e-04, size: 704, ETA: 1:17:44
+2026-12-25 22:11:06.411 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 25/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.675s, data_time: 1.188s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 3.824e-04, size: 704, ETA: 1:17:09
+2026-12-25 22:11:40.316 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 25/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.694s, data_time: 1.174s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.724e-04, size: 672, ETA: 1:16:34
+2026-12-25 22:12:12.947 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 25/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.630s, data_time: 1.120s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 3.626e-04, size: 672, ETA: 1:15:59
+2026-12-25 22:12:45.995 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 25/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.650s, data_time: 1.123s, total_loss: 3.2, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 3.530e-04, size: 672, ETA: 1:15:23
+2026-12-25 22:13:19.001 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 25/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.648s, data_time: 1.137s, total_loss: 3.6, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 3.436e-04, size: 640, ETA: 1:14:48
+2026-12-25 22:13:53.190 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 25/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.707s, data_time: 1.166s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.343e-04, size: 576, ETA: 1:14:14
+2026-12-25 22:14:25.947 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 25/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.636s, data_time: 1.189s, total_loss: 3.3, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 3.253e-04, size: 608, ETA: 1:13:39
+2026-12-25 22:14:45.019 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:15:37.086 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:15:37.440 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:15:37.537 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.10s)
+2026-12-25 22:15:37.538 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:15:37.548 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:15:37.549 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:15:37.550 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:15:41.753 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=4.20s).
+2026-12-25 22:15:41.754 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:15:42.396 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.64s).
+2026-12-25 22:15:42.450 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.61 ms, Average NMS time: 2.21 ms, Average inference time: 9.81 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.449
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.814
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.457
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.276
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.510
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.657
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.126
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.518
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.551
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.451
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.593
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.736
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 44.899 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 55.103 |
+
+2026-12-25 22:15:42.451 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:15:43.264 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:15:43.728 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch26
+2026-12-25 22:16:16.041 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 26/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.614s, data_time: 1.060s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 3.116e-04, size: 768, ETA: 1:12:44
+2026-12-25 22:16:49.335 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 26/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.662s, data_time: 1.093s, total_loss: 3.4, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 3.030e-04, size: 704, ETA: 1:12:09
+2026-12-25 22:17:21.849 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 26/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.624s, data_time: 1.149s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 2.946e-04, size: 672, ETA: 1:11:34
+2026-12-25 22:17:55.498 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 26/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.681s, data_time: 1.194s, total_loss: 3.2, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 2.863e-04, size: 800, ETA: 1:10:59
+2026-12-25 22:18:28.536 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 26/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.650s, data_time: 1.061s, total_loss: 3.7, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 2.783e-04, size: 672, ETA: 1:10:24
+2026-12-25 22:19:01.568 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 26/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.649s, data_time: 1.194s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 1.1, cls_loss: 0.5, lr: 2.704e-04, size: 576, ETA: 1:09:49
+2026-12-25 22:19:35.522 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 26/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.695s, data_time: 1.150s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 2.628e-04, size: 736, ETA: 1:09:15
+2026-12-25 22:20:08.586 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 26/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.651s, data_time: 1.091s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 2.553e-04, size: 736, ETA: 1:08:40
+2026-12-25 22:20:27.058 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:20:27.783 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch27
+2026-12-25 22:21:02.318 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 27/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.725s, data_time: 1.155s, total_loss: 3.1, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 2.442e-04, size: 736, ETA: 1:07:47
+2026-12-25 22:21:36.974 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 27/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 1.731s, data_time: 1.221s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 2.372e-04, size: 576, ETA: 1:07:13
+2026-12-25 22:22:10.777 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 27/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.688s, data_time: 1.164s, total_loss: 3.7, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 2.304e-04, size: 544, ETA: 1:06:38
+2026-12-25 22:22:43.450 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 27/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.632s, data_time: 1.155s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 2.239e-04, size: 736, ETA: 1:06:03
+2026-12-25 22:23:16.623 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 27/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.657s, data_time: 1.105s, total_loss: 2.9, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.6, cls_loss: 0.5, lr: 2.175e-04, size: 576, ETA: 1:05:28
+2026-12-25 22:23:49.745 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 27/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.654s, data_time: 1.186s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 2.114e-04, size: 704, ETA: 1:04:53
+2026-12-25 22:24:23.425 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 27/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.682s, data_time: 1.141s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 2.054e-04, size: 704, ETA: 1:04:19
+2026-12-25 22:24:58.233 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 27/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.738s, data_time: 1.222s, total_loss: 3.4, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.997e-04, size: 576, ETA: 1:03:45
+2026-12-25 22:25:15.947 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:25:16.739 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch28
+2026-12-25 22:25:51.301 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 28/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.726s, data_time: 1.191s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.912e-04, size: 672, ETA: 1:02:51
+2026-12-25 22:26:24.555 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 28/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.661s, data_time: 1.199s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.860e-04, size: 576, ETA: 1:02:17
+2026-12-25 22:26:58.387 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 28/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.690s, data_time: 1.164s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.810e-04, size: 608, ETA: 1:01:42
+2026-12-25 22:27:32.354 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 28/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.696s, data_time: 1.225s, total_loss: 3.1, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 1.762e-04, size: 608, ETA: 1:01:08
+2026-12-25 22:28:06.019 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 28/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 1.680s, data_time: 1.133s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.716e-04, size: 768, ETA: 1:00:33
+2026-12-25 22:28:39.631 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 28/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.679s, data_time: 1.158s, total_loss: 3.6, iou_loss: 2.2, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.672e-04, size: 672, ETA: 0:59:59
+2026-12-25 22:29:12.724 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 28/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.653s, data_time: 1.180s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.630e-04, size: 704, ETA: 0:59:24
+2026-12-25 22:29:45.138 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 28/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.619s, data_time: 1.089s, total_loss: 3.0, iou_loss: 1.7, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.591e-04, size: 704, ETA: 0:58:49
+2026-12-25 22:30:02.620 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:30:03.779 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch29
+2026-12-25 22:30:39.113 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 29/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.763s, data_time: 1.196s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.534e-04, size: 576, ETA: 0:57:56
+2026-12-25 22:31:11.222 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 29/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.604s, data_time: 1.134s, total_loss: 3.0, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 1.500e-04, size: 608, ETA: 0:57:21
+2026-12-25 22:31:43.530 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 29/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.614s, data_time: 1.125s, total_loss: 3.2, iou_loss: 1.9, l1_loss: 0.0, conf_loss: 0.8, cls_loss: 0.5, lr: 1.468e-04, size: 736, ETA: 0:56:46
+2026-12-25 22:32:16.528 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 29/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.648s, data_time: 1.127s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.438e-04, size: 544, ETA: 0:56:11
+2026-12-25 22:32:48.398 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 29/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.592s, data_time: 1.186s, total_loss: 3.5, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.411e-04, size: 512, ETA: 0:55:36
+2026-12-25 22:33:20.457 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 29/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.601s, data_time: 1.157s, total_loss: 3.0, iou_loss: 1.8, l1_loss: 0.0, conf_loss: 0.7, cls_loss: 0.5, lr: 1.385e-04, size: 640, ETA: 0:55:01
+2026-12-25 22:33:52.295 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 29/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.590s, data_time: 1.088s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.0, conf_loss: 0.9, cls_loss: 0.5, lr: 1.362e-04, size: 672, ETA: 0:54:26
+2026-12-25 22:34:25.887 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 29/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 1.678s, data_time: 1.116s, total_loss: 3.6, iou_loss: 2.1, l1_loss: 0.0, conf_loss: 1.0, cls_loss: 0.5, lr: 1.341e-04, size: 736, ETA: 0:53:51
+2026-12-25 22:34:45.426 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:34:46.110 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch30
+2026-12-25 22:34:46.113 +00:00 | INFO     | yolox.core.trainer:before_epoch:221 - --->No mosaic aug now!
+2026-12-25 22:34:46.115 +00:00 | INFO     | yolox.core.trainer:before_epoch:223 - --->Add additional L1 loss now!
+2026-12-25 22:34:46.124 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:34:59.815 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 30/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.5Gb, iter_time: 0.635s, data_time: 0.105s, total_loss: 2.6, iou_loss: 1.5, l1_loss: 0.2, conf_loss: 0.5, cls_loss: 0.4, lr: 1.313e-04, size: 576, ETA: 0:52:51
+2026-12-25 22:35:09.805 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 30/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.497s, data_time: 0.024s, total_loss: 2.9, iou_loss: 1.7, l1_loss: 0.4, conf_loss: 0.5, cls_loss: 0.5, lr: 1.297e-04, size: 544, ETA: 0:52:08
+2026-12-25 22:35:20.123 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 30/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.511s, data_time: 0.007s, total_loss: 3.0, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.284e-04, size: 608, ETA: 0:51:25
+2026-12-25 22:35:30.485 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 30/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.516s, data_time: 0.039s, total_loss: 3.0, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.7, cls_loss: 0.5, lr: 1.273e-04, size: 704, ETA: 0:50:43
+2026-12-25 22:35:39.983 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 30/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.473s, data_time: 0.003s, total_loss: 2.7, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.4, lr: 1.264e-04, size: 608, ETA: 0:50:00
+2026-12-25 22:35:49.660 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 30/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.482s, data_time: 0.007s, total_loss: 3.0, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.257e-04, size: 704, ETA: 0:49:18
+2026-12-25 22:36:00.080 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 30/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.519s, data_time: 0.004s, total_loss: 3.4, iou_loss: 2.0, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.253e-04, size: 480, ETA: 0:48:37
+2026-12-25 22:36:08.497 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 30/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.419s, data_time: 0.005s, total_loss: 3.1, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:47:55
+2026-12-25 22:36:15.297 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:36:59.510 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:36:59.674 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:36:59.721 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.05s)
+2026-12-25 22:36:59.721 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:36:59.727 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:36:59.728 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:36:59.728 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:37:01.950 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=2.22s).
+2026-12-25 22:37:01.951 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:37:02.175 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.22s).
+2026-12-25 22:37:02.194 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.51 ms, Average NMS time: 1.94 ms, Average inference time: 9.45 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.458
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.818
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.472
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.285
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.519
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.682
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.126
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.525
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.548
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.434
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.596
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.736
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 45.824 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 54.772 |
+
+2026-12-25 22:37:02.195 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:37:03.053 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:37:03.547 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch31
+2026-12-25 22:37:13.171 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 31/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.479s, data_time: 0.003s, total_loss: 2.8, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:46:51
+2026-12-25 22:37:24.901 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 31/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.5Gb, iter_time: 0.584s, data_time: 0.092s, total_loss: 3.4, iou_loss: 1.9, l1_loss: 0.4, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 512, ETA: 0:46:11
+2026-12-25 22:37:35.804 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 31/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.543s, data_time: 0.004s, total_loss: 3.4, iou_loss: 1.8, l1_loss: 0.3, conf_loss: 0.7, cls_loss: 0.5, lr: 1.250e-04, size: 608, ETA: 0:45:31
+2026-12-25 22:37:45.573 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 31/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.487s, data_time: 0.004s, total_loss: 3.8, iou_loss: 1.8, l1_loss: 0.3, conf_loss: 1.2, cls_loss: 0.5, lr: 1.250e-04, size: 544, ETA: 0:44:50
+2026-12-25 22:37:54.554 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 31/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.448s, data_time: 0.003s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.4, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 768, ETA: 0:44:10
+2026-12-25 22:38:04.916 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 31/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.517s, data_time: 0.003s, total_loss: 2.6, iou_loss: 1.4, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 736, ETA: 0:43:30
+2026-12-25 22:38:15.568 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 31/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.530s, data_time: 0.003s, total_loss: 2.9, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 736, ETA: 0:42:51
+2026-12-25 22:38:25.071 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 31/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.474s, data_time: 0.003s, total_loss: 2.8, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.4, lr: 1.250e-04, size: 800, ETA: 0:42:11
+2026-12-25 22:38:31.576 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:39:15.598 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:39:15.767 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:39:15.812 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.04s)
+2026-12-25 22:39:15.813 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:39:15.818 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:39:15.818 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:39:15.819 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:39:17.544 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=1.73s).
+2026-12-25 22:39:17.544 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:39:17.748 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.20s).
+2026-12-25 22:39:17.769 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.47 ms, Average NMS time: 1.94 ms, Average inference time: 9.41 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.452
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.802
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.468
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.280
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.511
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.669
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.126
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.521
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.543
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.432
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.590
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.737
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 45.182 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 54.294 |
+
+2026-12-25 22:39:17.769 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:39:18.075 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:39:18.655 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch32
+2026-12-25 22:39:28.985 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 32/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.514s, data_time: 0.003s, total_loss: 3.4, iou_loss: 1.9, l1_loss: 0.3, conf_loss: 0.7, cls_loss: 0.5, lr: 1.250e-04, size: 672, ETA: 0:41:11
+2026-12-25 22:39:40.152 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 32/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.552s, data_time: 0.009s, total_loss: 2.4, iou_loss: 1.3, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 768, ETA: 0:40:32
+2026-12-25 22:39:50.880 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 32/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.535s, data_time: 0.002s, total_loss: 2.8, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 800, ETA: 0:39:54
+2026-12-25 22:40:00.595 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 32/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.484s, data_time: 0.023s, total_loss: 3.2, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 704, ETA: 0:39:15
+2026-12-25 22:40:10.444 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 32/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.491s, data_time: 0.018s, total_loss: 2.9, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 576, ETA: 0:38:37
+2026-12-25 22:40:20.870 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 32/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 0.519s, data_time: 0.003s, total_loss: 3.4, iou_loss: 1.8, l1_loss: 0.3, conf_loss: 0.8, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:37:59
+2026-12-25 22:40:30.264 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 32/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.468s, data_time: 0.004s, total_loss: 3.2, iou_loss: 1.8, l1_loss: 0.3, conf_loss: 0.7, cls_loss: 0.5, lr: 1.250e-04, size: 576, ETA: 0:37:21
+2026-12-25 22:40:39.452 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 32/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.458s, data_time: 0.004s, total_loss: 3.3, iou_loss: 1.8, l1_loss: 0.3, conf_loss: 0.7, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:36:43
+2026-12-25 22:40:44.672 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:41:28.215 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:41:28.486 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:41:28.568 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.08s)
+2026-12-25 22:41:28.569 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:41:28.577 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:41:28.578 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:41:28.579 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:41:31.846 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=3.27s).
+2026-12-25 22:41:31.847 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:41:32.157 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.31s).
+2026-12-25 22:41:32.183 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.57 ms, Average NMS time: 1.98 ms, Average inference time: 9.55 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.452
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.805
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.468
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.277
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.514
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.673
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.126
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.522
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.543
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.427
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.592
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.739
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 45.218 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 54.271 |
+
+2026-12-25 22:41:32.187 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:41:32.522 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:41:33.038 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch33
+2026-12-25 22:41:41.928 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 33/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.443s, data_time: 0.004s, total_loss: 2.7, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 736, ETA: 0:35:45
+2026-12-25 22:41:53.669 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 33/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.585s, data_time: 0.004s, total_loss: 3.0, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 512, ETA: 0:35:08
+2026-12-25 22:42:03.935 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 33/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.511s, data_time: 0.004s, total_loss: 2.8, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 608, ETA: 0:34:32
+2026-12-25 22:42:12.849 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 33/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.444s, data_time: 0.002s, total_loss: 2.9, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 800, ETA: 0:33:55
+2026-12-25 22:42:23.148 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 33/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.514s, data_time: 0.004s, total_loss: 2.8, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 768, ETA: 0:33:18
+2026-12-25 22:42:33.749 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 33/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.528s, data_time: 0.003s, total_loss: 2.7, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 640, ETA: 0:32:42
+2026-12-25 22:42:41.913 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 33/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.406s, data_time: 0.003s, total_loss: 2.6, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 672, ETA: 0:32:05
+2026-12-25 22:42:51.681 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 33/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.486s, data_time: 0.019s, total_loss: 2.7, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 640, ETA: 0:31:29
+2026-12-25 22:42:56.165 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:43:40.600 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:43:40.741 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:43:40.800 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.06s)
+2026-12-25 22:43:40.800 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:43:40.805 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:43:40.806 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:43:40.807 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:43:42.463 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=1.66s).
+2026-12-25 22:43:42.463 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:43:42.653 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.19s).
+2026-12-25 22:43:42.672 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.58 ms, Average NMS time: 1.92 ms, Average inference time: 9.50 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.447
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.795
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.459
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.263
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.512
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.673
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.125
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.515
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.536
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.409
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.590
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.742
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 44.659 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 53.559 |
+
+2026-12-25 22:43:42.673 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:43:42.985 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:43:43.540 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch34
+2026-12-25 22:43:54.310 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 34/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.536s, data_time: 0.042s, total_loss: 2.4, iou_loss: 1.4, l1_loss: 0.3, conf_loss: 0.3, cls_loss: 0.4, lr: 1.250e-04, size: 672, ETA: 0:30:34
+2026-12-25 22:44:04.175 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 34/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.491s, data_time: 0.029s, total_loss: 2.8, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 512, ETA: 0:29:58
+2026-12-25 22:44:12.626 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 34/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.421s, data_time: 0.003s, total_loss: 3.8, iou_loss: 2.2, l1_loss: 0.3, conf_loss: 0.8, cls_loss: 0.6, lr: 1.250e-04, size: 480, ETA: 0:29:23
+2026-12-25 22:44:21.823 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 34/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.458s, data_time: 0.039s, total_loss: 2.8, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:28:48
+2026-12-25 22:44:30.647 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 34/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.5Gb, iter_time: 0.438s, data_time: 0.005s, total_loss: 2.8, iou_loss: 1.5, l1_loss: 0.2, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 704, ETA: 0:28:12
+2026-12-25 22:44:39.609 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 34/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.446s, data_time: 0.004s, total_loss: 2.7, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:27:37
+2026-12-25 22:44:49.204 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 34/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.478s, data_time: 0.003s, total_loss: 3.1, iou_loss: 1.8, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 544, ETA: 0:27:03
+2026-12-25 22:44:57.126 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 34/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.394s, data_time: 0.018s, total_loss: 3.0, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 704, ETA: 0:26:28
+2026-12-25 22:45:03.213 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:45:46.860 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:45:47.130 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:45:47.210 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.08s)
+2026-12-25 22:45:47.211 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:45:47.218 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:45:47.219 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:45:47.220 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:45:49.812 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=2.59s).
+2026-12-25 22:45:49.813 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:45:50.022 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.21s).
+2026-12-25 22:45:50.041 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.55 ms, Average NMS time: 1.91 ms, Average inference time: 9.46 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.451
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.809
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.458
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.277
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.512
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.678
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.124
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.521
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.542
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.426
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.591
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.741
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 45.104 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 54.192 |
+
+2026-12-25 22:45:50.042 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:45:50.349 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:45:50.871 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch35
+2026-12-25 22:45:59.279 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 35/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.419s, data_time: 0.004s, total_loss: 2.7, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 512, ETA: 0:25:35
+2026-12-25 22:46:10.508 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 35/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.559s, data_time: 0.083s, total_loss: 2.5, iou_loss: 1.3, l1_loss: 0.2, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 672, ETA: 0:25:01
+2026-12-25 22:46:21.010 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 35/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.522s, data_time: 0.003s, total_loss: 2.3, iou_loss: 1.2, l1_loss: 0.2, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 672, ETA: 0:24:27
+2026-12-25 22:46:30.122 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 35/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.454s, data_time: 0.004s, total_loss: 2.7, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 704, ETA: 0:23:53
+2026-12-25 22:46:40.876 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 35/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.536s, data_time: 0.003s, total_loss: 2.9, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 800, ETA: 0:23:20
+2026-12-25 22:46:51.889 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 35/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.549s, data_time: 0.003s, total_loss: 2.6, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 736, ETA: 0:22:47
+2026-12-25 22:47:00.702 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 35/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.439s, data_time: 0.002s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:22:13
+2026-12-25 22:47:11.105 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 35/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.518s, data_time: 0.030s, total_loss: 2.9, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 672, ETA: 0:21:40
+2026-12-25 22:47:15.279 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:47:59.437 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:47:59.568 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:47:59.606 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.04s)
+2026-12-25 22:47:59.606 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:47:59.610 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:47:59.611 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:47:59.612 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:48:02.340 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=2.73s).
+2026-12-25 22:48:02.341 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:48:02.663 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.32s).
+2026-12-25 22:48:02.691 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.50 ms, Average NMS time: 1.96 ms, Average inference time: 9.46 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.433
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.776
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.442
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.251
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.497
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.672
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.123
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.503
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.520
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.393
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.574
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.741
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 43.267 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 51.991 |
+
+2026-12-25 22:48:02.694 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:48:03.116 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:48:03.722 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch36
+2026-12-25 22:48:13.005 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 36/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.462s, data_time: 0.003s, total_loss: 3.1, iou_loss: 1.7, l1_loss: 0.4, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 800, ETA: 0:20:49
+2026-12-25 22:48:25.448 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 36/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.621s, data_time: 0.003s, total_loss: 2.8, iou_loss: 1.4, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.4, lr: 1.250e-04, size: 768, ETA: 0:20:17
+2026-12-25 22:48:35.592 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 36/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.503s, data_time: 0.003s, total_loss: 2.8, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:19:45
+2026-12-25 22:48:44.488 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 36/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.443s, data_time: 0.012s, total_loss: 2.4, iou_loss: 1.4, l1_loss: 0.3, conf_loss: 0.3, cls_loss: 0.4, lr: 1.250e-04, size: 608, ETA: 0:19:12
+2026-12-25 22:48:55.228 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 36/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.535s, data_time: 0.003s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 576, ETA: 0:18:40
+2026-12-25 22:49:05.195 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 36/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.496s, data_time: 0.003s, total_loss: 3.1, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 576, ETA: 0:18:08
+2026-12-25 22:49:14.284 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 36/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.452s, data_time: 0.022s, total_loss: 2.6, iou_loss: 1.5, l1_loss: 0.2, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 512, ETA: 0:17:36
+2026-12-25 22:49:24.581 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 36/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.512s, data_time: 0.020s, total_loss: 2.8, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 704, ETA: 0:17:04
+2026-12-25 22:49:29.335 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:50:13.175 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:50:13.306 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:50:13.345 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.04s)
+2026-12-25 22:50:13.345 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:50:13.350 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:50:13.351 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:50:13.351 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:50:14.906 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=1.56s).
+2026-12-25 22:50:14.907 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:50:15.102 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.19s).
+2026-12-25 22:50:15.121 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.52 ms, Average NMS time: 2.02 ms, Average inference time: 9.55 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.436
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.775
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.449
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.253
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.501
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.674
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.124
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.507
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.524
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.390
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.581
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.743
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 43.648 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 52.379 |
+
+2026-12-25 22:50:15.122 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:50:15.417 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:50:15.884 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch37
+2026-12-25 22:50:26.897 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 37/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.548s, data_time: 0.020s, total_loss: 3.3, iou_loss: 1.8, l1_loss: 0.3, conf_loss: 0.7, cls_loss: 0.5, lr: 1.250e-04, size: 512, ETA: 0:16:15
+2026-12-25 22:50:37.606 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 37/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.534s, data_time: 0.075s, total_loss: 3.6, iou_loss: 1.8, l1_loss: 0.4, conf_loss: 0.8, cls_loss: 0.5, lr: 1.250e-04, size: 672, ETA: 0:15:44
+2026-12-25 22:50:46.812 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 37/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.459s, data_time: 0.007s, total_loss: 2.7, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 704, ETA: 0:15:12
+2026-12-25 22:50:56.872 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 37/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.501s, data_time: 0.009s, total_loss: 2.6, iou_loss: 1.5, l1_loss: 0.2, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 544, ETA: 0:14:41
+2026-12-25 22:51:05.706 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 37/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.439s, data_time: 0.032s, total_loss: 2.2, iou_loss: 1.3, l1_loss: 0.2, conf_loss: 0.3, cls_loss: 0.4, lr: 1.250e-04, size: 512, ETA: 0:14:10
+2026-12-25 22:51:16.075 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 37/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.517s, data_time: 0.038s, total_loss: 3.1, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 736, ETA: 0:13:39
+2026-12-25 22:51:26.318 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 37/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.510s, data_time: 0.003s, total_loss: 2.8, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 576, ETA: 0:13:09
+2026-12-25 22:51:34.161 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 37/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.388s, data_time: 0.010s, total_loss: 2.8, iou_loss: 1.4, l1_loss: 0.3, conf_loss: 0.8, cls_loss: 0.4, lr: 1.250e-04, size: 544, ETA: 0:12:38
+2026-12-25 22:51:40.632 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:52:25.079 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:52:25.218 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:52:25.261 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.04s)
+2026-12-25 22:52:25.262 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:52:25.266 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:52:25.267 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:52:25.268 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:52:26.914 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=1.65s).
+2026-12-25 22:52:26.915 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:52:27.128 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.21s).
+2026-12-25 22:52:27.149 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.47 ms, Average NMS time: 1.98 ms, Average inference time: 9.45 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.445
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.788
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.459
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.267
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.508
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.671
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.125
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.514
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.534
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.412
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.585
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.738
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 44.514 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 53.383 |
+
+2026-12-25 22:52:27.150 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:52:27.480 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:52:27.903 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch38
+2026-12-25 22:52:38.206 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 38/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.513s, data_time: 0.008s, total_loss: 3.2, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.7, cls_loss: 0.5, lr: 1.250e-04, size: 608, ETA: 0:11:51
+2026-12-25 22:52:49.167 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 38/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.544s, data_time: 0.006s, total_loss: 3.3, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.9, cls_loss: 0.5, lr: 1.250e-04, size: 800, ETA: 0:11:21
+2026-12-25 22:53:00.233 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 38/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.551s, data_time: 0.003s, total_loss: 3.0, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 800, ETA: 0:10:51
+2026-12-25 22:53:10.228 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 38/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.497s, data_time: 0.003s, total_loss: 3.3, iou_loss: 1.9, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 544, ETA: 0:10:21
+2026-12-25 22:53:18.666 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 38/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.420s, data_time: 0.018s, total_loss: 2.6, iou_loss: 1.4, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 640, ETA: 0:09:51
+2026-12-25 22:53:28.372 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 38/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.483s, data_time: 0.022s, total_loss: 2.9, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 512, ETA: 0:09:21
+2026-12-25 22:53:36.800 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 38/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.417s, data_time: 0.014s, total_loss: 2.4, iou_loss: 1.3, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 608, ETA: 0:08:51
+2026-12-25 22:53:46.303 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 38/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.473s, data_time: 0.039s, total_loss: 2.6, iou_loss: 1.5, l1_loss: 0.2, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 512, ETA: 0:08:22
+2026-12-25 22:53:50.980 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:54:35.358 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:54:35.612 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:54:35.698 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.08s)
+2026-12-25 22:54:35.698 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:54:35.705 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:54:35.706 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:54:35.706 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:54:38.839 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=3.13s).
+2026-12-25 22:54:38.840 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:54:39.204 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.36s).
+2026-12-25 22:54:39.232 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 8.57 ms, Average NMS time: 2.11 ms, Average inference time: 10.68 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.451
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.802
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.471
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.277
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.514
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.667
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.125
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.520
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.541
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.426
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.589
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.734
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 45.133 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 54.072 |
+
+2026-12-25 22:54:39.234 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:54:39.681 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:54:40.203 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch39
+2026-12-25 22:54:49.247 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 39/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.451s, data_time: 0.003s, total_loss: 2.9, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 800, ETA: 0:07:36
+2026-12-25 22:55:01.046 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 39/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.587s, data_time: 0.004s, total_loss: 3.4, iou_loss: 1.8, l1_loss: 0.3, conf_loss: 0.8, cls_loss: 0.5, lr: 1.250e-04, size: 736, ETA: 0:07:07
+2026-12-25 22:55:10.533 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 39/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.471s, data_time: 0.006s, total_loss: 2.3, iou_loss: 1.3, l1_loss: 0.2, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 608, ETA: 0:06:38
+2026-12-25 22:55:19.536 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 39/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.449s, data_time: 0.013s, total_loss: 2.9, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:06:09
+2026-12-25 22:55:29.356 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 39/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.489s, data_time: 0.037s, total_loss: 3.0, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 512, ETA: 0:05:40
+2026-12-25 22:55:38.063 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 39/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.433s, data_time: 0.003s, total_loss: 3.0, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 512, ETA: 0:05:11
+2026-12-25 22:55:47.467 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 39/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 0.468s, data_time: 0.038s, total_loss: 2.5, iou_loss: 1.4, l1_loss: 0.2, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 736, ETA: 0:04:42
+2026-12-25 22:55:57.059 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 39/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.476s, data_time: 0.022s, total_loss: 2.6, iou_loss: 1.5, l1_loss: 0.2, conf_loss: 0.5, cls_loss: 0.4, lr: 1.250e-04, size: 576, ETA: 0:04:14
+2026-12-25 22:56:01.584 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:56:45.804 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:56:45.953 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:56:45.994 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.04s)
+2026-12-25 22:56:45.995 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:56:45.999 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:56:46.000 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:56:46.001 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:56:47.669 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=1.67s).
+2026-12-25 22:56:47.670 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:56:47.873 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.20s).
+2026-12-25 22:56:47.894 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.52 ms, Average NMS time: 1.99 ms, Average inference time: 9.50 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.445
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.793
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.457
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.266
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.506
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.667
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.125
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.516
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.534
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.420
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.582
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.736
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 44.484 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 53.444 |
+
+2026-12-25 22:56:47.894 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:56:48.208 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:56:48.714 +00:00 | INFO     | yolox.core.trainer:before_epoch:218 - ---> start train epoch40
+2026-12-25 22:56:58.500 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 40/40, iter: 20/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.488s, data_time: 0.012s, total_loss: 3.0, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:03:30
+2026-12-25 22:57:09.083 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 40/40, iter: 40/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.526s, data_time: 0.114s, total_loss: 3.7, iou_loss: 2.0, l1_loss: 0.4, conf_loss: 0.7, cls_loss: 0.5, lr: 1.250e-04, size: 480, ETA: 0:03:02
+2026-12-25 22:57:19.218 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 40/40, iter: 60/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.505s, data_time: 0.030s, total_loss: 2.9, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.5, cls_loss: 0.5, lr: 1.250e-04, size: 800, ETA: 0:02:34
+2026-12-25 22:57:29.160 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 40/40, iter: 80/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.495s, data_time: 0.008s, total_loss: 2.8, iou_loss: 1.6, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.5, lr: 1.250e-04, size: 672, ETA: 0:02:06
+2026-12-25 22:57:37.787 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 40/40, iter: 100/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.430s, data_time: 0.004s, total_loss: 3.1, iou_loss: 1.7, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.5, lr: 1.250e-04, size: 544, ETA: 0:01:38
+2026-12-25 22:57:47.687 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 40/40, iter: 120/171, gpu mem: 7450Mb, mem: 6.3Gb, iter_time: 0.493s, data_time: 0.003s, total_loss: 2.9, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.6, cls_loss: 0.4, lr: 1.250e-04, size: 640, ETA: 0:01:10
+2026-12-25 22:57:57.695 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 40/40, iter: 140/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.498s, data_time: 0.003s, total_loss: 2.6, iou_loss: 1.5, l1_loss: 0.3, conf_loss: 0.4, cls_loss: 0.4, lr: 1.250e-04, size: 672, ETA: 0:00:42
+2026-12-25 22:58:06.407 +00:00 | INFO     | yolox.core.trainer:after_iter:270 - epoch: 40/40, iter: 160/171, gpu mem: 7450Mb, mem: 6.4Gb, iter_time: 0.434s, data_time: 0.005s, total_loss: 2.4, iou_loss: 1.4, l1_loss: 0.3, conf_loss: 0.3, cls_loss: 0.4, lr: 1.250e-04, size: 672, ETA: 0:00:15
+2026-12-25 22:58:13.275 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:58:56.849 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:259 - Evaluate in main process...
+2026-12-25 22:58:57.071 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - Loading and preparing results...
+2026-12-25 22:58:57.109 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:292 - DONE (t=0.04s)
+2026-12-25 22:58:57.109 +00:00 | INFO     | pycocotools.coco:loadRes:367 - creating index...
+2026-12-25 22:58:57.114 +00:00 | INFO     | pycocotools.coco:loadRes:367 - index created!
+2026-12-25 22:58:57.115 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Running per image evaluation...
+2026-12-25 22:58:57.116 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - Evaluate annotation type *bbox*
+2026-12-25 22:58:59.158 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:301 - DONE (t=2.04s).
+2026-12-25 22:58:59.159 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - Accumulating evaluation results...
+2026-12-25 22:58:59.366 +00:00 | INFO     | yolox.evaluators.coco_evaluator:evaluate_prediction:302 - DONE (t=0.21s).
+2026-12-25 22:58:59.384 +00:00 | INFO     | yolox.core.trainer:evaluate_and_save_model:381 -
+Average forward time: 7.55 ms, Average NMS time: 1.96 ms, Average inference time: 9.51 ms
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.436
+ Average Precision  (AP) @[ IoU=0.50      | area=   all | maxDets=100 ] = 0.776
+ Average Precision  (AP) @[ IoU=0.75      | area=   all | maxDets=100 ] = 0.453
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.262
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.500
+ Average Precision  (AP) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.670
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=  1 ] = 0.123
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets= 10 ] = 0.505
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=   all | maxDets=100 ] = 0.524
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= small | maxDets=100 ] = 0.393
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area=medium | maxDets=100 ] = 0.579
+ Average Recall     (AR) @[ IoU=0.50:0.95 | area= large | maxDets=100 ] = 0.742
+per class AP:
+| class   | AP     |
+|:--------|:-------|
+| litter  | 43.621 |
+per class AR:
+| class   | AR     |
+|:--------|:-------|
+| litter  | 52.352 |
+
+2026-12-25 22:58:59.385 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:58:59.667 +00:00 | INFO     | yolox.core.trainer:save_ckpt:402 - Save weights to /content/drive/MyDrive/riva_p4_runs/riva_yolox_s_fml_by_date
+2026-12-25 22:59:00.127 +00:00 | INFO     | yolox.core.trainer:after_train:200 - Training of experiment is done and the best AP is 45.82

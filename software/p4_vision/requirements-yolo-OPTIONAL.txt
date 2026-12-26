@@ -1,0 +1,3 @@
+# Install only if team agrees to applicable Ultralytics license requirements.
+-r requirements-vision.txt
+ultralytics>=8,<9

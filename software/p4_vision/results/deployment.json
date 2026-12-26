@@ -1,0 +1,13 @@
+{
+  "model": "riva_yolox_s_fml_by_date.onnx",
+  "model_sha256": "9099750673482f560a24364e599a3866c80b98785f754c5af2a551b9ecd0cba9",
+  "classes": [
+    "litter"
+  ],
+  "channels": "bgr",
+  "confidence": 0.15,
+  "nms": 0.45,
+  "selected_on": "fml_by_date validation split only",
+  "frozen_at": "2026-12-26T01:46:38",
+  "rule": "max F1 at IoU 0.5; tie to higher confidence"
+}

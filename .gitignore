@@ -1,0 +1,60 @@
+# --- Model weights and checkpoints (pretrained licence unresolved: never commit) ---
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.safetensors
+*.tflite
+*.weights
+*.pb
+*.mlmodel
+**/models/**/*.bin
+
+# --- Datasets, archives, generated output ---
+datasets/**
+!datasets/README.md
+data/
+runs/
+/outputs/
+*.zip
+*.tar
+*.tar.gz
+*.mp4
+*.avi
+*.mov
+*.jsonl
+!**/fixtures/*.jsonl
+*.log
+
+# --- Environments and caches ---
+.venv/
+venv/
+venv-*/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- ROS 2 / C++ build output ---
+build/
+install/
+log/
+*.o
+*.out
+safety_gate
+
+# --- Secrets and private files ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+.streamlit/secrets.toml
+
+# --- macOS / editors ---
+.DS_Store
+._*
+.vscode/
+.idea/
