@@ -1,0 +1,2 @@
+# Core/tests: Python standard library only
+# Optional notebook chart: matplotlib

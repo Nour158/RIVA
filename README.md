@@ -259,3 +259,4 @@ The Buildboard is a separate **project-management checklist**; the robot telemet
 ## Project I software
 
 - [P4 computer vision](software/p4_vision/README.md) — floating litter detection, target tracking, and recorded-input evaluation by Andrew Elkess.
+- [P5 embedded systems and safety](software/p5_embedded/README.md) — Fake MCU, actuator simulation, communication protocol, and host safety checks, originally developed by Jaslim (@jaslim11).
