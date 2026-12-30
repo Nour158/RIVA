@@ -1,0 +1,29 @@
+# Overrides for the Gazebo bringup (gazebo.launch.py). Gazebo runs with use_sim_time.
+riva_localization:
+  ros__parameters:
+    use_sim_time: true
+    datum_lat: 30.0444           # = <spherical_coordinates> of riva_description/worlds/pond.sdf
+    datum_lon: 31.2357
+    datum_alt: 0.0
+    gnss_lever_arm_x: 0.60       # gnss_link in base_link (URDF): the navsat sensor reports the antenna
+    gnss_lever_arm_y: 0.0
+    imu_yaw_offset_rad: 0.0      # gz IMU orientation is world (ENU) referenced: CHECK in the first run
+riva_navigation:
+  ros__parameters:
+    use_sim_time: true
+    geofence: [-20.0, -20.0, 20.0, -20.0, 20.0, 20.0, -20.0, 20.0]   # inside the 60 x 60 m water plane
+riva_motion_controller:
+  ros__parameters:
+    use_sim_time: true
+riva_safety_arbiter:
+  ros__parameters:
+    use_sim_time: true
+riva_gz_actuator_bridge:
+  ros__parameters:
+    use_sim_time: true
+riva_localization_evaluator:
+  ros__parameters:
+    use_sim_time: true
+riva_supervisor_heartbeat:
+  ros__parameters:
+    use_sim_time: true

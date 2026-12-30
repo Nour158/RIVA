@@ -1,0 +1,29 @@
+# RIVA Rev G hardware interface (Raspberry Pi 5 <-> ESP32-S3), ROS 2 Jazzy. Proposed - software team owns implementation.
+transport: micro-ROS over UART0 (Pi pin 8/10 <-> ESP32-S3 GPIO43/44), 921600 baud; fallback: custom serial bridge node
+frames: {base: base_link, odom: odom, map: map, imu: imu_link, gnss: gnss_link, camera: camera_optical_frame}
+commands (Pi -> ESP32):
+  /riva/cmd_vel:            {type: geometry_msgs/msg/Twist, rate_hz: 10, note: "linear.x m/s, angular.z rad/s; ESP32 allocates differential thrust"}
+  /riva/thrusters/cmd:      {type: std_msgs/msg/Float32MultiArray, rate_hz: 20, note: "[port, stbd] normalised -1..1 (debug/direct mode)"}
+  /riva/wings/cmd:          {type: std_msgs/msg/Float32MultiArray, note: "[port, stbd] joint q in rad (0 = stowed, 2.62 = 30 deg open)"}
+  /riva/conveyor/cmd:       {type: std_msgs/msg/Float32, note: "belt speed m/s, 0..0.15, negative = unjam reverse"}
+  /riva/arm:                {type: std_srvs/srv/SetBool, note: "request ARM; hardware still requires E-stop released"}
+state (ESP32 -> Pi):
+  /joint_states:            {type: sensor_msgs/msg/JointState, rate_hz: 20, joints: [wing_port_joint, wing_stbd_joint, conveyor_drive_joint]}
+  /riva/battery:            {type: sensor_msgs/msg/BatteryState, rate_hz: 2, source: INA226}
+  /riva/motor_currents:     {type: std_msgs/msg/Float32MultiArray, rate_hz: 10, note: "[wing_port, wing_stbd, conveyor] A from BTS7960 IS"}
+  /riva/safety:             {type: diagnostic_msgs/msg/DiagnosticArray, rate_hz: 2, fields: [estop, k2_state, leak, rc_link, mode, low_battery, limit_faults]}
+  /riva/rc:                 {type: std_msgs/msg/Int16MultiArray, rate_hz: 20, note: "raw iBUS channels"}
+sensors (Pi side):
+  /imu/data:                {type: sensor_msgs/msg/Imu, rate_hz: 100, driver: BNO085 (I2C1)}
+  /gnss/fix:                {type: sensor_msgs/msg/NavSatFix, rate_hz: 5, driver: NEO-M8N (UART2, nmea_navsat_driver or ublox_gps)}
+  /camera/image_raw:        {type: sensor_msgs/msg/Image, rate_hz: 15, driver: usb_cam / v4l2_camera}
+  /riva/detections:         {type: vision_msgs/msg/Detection2DArray, note: "AI detector output (software team)"}
+timeouts:
+  cmd_timeout_ms: 500       # no command -> thrusters neutral, AUTO disabled
+  rc_timeout_ms: 1000       # iBUS loss -> neutral
+  heartbeat_hz: 100         # ESP32 -> NE555 watchdog (hardware)
+limits:
+  total_current_A: 28
+  low_voltage_return_V: 12.4
+  critical_voltage_stop_V: 11.8
+  wing_current_trip_A: 0.7  # 300 ms

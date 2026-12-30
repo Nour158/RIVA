@@ -1,0 +1,12 @@
+/home/nour/RIVA_Experiments/quick_20261226_134710
+[WARN] [1798285630.471189246] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798285630.471199886] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Starting isolated Gazebo server
+Checking sensors and neutral output
+
+Checking motion
+to waypoint 1/1
+Speed before stop (m/s) 0.16318521389468785
+Checking latch and both ESCs
+Observed confirmation (wall seconds) 0.06373000299936393
+PASS moving software E-stop, neutral held 2 s. Displacement over check (m) 0.24623429526566462 remaining speed 0.08648583295444737

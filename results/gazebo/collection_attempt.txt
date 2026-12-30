@@ -1,0 +1,22 @@
+/home/nour/RIVA_Experiments/quick_20261226_141339
+[WARN] [1798287219.285247938] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798287219.285258086] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Starting isolated Gazebo server
+Checking sensors and neutral output
+
+SEARCH for mock foam target and empty bin
+Mock detection [3.64, 0.04]
+Checking both wing positions and roller velocity
+Wings rad [0.2501880106890169, 0.25016683503761605] roller rad/s 1.9999999995654048
+APPROACH using mock position
+to waypoint 1/1
+COLLECT awaiting measured roller motion and intake crossing
+all waypoints reached
+Status all waypoints reached count 0 feedback ages {'cmd': 0.01, 'safe': 0.01, 'loc': 0.01, 'nav': 0.01, 'odom': 0.01, 'count': 0.02}
+Target [8.362544541885745, 0.6180107998697888, 43645.743029979] subscribers [1, 1, 1] wings [0.48502664274941637, 0.48371535959046347] roller 1.9999999995652125
+Traceback (most recent call last):
+  File "/home/nour/RIVA_Collect_v2/check.py", line 112, in <module>
+    wait(lambda:deployed() and D['count'].data==1,50,'COLLECT awaiting measured roller motion and intake crossing')
+  File "/home/nour/RIVA_Collect_v2/check.py", line 50, in wait
+    raise RuntimeError('Timeout at '+label)
+RuntimeError: Timeout at COLLECT awaiting measured roller motion and intake crossing

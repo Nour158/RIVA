@@ -1,0 +1,57 @@
+{
+ "scenario": "control_steps",
+ "seed": 11,
+ "duration_s": 170.0,
+ "final_nav_state": null,
+ "final_nav_reason": null,
+ "events": [],
+ "position_rmse_m": 0.029554476195008974,
+ "position_max_err_m": 0.08868040910099603,
+ "heading_rmse_deg": 0.07015673631654902,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 170.1,
+  "DEGRADED": 0.0,
+  "LOST": 0.0
+ },
+ "max_surge_m_s": 0.34755677123207956,
+ "battery_used_wh_estimate": 2.9972585460408823,
+ "min_true_boundary_margin_m": 185.93811311479547,
+ "boundary_violated": false,
+ "heading_steps": [
+  {
+   "step_deg": 90.0,
+   "overshoot_deg": 2.5609548274595175,
+   "settling_time_s": 5.900000000000002,
+   "steady_state_error_deg": 0.056682048506505205,
+   "t_start": 20.0,
+   "target_deg": 90.0
+  },
+  {
+   "step_deg": -90.0,
+   "overshoot_deg": 2.603004874391947,
+   "settling_time_s": 5.899999999999999,
+   "steady_state_error_deg": 0.16420550887312907,
+   "t_start": 50.0,
+   "target_deg": 0.0
+  },
+  {
+   "step_deg": 170.0,
+   "overshoot_deg": 2.419219661595823,
+   "settling_time_s": 8.5,
+   "steady_state_error_deg": 0.14239349193117048,
+   "t_start": 80.0,
+   "target_deg": 170.0
+  },
+  {
+   "step_deg": 19.99999999999998,
+   "overshoot_deg": 2.9727180313047015,
+   "settling_time_s": 2.9000000000000057,
+   "steady_state_error_deg": 0.15922386505061495,
+   "t_start": 115.0,
+   "target_deg": -170.0
+  }
+ ],
+ "abs_heading_error_mean_deg_auto": 10.832814187777839,
+ "wall_time_s": 1.9
+}

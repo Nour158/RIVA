@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.8)
+project(riva_description)
+find_package(ament_cmake REQUIRED)
+install(DIRECTORY urdf meshes config launch worlds rviz DESTINATION share/${PROJECT_NAME})
+install(PROGRAMS scripts/riva_teleop_mixer.py scripts/riva_collection_sim.py scripts/riva_example_subscriber.py DESTINATION lib/${PROJECT_NAME})
+ament_package()
