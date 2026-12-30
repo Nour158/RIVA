@@ -1,0 +1,48 @@
+# RIVA Rev G simulation parameters (SI). Class per value: CALCULATED / ESTIMATED / SELLER_CLAIM / ASSUMED.
+robot:
+  base_link_cad_mm: [700, 0, 0]            # keel baseline
+  dry_mass_kg: 32.917   # CALCULATED (CAD, no contingency)
+  mass_contingency_kg: 3.10                # ESTIMATED (10 %) - add as payload for conservative runs
+  payload_cg_cad_mm: [545, 0, 255]         # bin centre
+  design_payload_kg: 5.0                   # bin/conveyor design limit (hydrostatic limit is higher - see max_payload.json)
+hydrostatics:                               # CALCULATED from hull offsets (hull.py)
+  case_B_mass_kg: 38.62
+  case_B_draft_m: 0.1155
+  case_B_trim_deg: 0.48
+  case_B_GM_T_m: 1.527
+  spawn_z_m: -0.1155       # place base_link this far below the water surface
+  buoyancy_box_per_hull_m: [1.30, 0.1289, 0.300]   # length, beam, height giving case-B displacement at case-B draft
+  hull_centre_y_m: 0.380
+hydrodynamics:                               # ESTIMATED (Fossen form; Hydrodynamics plugin tags in the xacro)
+  xUabsU: -83.6     # from resistance S03: 13.37 N at 0.40 m/s, wings 30 deg
+  xU: -2.0
+  yVabsV: -175      # 0.5 rho Cd A_lat, A_lat ~0.35 m2
+  nRabsR: -13.8     # quadratic yaw (S05)
+  added_mass: {xDotU: -1.9, yDotV: -58, nDotR: -9.5}
+thrusters:                                   # SELLER_CLAIM until V01 - replace with the measured curve
+  model: APISQUEEN U2 192W built-in ESC
+  positions_cad_mm: {port: [-58, 380, 105], stbd: [-58, -380, 105]}
+  axis: [1, 0, 0]
+  max_forward_N: 15.7         # 1.6 kgf @ 12 V claim
+  reverse_ratio: 0.7          # ASSUMED
+  propeller_diameter_m: 0.060 # ASSUMED (not published)
+  thrust_coefficient_gz: 0.00422   # thrust = Ct rho omega^2 D^4, omega_max ~536 rad/s (500 KV x 12.8 V x 0.8)
+  pwm_us: {min: 1000, neutral: 1500, max: 2000, rate_hz: 50}
+  time_constant_s: 0.15       # ASSUMED
+wings:
+  joint_zero: stowed (theta = 180 deg); q = 180 deg - theta; operating q = 142-155 deg (theta 25-38)
+  limits_rad: [0.0, 2.7053]
+  max_speed_rad_s: 0.6702     # 38 deg/s (32 rpm / 5); command 0.17 rad/s (10 deg/s)
+  hold_torque_Nm: 3.87        # CALCULATED, SF 2
+conveyor:
+  belt_speed_m_s: 0.10
+  roller_radius_m: 0.030
+  roller_speed_rad_s: 3.33
+sensors:
+  camera: {frame: camera_optical_frame, pitch_down_deg: 10, fov_h_deg: 60, rate_hz: 15}
+  gnss: {frame: gnss_link, rate_hz: 5, cep50_m: 2.5}     # acceptance V13
+  imu: {frame: imu_link, rate_hz: 100}
+limitations:
+  - Gazebo not run by the designer; check plugin behaviour in gz sim Harmonic.
+  - Hydrodynamic and added-mass values are estimates; tune with V09 tow/speed data.
+  - Thrust model is a seller claim; replace with V01 bollard curve.

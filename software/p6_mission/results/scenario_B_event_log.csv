@@ -1,0 +1,18 @@
+mode,seq,t_ms,event,state,detail,data
+SIMULATION,0,0,SYSTEM_START,IDLE,Disarmed; waiting for operator,{}
+SIMULATION,1,0,NAV_REQUEST,IDLE,HOLD: startup,"{""request_id"": 1}"
+SIMULATION,2,50,CONVEYOR_STATE,IDLE,STOPPED,{}
+SIMULATION,3,550,STATE_TRANSITION,PREFLIGHT,IDLE -> PREFLIGHT: operator start,"{""reason"": ""operator start"", ""source"": ""IDLE"", ""target"": ""PREFLIGHT""}"
+SIMULATION,4,550,OPERATOR_COMMAND,PREFLIGHT,start: accepted,{}
+SIMULATION,5,550,PREFLIGHT_PASSED,PREFLIGHT,waiting for explicit arm,{}
+SIMULATION,6,1600,STATE_TRANSITION,SEARCH,PREFLIGHT -> SEARCH: operator armed,"{""reason"": ""operator armed"", ""source"": ""PREFLIGHT"", ""target"": ""SEARCH""}"
+SIMULATION,7,1600,NAV_REQUEST,SEARCH,SEARCH: operator armed,"{""request_id"": 2}"
+SIMULATION,8,1600,OPERATOR_COMMAND,SEARCH,arm: accepted,{}
+SIMULATION,9,3100,SIMULATION_INJECTION,SEARCH,waste = True,{}
+SIMULATION,10,3600,TARGET_CONFIRMED,SEARCH,track 0,"{""confidence"": 0.86, ""consecutive_frames"": 5}"
+SIMULATION,11,3600,STATE_TRANSITION,APPROACH,SEARCH -> APPROACH: persistent target 0,"{""reason"": ""persistent target 0"", ""source"": ""SEARCH"", ""target"": ""APPROACH""}"
+SIMULATION,12,3600,NAV_REQUEST,APPROACH,APPROACH: persistent target 0,"{""request_id"": 3}"
+SIMULATION,13,5100,SIMULATION_INJECTION,APPROACH,target_loss = True,{}
+SIMULATION,14,5750,TARGET_LOST,APPROACH,track 0,{}
+SIMULATION,15,5750,STATE_TRANSITION,SEARCH,APPROACH -> SEARCH: approach cancelled: target lost,"{""reason"": ""approach cancelled: target lost"", ""source"": ""APPROACH"", ""target"": ""SEARCH""}"
+SIMULATION,16,5750,NAV_REQUEST,SEARCH,SEARCH: approach cancelled: target lost,"{""request_id"": 4}"

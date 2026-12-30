@@ -1,0 +1,69 @@
+SIMULATION ONLY - no camera, robot or hardware was used.
+
+Scenario A: Successful mission
+  States: IDLE > PREFLIGHT > SEARCH > APPROACH > COLLECT > SEARCH
+  Simulated time: 16.0 s | confirmed items: 1
+  PASS  Starts in IDLE, disarmed and neutral
+  PASS  Preflight passes but does not arm by itself
+  PASS  SEARCH begins only after explicit arming
+  PASS  Reaches APPROACH
+  PASS  Reaches COLLECT
+  PASS  Item confirmed by simulated intake feedback
+  PASS  Resumes SEARCH
+  PASS  Lock confirmed before conveyor confirmed
+  PASS  Conveyor stopped and wings closed while searching
+  PASS  Exactly one item counted
+  PASS  Recorded replay gives an identical event log and trace
+
+Scenario B: Target lost during approach
+  States: IDLE > PREFLIGHT > SEARCH > APPROACH > SEARCH
+  Simulated time: 7.8 s | confirmed items: 0
+  PASS  Starts in IDLE, disarmed and neutral
+  PASS  Preflight passes but does not arm by itself
+  PASS  SEARCH begins only after explicit arming
+  PASS  Reaches APPROACH
+  PASS  Approach cancelled, back to SEARCH
+  PASS  TARGET_LOST logged
+  PASS  Never entered COLLECT and nothing counted
+  PASS  Recorded replay gives an identical event log and trace
+
+Scenario C: Bin full, return home
+  States: IDLE > PREFLIGHT > SEARCH > APPROACH > COLLECT > RETURN > IDLE
+  Simulated time: 22.1 s | confirmed items: 0
+  PASS  Starts in IDLE, disarmed and neutral
+  PASS  Preflight passes but does not arm by itself
+  PASS  SEARCH begins only after explicit arming
+  PASS  Collection under way
+  PASS  Return requested
+  PASS  Conveyor stopped
+  PASS  Reaches home and disarms
+  PASS  No item invented
+  PASS  Recorded replay gives an identical event log and trace
+
+Scenario D: GPS failure, unsafe return rejected
+  States: IDLE > PREFLIGHT > SEARCH > SAFE_STOP
+  Simulated time: 8.7 s | confirmed items: 0
+  PASS  Starts in IDLE, disarmed and neutral
+  PASS  Preflight passes but does not arm by itself
+  PASS  SEARCH begins only after explicit arming
+  PASS  Enters SAFE_STOP
+  PASS  Return explicitly rejected
+  PASS  P5 disarmed with neutral outputs
+  PASS  GPS recovery alone does not restart the mission
+  PASS  Recorded replay gives an identical event log and trace
+
+Scenario E: Emergency stop, no automatic restart
+  States: IDLE > PREFLIGHT > SEARCH > APPROACH > COLLECT > FAULT > IDLE > PREFLIGHT > SEARCH > APPROACH
+  Simulated time: 18.1 s | confirmed items: 0
+  PASS  Starts in IDLE, disarmed and neutral
+  PASS  Preflight passes but does not arm by itself
+  PASS  SEARCH begins only after explicit arming
+  PASS  Conveyor and propulsion active before the stop
+  PASS  P5 neutral and P6 in FAULT on the next tick
+  PASS  Reset refused while E-stop is pressed
+  PASS  Releasing E-stop does not restart
+  PASS  Reset returns to IDLE, still disarmed
+  PASS  Runs again only after new preflight and explicit arm
+  PASS  Recorded replay gives an identical event log and trace
+
+OVERALL: PASS

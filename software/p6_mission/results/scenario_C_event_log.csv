@@ -1,0 +1,32 @@
+mode,seq,t_ms,event,state,detail,data
+SIMULATION,0,0,SYSTEM_START,IDLE,Disarmed; waiting for operator,{}
+SIMULATION,1,0,NAV_REQUEST,IDLE,HOLD: startup,"{""request_id"": 1}"
+SIMULATION,2,50,CONVEYOR_STATE,IDLE,STOPPED,{}
+SIMULATION,3,550,STATE_TRANSITION,PREFLIGHT,IDLE -> PREFLIGHT: operator start,"{""reason"": ""operator start"", ""source"": ""IDLE"", ""target"": ""PREFLIGHT""}"
+SIMULATION,4,550,OPERATOR_COMMAND,PREFLIGHT,start: accepted,{}
+SIMULATION,5,550,PREFLIGHT_PASSED,PREFLIGHT,waiting for explicit arm,{}
+SIMULATION,6,1600,STATE_TRANSITION,SEARCH,PREFLIGHT -> SEARCH: operator armed,"{""reason"": ""operator armed"", ""source"": ""PREFLIGHT"", ""target"": ""SEARCH""}"
+SIMULATION,7,1600,NAV_REQUEST,SEARCH,SEARCH: operator armed,"{""request_id"": 2}"
+SIMULATION,8,1600,OPERATOR_COMMAND,SEARCH,arm: accepted,{}
+SIMULATION,9,3100,SIMULATION_INJECTION,SEARCH,auto_intake = False,{}
+SIMULATION,10,3100,SIMULATION_INJECTION,SEARCH,waste = True,{}
+SIMULATION,11,3600,TARGET_CONFIRMED,SEARCH,track 0,"{""confidence"": 0.86, ""consecutive_frames"": 5}"
+SIMULATION,12,3600,STATE_TRANSITION,APPROACH,SEARCH -> APPROACH: persistent target 0,"{""reason"": ""persistent target 0"", ""source"": ""SEARCH"", ""target"": ""APPROACH""}"
+SIMULATION,13,3600,NAV_REQUEST,APPROACH,APPROACH: persistent target 0,"{""request_id"": 3}"
+SIMULATION,14,9550,STATE_TRANSITION,COLLECT,APPROACH -> COLLECT: navigation reports collection ready,"{""reason"": ""navigation reports collection ready"", ""source"": ""APPROACH"", ""target"": ""COLLECT""}"
+SIMULATION,15,9550,NAV_REQUEST,COLLECT,HOLD: wait for wings,"{""request_id"": 4}"
+SIMULATION,16,9600,WINGS_OPEN_REQUESTED,COLLECT,accepted by P5; not yet confirmed,{}
+SIMULATION,17,10500,WINGS_LOCK_CONFIRMED,COLLECT,both open switches and both locks,{}
+SIMULATION,18,10550,CONVEYOR_STATE,COLLECT,RUNNING,{}
+SIMULATION,19,10550,CONVEYOR_CONFIRMED,COLLECT,output 0.6,{}
+SIMULATION,20,10550,NAV_REQUEST,COLLECT,COLLECT: move target into intake,"{""request_id"": 5}"
+SIMULATION,21,10550,SIMULATION_INJECTION,COLLECT,bin_full = True,{}
+SIMULATION,22,10600,CONVEYOR_STATE,COLLECT,STOPPED,{}
+SIMULATION,23,10600,STATE_TRANSITION,RETURN,COLLECT -> RETURN: BIN_FULL,"{""reason"": ""BIN_FULL"", ""source"": ""COLLECT"", ""target"": ""RETURN""}"
+SIMULATION,24,10600,CONVEYOR_STOP_REQUESTED,RETURN,return,{}
+SIMULATION,25,10600,NAV_REQUEST,RETURN,RETURN: BIN_FULL,"{""request_id"": 6}"
+SIMULATION,26,10600,WINGS_CLOSE_REQUESTED,RETURN,accepted by P5,{}
+SIMULATION,27,10650,CONVEYOR_STOP_CONFIRMED,RETURN,zero output reported,{}
+SIMULATION,28,22100,MISSION_COMPLETE,RETURN,home reached and disarmed,{}
+SIMULATION,29,22100,STATE_TRANSITION,IDLE,RETURN -> IDLE: home reached,"{""reason"": ""home reached"", ""source"": ""RETURN"", ""target"": ""IDLE""}"
+SIMULATION,30,22100,NAV_REQUEST,IDLE,HOLD: idle,"{""request_id"": 7}"

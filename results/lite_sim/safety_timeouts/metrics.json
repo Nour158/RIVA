@@ -1,0 +1,82 @@
+{
+ "scenario": "safety_timeouts",
+ "seed": 14,
+ "duration_s": 100.0,
+ "final_nav_state": null,
+ "final_nav_reason": null,
+ "events": [
+  [
+   10.0,
+   "controller stops publishing (lost command)"
+  ],
+  [
+   20.0,
+   "controller resumes"
+  ],
+  [
+   30.0,
+   "manual override ON (turn left)"
+  ],
+  [
+   40.0,
+   "manual override OFF"
+  ],
+  [
+   50.0,
+   "software E-stop"
+  ],
+  [
+   55.0,
+   "E-stop reset: auto source is still commanding motion"
+  ],
+  [
+   55.0,
+   "E-stop reset attempt while auto still commands"
+  ],
+  [
+   60.0,
+   "controller idle for reset"
+  ],
+  [
+   61.0,
+   "E-stop reset: E-stop reset"
+  ],
+  [
+   61.0,
+   "E-stop reset attempt with inputs stale"
+  ],
+  [
+   62.0,
+   "controller resumes"
+  ],
+  [
+   75.0,
+   "supervisor heartbeat stops"
+  ]
+ ],
+ "position_rmse_m": 0.03284024463689641,
+ "position_max_err_m": 0.16606725653504043,
+ "heading_rmse_deg": 0.07232400375898701,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 100.1,
+  "DEGRADED": 0.0,
+  "LOST": 0.0
+ },
+ "max_surge_m_s": 0.36457523355033794,
+ "battery_used_wh_estimate": 1.7344315954202898,
+ "min_true_boundary_margin_m": 189.95362908109928,
+ "boundary_violated": false,
+ "heading_steps": [],
+ "abs_heading_error_mean_deg_auto": 26.925483792946107,
+ "safety_checks": {
+  "lost_command_to_neutral_s": 0.5,
+  "manual_takes_over_s": 0.0,
+  "estop_to_neutral_s": 0.0,
+  "estop_still_latched_at_58s": true,
+  "auto_resumed_after_reset_s": 0.0,
+  "heartbeat_loss_to_neutral_s": 1.0,
+  "note": "resolution is the 0.1 s log period; the timeout itself is 0.5 s (command) / 1.0 s (heartbeat)"
+ },
+ "wall_time_s": 1.1
+}

@@ -1,0 +1,29 @@
+{
+ "scenario": "nav_obstacle",
+ "seed": 24,
+ "duration_s": 180.1,
+ "final_nav_state": "COMPLETED",
+ "final_nav_reason": "all waypoints reached",
+ "events": [],
+ "position_rmse_m": 0.031391463913832254,
+ "position_max_err_m": 0.07597343937928114,
+ "heading_rmse_deg": 0.062043584286780015,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 180.2,
+  "DEGRADED": 0.0,
+  "LOST": 0.0
+ },
+ "max_surge_m_s": 0.35369559692621905,
+ "battery_used_wh_estimate": 3.429083388041761,
+ "min_true_boundary_margin_m": 5.0,
+ "boundary_violated": false,
+ "min_clearance_to_obstacle_surface_m": 1.5989223176368261,
+ "replans": 1,
+ "time_in_nav_state_s": {
+  "NAVIGATING": 160.1,
+  "HOLD_OBSTACLE": 10.0,
+  "COMPLETED": 10.1
+ },
+ "wall_time_s": 3.3
+}

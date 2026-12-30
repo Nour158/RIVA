@@ -1,0 +1,75 @@
+<?xml version="1.0"?>
+<!-- RIVA Rev G pond world (Gazebo Harmonic). APPROXIMATE: graded buoyancy (water below z=0), linear damping on debris, no waves or current. -->
+<sdf version="1.9"><world name="pond">
+  <physics name="2ms" type="ignored"><max_step_size>0.002</max_step_size><real_time_factor>1</real_time_factor></physics>
+  <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+  <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+  <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+  <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors"><render_engine>ogre2</render_engine></plugin>
+  <plugin filename="gz-sim-imu-system" name="gz::sim::systems::Imu"/>
+  <plugin filename="gz-sim-navsat-system" name="gz::sim::systems::NavSat"/>
+  <!-- SceneBroadcaster provides world poses. PosePublisher requires a model. -->
+  <plugin filename="gz-sim-buoyancy-system" name="gz::sim::systems::Buoyancy">
+    <graded_buoyancy><default_density>1000</default_density><density_change><above_depth>0</above_depth><density>1</density></density_change></graded_buoyancy>
+  </plugin>
+  <gravity>0 0 -9.81</gravity>
+  <spherical_coordinates><surface_model>EARTH_WGS84</surface_model><latitude_deg>30.0444</latitude_deg><longitude_deg>31.2357</longitude_deg><elevation>0</elevation></spherical_coordinates>
+  <light type="directional" name="sun"><direction>-0.5 0.1 -0.9</direction><diffuse>1 1 1 1</diffuse></light>
+  <model name="water_surface"><static>true</static><link name="l"><visual name="v"><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry>
+    <material><diffuse>0.1 0.35 0.5 0.6</diffuse></material></visual></link></model>
+  <model name="pond_floor"><static>true</static><pose>0 0 -1.5 0 0 0</pose><link name="l"><collision name="c"><geometry><plane><normal>0 0 1</normal><size>60 60</size></plane></geometry></collision></link></model>
+  <model name="debris_bottle_00"><pose>6.56 -2.09 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.03</mass><inertia><ixx>1.092e-04</ixx><iyy>1.092e-04</iyy><izz>1.838e-05</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.035</radius><length>0.2</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.035</radius><length>0.2</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_can_01"><pose>10.16 -2.57 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.015</mass><inertia><ixx>2.208e-05</ixx><iyy>2.208e-05</iyy><izz>8.168e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.033</radius><length>0.12</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.033</radius><length>0.12</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_cup_02"><pose>8.89 -0.81 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.01</mass><inertia><ixx>1.233e-05</ixx><iyy>1.233e-05</iyy><izz>8.000e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.04</radius><length>0.1</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.04</radius><length>0.1</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_foam_03"><pose>3.64 0.04 0.02 0 0 0</pose><link name="link"><inertial><mass>0.008</mass><inertia><ixx>3.467e-06</ixx><iyy>7.733e-06</iyy><izz>9.067e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.1 0.06 0.04</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.06 0.04</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_bag_04"><pose>3.41 -0.4 0.02 0 0 0</pose><link name="link"><inertial><mass>0.006</mass><inertia><ixx>7.250e-06</ixx><iyy>1.130e-05</iyy><izz>1.845e-05</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.15 0.12 0.01</size></box></geometry></collision><visual name="v"><geometry><box><size>0.15 0.12 0.01</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_weed_05"><pose>3.77 -2.46 0.02 0 0 0</pose><link name="link"><inertial><mass>0.4</mass><inertia><ixx>1.417e-03</ixx><iyy>2.167e-03</iyy><izz>3.417e-03</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.25 0.2 0.05</size></box></geometry></collision><visual name="v"><geometry><box><size>0.25 0.2 0.05</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_bottle_06"><pose>7.67 1.96 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.03</mass><inertia><ixx>1.092e-04</ixx><iyy>1.092e-04</iyy><izz>1.838e-05</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.035</radius><length>0.2</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.035</radius><length>0.2</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_can_07"><pose>4.36 -1.66 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.015</mass><inertia><ixx>2.208e-05</ixx><iyy>2.208e-05</iyy><izz>8.168e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.033</radius><length>0.12</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.033</radius><length>0.12</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_cup_08"><pose>9.9 2.69 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.01</mass><inertia><ixx>1.233e-05</ixx><iyy>1.233e-05</iyy><izz>8.000e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.04</radius><length>0.1</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.04</radius><length>0.1</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_foam_09"><pose>9.35 -0.62 0.02 0 0 0</pose><link name="link"><inertial><mass>0.008</mass><inertia><ixx>3.467e-06</ixx><iyy>7.733e-06</iyy><izz>9.067e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.1 0.06 0.04</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.06 0.04</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_bag_10"><pose>13.74 -2.72 0.02 0 0 0</pose><link name="link"><inertial><mass>0.006</mass><inertia><ixx>7.250e-06</ixx><iyy>1.130e-05</iyy><izz>1.845e-05</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.15 0.12 0.01</size></box></geometry></collision><visual name="v"><geometry><box><size>0.15 0.12 0.01</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_weed_11"><pose>12.44 -1.26 0.02 0 0 0</pose><link name="link"><inertial><mass>0.4</mass><inertia><ixx>1.417e-03</ixx><iyy>2.167e-03</iyy><izz>3.417e-03</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.25 0.2 0.05</size></box></geometry></collision><visual name="v"><geometry><box><size>0.25 0.2 0.05</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_bottle_12"><pose>4.59 -2.29 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.03</mass><inertia><ixx>1.092e-04</ixx><iyy>1.092e-04</iyy><izz>1.838e-05</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.035</radius><length>0.2</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.035</radius><length>0.2</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_can_13"><pose>6.39 1.9 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.015</mass><inertia><ixx>2.208e-05</ixx><iyy>2.208e-05</iyy><izz>8.168e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.033</radius><length>0.12</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.033</radius><length>0.12</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_cup_14"><pose>4.99 0.49 0.02 1.5708 0 0</pose><link name="link"><inertial><mass>0.01</mass><inertia><ixx>1.233e-05</ixx><iyy>1.233e-05</iyy><izz>8.000e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><cylinder><radius>0.04</radius><length>0.1</length></cylinder></geometry></collision><visual name="v"><geometry><cylinder><radius>0.04</radius><length>0.1</length></cylinder></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_foam_15"><pose>10.03 -0.77 0.02 0 0 0</pose><link name="link"><inertial><mass>0.008</mass><inertia><ixx>3.467e-06</ixx><iyy>7.733e-06</iyy><izz>9.067e-06</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.1 0.06 0.04</size></box></geometry></collision><visual name="v"><geometry><box><size>0.1 0.06 0.04</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_bag_16"><pose>9.03 -2.62 0.02 0 0 0</pose><link name="link"><inertial><mass>0.006</mass><inertia><ixx>7.250e-06</ixx><iyy>1.130e-05</iyy><izz>1.845e-05</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.15 0.12 0.01</size></box></geometry></collision><visual name="v"><geometry><box><size>0.15 0.12 0.01</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+  <model name="debris_weed_17"><pose>3.66 -1.76 0.02 0 0 0</pose><link name="link"><inertial><mass>0.4</mass><inertia><ixx>1.417e-03</ixx><iyy>2.167e-03</iyy><izz>3.417e-03</izz></inertia></inertial>
+    <collision name="c"><geometry><box><size>0.25 0.2 0.05</size></box></geometry></collision><visual name="v"><geometry><box><size>0.25 0.2 0.05</size></box></geometry><material><diffuse>0.9 0.8 0.2 1</diffuse></material></visual>
+    <velocity_decay><linear>0.4</linear><angular>0.4</angular></velocity_decay></link></model>
+</world></sdf>

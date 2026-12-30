@@ -1,0 +1,12 @@
+/home/nour/RIVA_Experiments/quick_20261226_140329
+[WARN] [1798286609.247040537] [rcl]: ROS_LOCALHOST_ONLY is deprecated but still honored if it is enabled. Use ROS_AUTOMATIC_DISCOVERY_RANGE and ROS_STATIC_PEERS instead.
+[WARN] [1798286609.247051187] [rcl]: 'localhost_only' is enabled, 'automatic_discovery_range' and 'static_peers' will be ignored.
+Starting isolated Gazebo server
+Checking sensors and neutral output
+
+Checking motion
+to waypoint 1/1
+AUTO speed 0.1669999609827784 m/s. Stopping only the simulated supervisor heartbeat.
+Waiting for heartbeat timeout and neutral ESCs
+Fault ['supervisor heartbeat lost'] ESCs 1500 1500
+PASS heartbeat lost during AUTO, both ESCs neutral for 2 simulated seconds

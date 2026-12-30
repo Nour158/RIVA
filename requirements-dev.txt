@@ -1,0 +1,6 @@
+# Laptop / CI requirements for the ROS-independent cores, tests and the lite simulator.
+# (On Ubuntu 24.04 with ROS 2 Jazzy these come from apt: python3-numpy python3-matplotlib python3-yaml python3-pytest.)
+numpy>=1.26
+matplotlib>=3.6
+PyYAML>=6.0
+pytest>=7.4

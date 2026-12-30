@@ -1,0 +1,114 @@
+RIVA P6 automated tests. SIMULATION ONLY.
+Command: python -m unittest discover -s tests -t . -v
+RIVA_P4_PATH = Andrew's V0.2 handoff, RIVA_P5_NOTEBOOK = Jaslim's updated notebook (25 December 2026)
+Python 3.13.18
+
+test_bad_values_are_refused (tests.test_interfaces.Config.test_bad_values_are_refused) ... ok
+test_transition_table_matches_the_code (tests.test_interfaces.Documentation.test_transition_table_matches_the_code) ... ok
+test_andrews_real_pipeline (tests.test_interfaces.P4Contract.test_andrews_real_pipeline) ... ok
+test_changed_track_restarts_persistence (tests.test_interfaces.P4Contract.test_changed_track_restarts_persistence) ... ok
+test_duplicate_and_out_of_order_frames (tests.test_interfaces.P4Contract.test_duplicate_and_out_of_order_frames) ... ok
+test_good_frame (tests.test_interfaces.P4Contract.test_good_frame) ... ok
+test_missing_field_is_an_error (tests.test_interfaces.P4Contract.test_missing_field_is_an_error) ... ok
+test_recorded_jsonl (tests.test_interfaces.P4Contract.test_recorded_jsonl) ... ok
+test_rejections (tests.test_interfaces.P4Contract.test_rejections) ... ok
+test_only_the_adapter_touches_p5 (tests.test_interfaces.P5Contract.test_only_the_adapter_touches_p5) ... ok
+test_single_sequence_stream (tests.test_interfaces.P5Contract.test_single_sequence_stream) ... ok
+test_vendored_p5_is_jaslims_code_unchanged (tests.test_interfaces.P5Contract.test_vendored_p5_is_jaslims_code_unchanged) ... ok
+test_collection_signal_before_conveyor_runs_is_ignored (tests.test_mission.ExtraSafetyCases.test_collection_signal_before_conveyor_runs_is_ignored) ... ok
+test_collection_signal_outside_collect_is_ignored (tests.test_mission.ExtraSafetyCases.test_collection_signal_outside_collect_is_ignored) ... ok
+test_gps_loss_while_returning (tests.test_mission.ExtraSafetyCases.test_gps_loss_while_returning) ... ok
+test_leak_stops_and_requests_operator (tests.test_mission.ExtraSafetyCases.test_leak_stops_and_requests_operator) ... ok
+test_nav_silence_and_propulsion_loss (tests.test_mission.ExtraSafetyCases.test_nav_silence_and_propulsion_loss) ... ok
+test_non_finite_p5_sensor (tests.test_mission.ExtraSafetyCases.test_non_finite_p5_sensor)
+P5 reports NaN as an unusable reading and disarms; P6 names the cause. ... ok
+test_obstacle_cancels_approach (tests.test_mission.ExtraSafetyCases.test_obstacle_cancels_approach) ... ok
+test_obstacle_holds_then_times_out (tests.test_mission.ExtraSafetyCases.test_obstacle_holds_then_times_out) ... ok
+test_one_event_counts_once (tests.test_mission.ExtraSafetyCases.test_one_event_counts_once) ... ok
+test_p5_disarming_by_itself_is_a_fault (tests.test_mission.ExtraSafetyCases.test_p5_disarming_by_itself_is_a_fault) ... ok
+test_safety_beats_operator_in_same_step (tests.test_mission.ExtraSafetyCases.test_safety_beats_operator_in_same_step) ... ok
+test_second_item_while_clearing_is_counted (tests.test_mission.ExtraSafetyCases.test_second_item_while_clearing_is_counted) ... ok
+test_several_items (tests.test_mission.ExtraSafetyCases.test_several_items) ... ok
+test_too_little_energy_blocks_return (tests.test_mission.ExtraSafetyCases.test_too_little_energy_blocks_return) ... ok
+test_unconfirmed_collection_is_not_counted_or_repeated (tests.test_mission.ExtraSafetyCases.test_unconfirmed_collection_is_not_counted_or_repeated) ... ok
+test_vision_silence_stops_search (tests.test_mission.ExtraSafetyCases.test_vision_silence_stops_search) ... ok
+test_01_safe_startup (tests.test_mission.RequiredCases.test_01_safe_startup) ... ok
+test_02_preflight_failure (tests.test_mission.RequiredCases.test_02_preflight_failure) ... ok
+test_03_explicit_arming (tests.test_mission.RequiredCases.test_03_explicit_arming) ... ok
+test_04_search_to_approach (tests.test_mission.RequiredCases.test_04_search_to_approach) ... ok
+test_05_target_persistence (tests.test_mission.RequiredCases.test_05_target_persistence) ... ok
+test_06_target_loss_during_approach (tests.test_mission.RequiredCases.test_06_target_loss_during_approach) ... ok
+test_07_stale_or_invalid_vision (tests.test_mission.RequiredCases.test_07_stale_or_invalid_vision) ... ok
+test_08_wing_lock_before_conveyor (tests.test_mission.RequiredCases.test_08_wing_lock_before_conveyor) ... ok
+test_09_collection_confirmation (tests.test_mission.RequiredCases.test_09_collection_confirmation) ... ok
+test_10_full_bin_and_return (tests.test_mission.RequiredCases.test_10_full_bin_and_return) ... ok
+test_11_low_battery (tests.test_mission.RequiredCases.test_11_low_battery) ... ok
+test_12_localization_failure_rejects_return (tests.test_mission.RequiredCases.test_12_localization_failure_rejects_return) ... ok
+test_13_communication_loss (tests.test_mission.RequiredCases.test_13_communication_loss) ... ok
+test_14_conveyor_jam_and_wing_fault (tests.test_mission.RequiredCases.test_14_conveyor_jam_and_wing_fault) ... ok
+test_15_emergency_stop (tests.test_mission.RequiredCases.test_15_emergency_stop) ... ok
+test_16_manual_override (tests.test_mission.RequiredCases.test_16_manual_override) ... ok
+test_17_invalid_or_stale_telemetry (tests.test_mission.RequiredCases.test_17_invalid_or_stale_telemetry) ... ok
+test_18_operator_abort (tests.test_mission.RequiredCases.test_18_operator_abort) ... ok
+test_19_reset_and_explicit_rearm (tests.test_mission.RequiredCases.test_19_reset_and_explicit_rearm) ... ok
+test_20_invalid_transitions (tests.test_mission.RequiredCases.test_20_invalid_transitions) ... ok
+test_all_scenarios_and_their_replays (tests.test_replay_and_stress.ReplayAndLogs.test_all_scenarios_and_their_replays) ... ok
+test_exports (tests.test_replay_and_stress.ReplayAndLogs.test_exports) ... ok
+test_invariants (tests.test_replay_and_stress.Stress.test_invariants) ... ok
+test_every_export_says_simulation (tests.test_review_regressions.Item10_Labels.test_every_export_says_simulation) ... ok
+test_bad_frame_never_authorizes_collect_and_holds_motion (tests.test_review_regressions.Item1_CollectAuthorization.test_bad_frame_never_authorizes_collect_and_holds_motion) ... ok
+test_blind_creep_during_collect_is_bounded (tests.test_review_regressions.Item1_CollectAuthorization.test_blind_creep_during_collect_is_bounded) ... ok
+test_good_frame_does_authorize_collect (tests.test_review_regressions.Item1_CollectAuthorization.test_good_frame_does_authorize_collect) ... ok
+test_motion_resumes_after_one_bad_frame (tests.test_review_regressions.Item1_CollectAuthorization.test_motion_resumes_after_one_bad_frame) ... ok
+test_silent_camera_holds_motion_before_the_loss_timeout (tests.test_review_regressions.Item1_CollectAuthorization.test_silent_camera_holds_motion_before_the_loss_timeout) ... ok
+test_andrews_labels_are_accepted_in_any_case (tests.test_review_regressions.Item2_VisionValidation.test_andrews_labels_are_accepted_in_any_case) ... ok
+test_camera_restart_cancels_approach_then_recovers (tests.test_review_regressions.Item2_VisionValidation.test_camera_restart_cancels_approach_then_recovers) ... ok
+test_camera_restart_starts_persistence_again (tests.test_review_regressions.Item2_VisionValidation.test_camera_restart_starts_persistence_again) ... ok
+test_exact_duplicate_is_ignored_without_losing_the_target (tests.test_review_regressions.Item2_VisionValidation.test_exact_duplicate_is_ignored_without_losing_the_target) ... ok
+test_field_rejections (tests.test_review_regressions.Item2_VisionValidation.test_field_rejections) ... ok
+test_rejected_frame_breaks_persistence (tests.test_review_regressions.Item2_VisionValidation.test_rejected_frame_breaks_persistence) ... ok
+test_repeated_capture_time_never_persists (tests.test_review_regressions.Item2_VisionValidation.test_repeated_capture_time_never_persists) ... ok
+test_restart_and_new_target_in_one_step_is_not_the_old_target (tests.test_review_regressions.Item2_VisionValidation.test_restart_and_new_target_in_one_step_is_not_the_old_target)
+The new camera session reuses track 0 for something else before P6 has reacted. ... ok
+test_time_running_backwards_is_rejected (tests.test_review_regressions.Item2_VisionValidation.test_time_running_backwards_is_rejected) ... ok
+test_active_safety_sensor_without_a_latched_fault (tests.test_review_regressions.Item3_Telemetry.test_active_safety_sensor_without_a_latched_fault) ... ok
+test_disarmed_p5_with_active_output_is_a_fault (tests.test_review_regressions.Item3_Telemetry.test_disarmed_p5_with_active_output_is_a_fault) ... ok
+test_every_field_is_required_and_typed (tests.test_review_regressions.Item3_Telemetry.test_every_field_is_required_and_typed) ... ok
+test_malformed_replies_fail_closed (tests.test_review_regressions.Item3_Telemetry.test_malformed_replies_fail_closed) ... ok
+test_out_of_range_values (tests.test_review_regressions.Item3_Telemetry.test_out_of_range_values) ... ok
+test_sensor_value_and_quality_must_agree (tests.test_review_regressions.Item3_Telemetry.test_sensor_value_and_quality_must_agree) ... ok
+test_unknown_fault_code_still_stops (tests.test_review_regressions.Item3_Telemetry.test_unknown_fault_code_still_stops) ... ok
+test_unsafe_link_flags_while_armed (tests.test_review_regressions.Item3_Telemetry.test_unsafe_link_flags_while_armed) ... ok
+test_arm_with_all_replies_lost_is_still_cancelled (tests.test_review_regressions.Item4_CommandResponses.test_arm_with_all_replies_lost_is_still_cancelled) ... ok
+test_collection_does_not_finish_without_replies (tests.test_review_regressions.Item4_CommandResponses.test_collection_does_not_finish_without_replies) ... ok
+test_command_response_alone_does_not_confirm_the_conveyor (tests.test_review_regressions.Item4_CommandResponses.test_command_response_alone_does_not_confirm_the_conveyor) ... ok
+test_delayed_telemetry_does_not_confirm_a_newer_command (tests.test_review_regressions.Item4_CommandResponses.test_delayed_telemetry_does_not_confirm_a_newer_command) ... ok
+test_fault_in_a_command_response_stops_before_the_next_command (tests.test_review_regressions.Item4_CommandResponses.test_fault_in_a_command_response_stops_before_the_next_command) ... ok
+test_item_is_not_counted_on_old_telemetry (tests.test_review_regressions.Item4_CommandResponses.test_item_is_not_counted_on_old_telemetry) ... ok
+test_item_waits_for_the_next_good_reply (tests.test_review_regressions.Item4_CommandResponses.test_item_waits_for_the_next_good_reply) ... ok
+test_lost_arm_acknowledgement_does_not_leave_p5_armed (tests.test_review_regressions.Item4_CommandResponses.test_lost_arm_acknowledgement_does_not_leave_p5_armed) ... ok
+test_no_motion_is_requested_without_a_reply (tests.test_review_regressions.Item4_CommandResponses.test_no_motion_is_requested_without_a_reply) ... ok
+test_unconfirmed_conveyor_stop_ends_in_safe_stop (tests.test_review_regressions.Item4_CommandResponses.test_unconfirmed_conveyor_stop_ends_in_safe_stop) ... ok
+test_confirmed_safe_stop_stays_safe_stop (tests.test_review_regressions.Item5_ReturnAndSafeStop.test_confirmed_safe_stop_stays_safe_stop) ... ok
+test_delayed_telemetry_does_not_confirm_the_stop (tests.test_review_regressions.Item5_ReturnAndSafeStop.test_delayed_telemetry_does_not_confirm_the_stop) ... ok
+test_invalid_telemetry_also_escalates (tests.test_review_regressions.Item5_ReturnAndSafeStop.test_invalid_telemetry_also_escalates) ... ok
+test_minimum_voltage_applies_during_return (tests.test_review_regressions.Item5_ReturnAndSafeStop.test_minimum_voltage_applies_during_return) ... ok
+test_recovery_after_comm_loss_still_needs_reset_and_arm (tests.test_review_regressions.Item5_ReturnAndSafeStop.test_recovery_after_comm_loss_still_needs_reset_and_arm) ... ok
+test_unconfirmed_safe_stop_becomes_fault (tests.test_review_regressions.Item5_ReturnAndSafeStop.test_unconfirmed_safe_stop_becomes_fault) ... ok
+test_before_the_item_is_confirmed_collection_is_cancelled (tests.test_review_regressions.Item6_ObstacleDuringCollect.test_before_the_item_is_confirmed_collection_is_cancelled) ... ok
+test_confirmed_item_finishes_clearing_without_motion (tests.test_review_regressions.Item6_ObstacleDuringCollect.test_confirmed_item_finishes_clearing_without_motion) ... ok
+test_obstacle_that_stays_ends_in_safe_stop (tests.test_review_regressions.Item6_ObstacleDuringCollect.test_obstacle_that_stays_ends_in_safe_stop) ... ok
+test_wings_close_after_the_obstacle_clears (tests.test_review_regressions.Item6_ObstacleDuringCollect.test_wings_close_after_the_obstacle_clears) ... ok
+test_bin_sensor_failure_ends_collection_and_returns (tests.test_review_regressions.UpdatedP5.test_bin_sensor_failure_ends_collection_and_returns) ... ok
+test_bin_sensor_failure_with_return_blocked_stops (tests.test_review_regressions.UpdatedP5.test_bin_sensor_failure_with_return_blocked_stops) ... ok
+test_frozen_sensor_is_caught_by_age (tests.test_review_regressions.UpdatedP5.test_frozen_sensor_is_caught_by_age) ... ok
+test_p6_stops_even_if_p5_did_not_latch_the_fault (tests.test_review_regressions.UpdatedP5.test_p6_stops_even_if_p5_did_not_latch_the_fault) ... ok
+test_preflight_fails_without_bin_or_battery_reading (tests.test_review_regressions.UpdatedP5.test_preflight_fails_without_bin_or_battery_reading) ... ok
+test_recovery_needs_the_sensor_a_reset_and_a_new_arm (tests.test_review_regressions.UpdatedP5.test_recovery_needs_the_sensor_a_reset_and_a_new_arm) ... ok
+test_unknown_battery_forbids_return (tests.test_review_regressions.UpdatedP5.test_unknown_battery_forbids_return) ... ok
+test_unusable_critical_sensor_stops_with_its_name (tests.test_review_regressions.UpdatedP5.test_unusable_critical_sensor_stops_with_its_name) ... ok
+
+----------------------------------------------------------------------
+Ran 102 tests in 31.187s
+
+OK

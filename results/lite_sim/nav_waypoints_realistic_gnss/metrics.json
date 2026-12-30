@@ -1,0 +1,35 @@
+{
+ "scenario": "nav_waypoints_realistic_gnss",
+ "seed": 21,
+ "duration_s": 207.9,
+ "final_nav_state": "COMPLETED",
+ "final_nav_reason": "all waypoints reached",
+ "events": [],
+ "position_rmse_m": 0.717658512542398,
+ "position_max_err_m": 5.259671013140334,
+ "heading_rmse_deg": 1.225237952546827,
+ "time_in_loc_state_s": {
+  "INIT": 0.0,
+  "OK": 208.0,
+  "DEGRADED": 0.0,
+  "LOST": 0.0
+ },
+ "max_surge_m_s": 0.35079979710190273,
+ "battery_used_wh_estimate": 5.746111895329932,
+ "min_true_boundary_margin_m": 5.0,
+ "boundary_violated": false,
+ "closest_true_approach_m": [
+  0.43116309104046024,
+  0.8776113316601625,
+  0.6424236405284158,
+  1.0783571729831896,
+  1.633023806428825
+ ],
+ "tolerance_m": 2.0,
+ "waypoints_within_tolerance_truth": 5,
+ "time_in_nav_state_s": {
+  "NAVIGATING": 197.9,
+  "COMPLETED": 10.1
+ },
+ "wall_time_s": 2.4
+}
