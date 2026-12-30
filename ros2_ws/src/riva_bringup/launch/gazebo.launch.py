@@ -3,7 +3,7 @@
     ros2 launch riva_bringup gazebo.launch.py
     ros2 launch riva_bringup gazebo.launch.py demo:=waypoints
 
-Reuses riva_description (world, xacro, spawn) unchanged. Differences from
+Uses the RIVA pond and configurable vehicle model. Differences from
 riva_description/launch/sim.launch.py, on purpose:
   * riva_teleop_mixer.py is NOT started: it publishes thrust directly and
     would bypass the safety arbiter (two motor controllers).
@@ -13,7 +13,10 @@ riva_description/launch/sim.launch.py, on purpose:
 UNVERIFIED: Gazebo was not run in the design environment. Follow
 docs/validation_plan.md step by step on Ubuntu 24.04 + Jazzy + Harmonic.
 """
+import os
 from launch import LaunchDescription
+from launch.actions import SetEnvironmentVariable
+from launch.substitutions import EnvironmentVariable
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, TimerAction
 from launch.conditions import IfCondition, LaunchConfigurationEquals
 from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
@@ -37,7 +40,8 @@ def generate_launch_description():
         PathJoinSubstitution([FindPackageShare("ros_gz_sim"), "launch", "gz_sim.launch.py"]),
         launch_arguments={"gz_args": ["-r ", PathJoinSubstitution([desc, "worlds", "pond.sdf"])]}.items())
     spawn = IncludeLaunchDescription(PathJoinSubstitution([desc, "launch", "spawn.launch.py"]),
-                                     launch_arguments={"exterior": LaunchConfiguration("exterior")}.items())
+                                     launch_arguments={"exterior": LaunchConfiguration("exterior"),
+                                                       "experimental_added_mass": LaunchConfiguration("experimental_added_mass")}.items())
     demo = Node(package="riva_navigation", executable="send_goal", output="screen",
                 arguments=["waypoints", "6,0 12,6 18,0 12,-5 6,6"],
                 condition=LaunchConfigurationEquals("demo", "waypoints"))
@@ -45,6 +49,11 @@ def generate_launch_description():
         DeclareLaunchArgument("exterior", default_value="false"),
         DeclareLaunchArgument("rviz", default_value="true"),
         DeclareLaunchArgument("demo", default_value="none"),
+        DeclareLaunchArgument("experimental_added_mass", default_value="false",
+                              description="Legacy coefficients can crash physics. For diagnosis only."),
+        SetEnvironmentVariable("GZ_SIM_RESOURCE_PATH", [
+            PathJoinSubstitution([desc, ".."]), os.pathsep,
+            EnvironmentVariable("GZ_SIM_RESOURCE_PATH", default_value="")]),
         world,
         spawn,
         Node(package="ros_gz_bridge", executable="parameter_bridge", output="screen",

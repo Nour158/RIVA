@@ -3,6 +3,7 @@
      base_link = CAD point (700, 0, 0) mm on the keel baseline. Masses: CAD dry estimates (no 10 % contingency). -->
 <robot name="riva" xmlns:xacro="http://www.ros.org/wiki/xacro">
   <xacro:arg name="gazebo" default="false"/>
+  <xacro:arg name="experimental_added_mass" default="false"/>
   <xacro:arg name="oil" default="false"/>
   <xacro:arg name="solar" default="false"/>
   <xacro:arg name="exterior" default="false"/>  <!-- Config B modular exterior -->
@@ -116,7 +117,10 @@
     <gazebo><plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController"><joint_name>wing_stbd_joint</joint_name><topic>wing_stbd/cmd_pos</topic><p_gain>5</p_gain><cmd_max>3.87</cmd_max><cmd_min>-3.87</cmd_min></plugin></gazebo>
     <gazebo><plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController"><joint_name>conveyor_drive_joint</joint_name><topic>conveyor/cmd_vel</topic></plugin></gazebo>
     <gazebo><plugin filename="gz-sim-hydrodynamics-system" name="gz::sim::systems::Hydrodynamics"><link_name>base_link</link_name>
-      <xDotU>-1.9</xDotU><yDotV>-58</yDotV><zDotW>-60</zDotW><kDotP>-0.5</kDotP><mDotQ>-5</mDotQ><nDotR>-9.5</nDotR>
+      <!-- Legacy coefficients reproduced a physics abort. Keep disabled for normal runs. -->
+      <xacro:if value="$(arg experimental_added_mass)">
+        <xDotU>-1.9</xDotU><yDotV>-58</yDotV><zDotW>-60</zDotW><kDotP>-0.5</kDotP><mDotQ>-5</mDotQ><nDotR>-9.5</nDotR>
+      </xacro:if>
       <xUabsU>-83.6</xUabsU><xU>-2</xU><yVabsV>-175</yVabsV><yV>-10</yV><zWabsW>-300</zWabsW><zW>-50</zW>
       <kPabsP>-5</kPabsP><kP>-2</kP><mQabsQ>-20</mQabsQ><mQ>-5</mQ><nRabsR>-13.8</nRabsR><nR>-2</nR></plugin></gazebo>
   </xacro:if>
