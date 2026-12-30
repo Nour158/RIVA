@@ -1,0 +1,303 @@
+{
+ "mode": "SIMULATION",
+ "time_base": "simulated milliseconds",
+ "title": "Scenario C: Bin full, return home",
+ "statistics": {
+  "mission_state": "IDLE",
+  "mission_duration_ms": 20500,
+  "confirmed_collected_items": 0,
+  "state_transitions": 6,
+  "stops_and_faults": 0
+ },
+ "events": [
+  {
+   "seq": 0,
+   "t_ms": 0,
+   "event": "SYSTEM_START",
+   "state": "IDLE",
+   "detail": "Disarmed; waiting for operator",
+   "data": {}
+  },
+  {
+   "seq": 1,
+   "t_ms": 0,
+   "event": "NAV_REQUEST",
+   "state": "IDLE",
+   "detail": "HOLD: startup",
+   "data": {
+    "request_id": 1
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 50,
+   "event": "CONVEYOR_STATE",
+   "state": "IDLE",
+   "detail": "STOPPED",
+   "data": {}
+  },
+  {
+   "seq": 3,
+   "t_ms": 550,
+   "event": "STATE_TRANSITION",
+   "state": "PREFLIGHT",
+   "detail": "IDLE -> PREFLIGHT: operator start",
+   "data": {
+    "source": "IDLE",
+    "target": "PREFLIGHT",
+    "reason": "operator start"
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 550,
+   "event": "OPERATOR_COMMAND",
+   "state": "PREFLIGHT",
+   "detail": "start: accepted",
+   "data": {}
+  },
+  {
+   "seq": 5,
+   "t_ms": 550,
+   "event": "PREFLIGHT_PASSED",
+   "state": "PREFLIGHT",
+   "detail": "waiting for explicit arm",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "t_ms": 1600,
+   "event": "STATE_TRANSITION",
+   "state": "SEARCH",
+   "detail": "PREFLIGHT -> SEARCH: operator armed",
+   "data": {
+    "source": "PREFLIGHT",
+    "target": "SEARCH",
+    "reason": "operator armed"
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 1600,
+   "event": "NAV_REQUEST",
+   "state": "SEARCH",
+   "detail": "SEARCH: operator armed",
+   "data": {
+    "request_id": 2
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 1600,
+   "event": "OPERATOR_COMMAND",
+   "state": "SEARCH",
+   "detail": "arm: accepted",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 3100,
+   "event": "SIMULATION_INJECTION",
+   "state": "SEARCH",
+   "detail": "auto_intake = False",
+   "data": {}
+  },
+  {
+   "seq": 10,
+   "t_ms": 3100,
+   "event": "SIMULATION_INJECTION",
+   "state": "SEARCH",
+   "detail": "waste = True",
+   "data": {}
+  },
+  {
+   "seq": 11,
+   "t_ms": 3600,
+   "event": "TARGET_CONFIRMED",
+   "state": "SEARCH",
+   "detail": "track 0",
+   "data": {
+    "confidence": 0.86,
+    "consecutive_frames": 5
+   }
+  },
+  {
+   "seq": 12,
+   "t_ms": 3600,
+   "event": "STATE_TRANSITION",
+   "state": "APPROACH",
+   "detail": "SEARCH -> APPROACH: persistent target 0",
+   "data": {
+    "source": "SEARCH",
+    "target": "APPROACH",
+    "reason": "persistent target 0"
+   }
+  },
+  {
+   "seq": 13,
+   "t_ms": 3600,
+   "event": "NAV_REQUEST",
+   "state": "APPROACH",
+   "detail": "APPROACH: persistent target 0",
+   "data": {
+    "request_id": 3
+   }
+  },
+  {
+   "seq": 14,
+   "t_ms": 9550,
+   "event": "STATE_TRANSITION",
+   "state": "COLLECT",
+   "detail": "APPROACH -> COLLECT: navigation reports collection ready",
+   "data": {
+    "source": "APPROACH",
+    "target": "COLLECT",
+    "reason": "navigation reports collection ready"
+   }
+  },
+  {
+   "seq": 15,
+   "t_ms": 9550,
+   "event": "NAV_REQUEST",
+   "state": "COLLECT",
+   "detail": "HOLD: wait for wings",
+   "data": {
+    "request_id": 4
+   }
+  },
+  {
+   "seq": 16,
+   "t_ms": 9600,
+   "event": "WINGS_OPEN_REQUESTED",
+   "state": "COLLECT",
+   "detail": "accepted by P5; not yet confirmed",
+   "data": {}
+  },
+  {
+   "seq": 17,
+   "t_ms": 10500,
+   "event": "WINGS_LOCK_CONFIRMED",
+   "state": "COLLECT",
+   "detail": "both open switches and both locks",
+   "data": {}
+  },
+  {
+   "seq": 18,
+   "t_ms": 10550,
+   "event": "CONVEYOR_STATE",
+   "state": "COLLECT",
+   "detail": "RUNNING",
+   "data": {}
+  },
+  {
+   "seq": 19,
+   "t_ms": 10550,
+   "event": "CONVEYOR_CONFIRMED",
+   "state": "COLLECT",
+   "detail": "output 0.6",
+   "data": {}
+  },
+  {
+   "seq": 20,
+   "t_ms": 10550,
+   "event": "NAV_REQUEST",
+   "state": "COLLECT",
+   "detail": "COLLECT: move target into intake",
+   "data": {
+    "request_id": 5
+   }
+  },
+  {
+   "seq": 21,
+   "t_ms": 10550,
+   "event": "SIMULATION_INJECTION",
+   "state": "COLLECT",
+   "detail": "bin_full = True",
+   "data": {}
+  },
+  {
+   "seq": 22,
+   "t_ms": 10600,
+   "event": "CONVEYOR_STATE",
+   "state": "COLLECT",
+   "detail": "STOPPED",
+   "data": {}
+  },
+  {
+   "seq": 23,
+   "t_ms": 10600,
+   "event": "STATE_TRANSITION",
+   "state": "RETURN",
+   "detail": "COLLECT -> RETURN: BIN_FULL",
+   "data": {
+    "source": "COLLECT",
+    "target": "RETURN",
+    "reason": "BIN_FULL"
+   }
+  },
+  {
+   "seq": 24,
+   "t_ms": 10600,
+   "event": "CONVEYOR_STOP_REQUESTED",
+   "state": "RETURN",
+   "detail": "return",
+   "data": {}
+  },
+  {
+   "seq": 25,
+   "t_ms": 10600,
+   "event": "NAV_REQUEST",
+   "state": "RETURN",
+   "detail": "RETURN: BIN_FULL",
+   "data": {
+    "request_id": 6
+   }
+  },
+  {
+   "seq": 26,
+   "t_ms": 10600,
+   "event": "WINGS_CLOSE_REQUESTED",
+   "state": "RETURN",
+   "detail": "accepted by P5",
+   "data": {}
+  },
+  {
+   "seq": 27,
+   "t_ms": 10650,
+   "event": "CONVEYOR_STOP_CONFIRMED",
+   "state": "RETURN",
+   "detail": "zero output reported",
+   "data": {}
+  },
+  {
+   "seq": 28,
+   "t_ms": 22100,
+   "event": "MISSION_COMPLETE",
+   "state": "RETURN",
+   "detail": "home reached and disarmed",
+   "data": {}
+  },
+  {
+   "seq": 29,
+   "t_ms": 22100,
+   "event": "STATE_TRANSITION",
+   "state": "IDLE",
+   "detail": "RETURN -> IDLE: home reached",
+   "data": {
+    "source": "RETURN",
+    "target": "IDLE",
+    "reason": "home reached"
+   }
+  },
+  {
+   "seq": 30,
+   "t_ms": 22100,
+   "event": "NAV_REQUEST",
+   "state": "IDLE",
+   "detail": "HOLD: idle",
+   "data": {
+    "request_id": 7
+   }
+  }
+ ]
+}

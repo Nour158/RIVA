@@ -1,0 +1,45 @@
+mode,seq,t_ms,event,state,detail,data
+SIMULATION,0,0,SYSTEM_START,IDLE,Disarmed; waiting for operator,{}
+SIMULATION,1,0,NAV_REQUEST,IDLE,HOLD: startup,"{""request_id"": 1}"
+SIMULATION,2,50,CONVEYOR_STATE,IDLE,STOPPED,{}
+SIMULATION,3,550,STATE_TRANSITION,PREFLIGHT,IDLE -> PREFLIGHT: operator start,"{""reason"": ""operator start"", ""source"": ""IDLE"", ""target"": ""PREFLIGHT""}"
+SIMULATION,4,550,OPERATOR_COMMAND,PREFLIGHT,start: accepted,{}
+SIMULATION,5,550,PREFLIGHT_PASSED,PREFLIGHT,waiting for explicit arm,{}
+SIMULATION,6,1600,STATE_TRANSITION,SEARCH,PREFLIGHT -> SEARCH: operator armed,"{""reason"": ""operator armed"", ""source"": ""PREFLIGHT"", ""target"": ""SEARCH""}"
+SIMULATION,7,1600,NAV_REQUEST,SEARCH,SEARCH: operator armed,"{""request_id"": 2}"
+SIMULATION,8,1600,OPERATOR_COMMAND,SEARCH,arm: accepted,{}
+SIMULATION,9,3100,SIMULATION_INJECTION,SEARCH,auto_intake = False,{}
+SIMULATION,10,3100,SIMULATION_INJECTION,SEARCH,waste = True,{}
+SIMULATION,11,3600,TARGET_CONFIRMED,SEARCH,track 0,"{""confidence"": 0.86, ""consecutive_frames"": 5}"
+SIMULATION,12,3600,STATE_TRANSITION,APPROACH,SEARCH -> APPROACH: persistent target 0,"{""reason"": ""persistent target 0"", ""source"": ""SEARCH"", ""target"": ""APPROACH""}"
+SIMULATION,13,3600,NAV_REQUEST,APPROACH,APPROACH: persistent target 0,"{""request_id"": 3}"
+SIMULATION,14,9550,STATE_TRANSITION,COLLECT,APPROACH -> COLLECT: navigation reports collection ready,"{""reason"": ""navigation reports collection ready"", ""source"": ""APPROACH"", ""target"": ""COLLECT""}"
+SIMULATION,15,9550,NAV_REQUEST,COLLECT,HOLD: wait for wings,"{""request_id"": 4}"
+SIMULATION,16,9600,WINGS_OPEN_REQUESTED,COLLECT,accepted by P5; not yet confirmed,{}
+SIMULATION,17,10500,WINGS_LOCK_CONFIRMED,COLLECT,both open switches and both locks,{}
+SIMULATION,18,10550,CONVEYOR_STATE,COLLECT,RUNNING,{}
+SIMULATION,19,10550,CONVEYOR_CONFIRMED,COLLECT,output 0.6,{}
+SIMULATION,20,10550,NAV_REQUEST,COLLECT,COLLECT: move target into intake,"{""request_id"": 5}"
+SIMULATION,21,10850,SIMULATION_INJECTION,COLLECT,estop = True,{}
+SIMULATION,22,10900,CONVEYOR_STATE,COLLECT,STOPPED,{}
+SIMULATION,23,10900,STATE_TRANSITION,FAULT,COLLECT -> FAULT: P5 fault: ESTOP,"{""reason"": ""P5 fault: ESTOP"", ""source"": ""COLLECT"", ""target"": ""FAULT""}"
+SIMULATION,24,10900,FAULT_ENTERED,FAULT,P5 fault: ESTOP,{}
+SIMULATION,25,10900,NAV_REQUEST,FAULT,HOLD: P5 fault: ESTOP,"{""request_id"": 6}"
+SIMULATION,26,10900,OPERATOR_ASSISTANCE_REQUESTED,FAULT,P5 fault: ESTOP,{}
+SIMULATION,27,10900,NEUTRAL_CONFIRMED,FAULT,P5 reports disarmed and zero outputs,{}
+SIMULATION,28,10950,P5_REJECTED,FAULT,reset: FAULT_STILL_PRESENT,{}
+SIMULATION,29,10950,OPERATOR_REFUSED,FAULT,reset: refused (P5 reset: FAULT_STILL_PRESENT),{}
+SIMULATION,30,11100,SIMULATION_INJECTION,FAULT,estop = False,{}
+SIMULATION,31,14150,STATE_TRANSITION,IDLE,FAULT -> IDLE: operator reset; still disarmed,"{""reason"": ""operator reset; still disarmed"", ""source"": ""FAULT"", ""target"": ""IDLE""}"
+SIMULATION,32,14150,NAV_REQUEST,IDLE,HOLD: idle,"{""request_id"": 7}"
+SIMULATION,33,14150,OPERATOR_COMMAND,IDLE,reset: accepted,{}
+SIMULATION,34,17150,STATE_TRANSITION,PREFLIGHT,IDLE -> PREFLIGHT: operator start,"{""reason"": ""operator start"", ""source"": ""IDLE"", ""target"": ""PREFLIGHT""}"
+SIMULATION,35,17150,OPERATOR_COMMAND,PREFLIGHT,start: accepted,{}
+SIMULATION,36,17150,PREFLIGHT_PASSED,PREFLIGHT,waiting for explicit arm,{}
+SIMULATION,37,17650,STATE_TRANSITION,SEARCH,PREFLIGHT -> SEARCH: operator armed,"{""reason"": ""operator armed"", ""source"": ""PREFLIGHT"", ""target"": ""SEARCH""}"
+SIMULATION,38,17650,NAV_REQUEST,SEARCH,SEARCH: operator armed,"{""request_id"": 8}"
+SIMULATION,39,17650,OPERATOR_COMMAND,SEARCH,arm: accepted,{}
+SIMULATION,40,17650,WINGS_CLOSE_REQUESTED,SEARCH,accepted by P5,{}
+SIMULATION,41,18100,TARGET_CONFIRMED,SEARCH,track 0,"{""confidence"": 0.86, ""consecutive_frames"": 5}"
+SIMULATION,42,18100,STATE_TRANSITION,APPROACH,SEARCH -> APPROACH: persistent target 0,"{""reason"": ""persistent target 0"", ""source"": ""SEARCH"", ""target"": ""APPROACH""}"
+SIMULATION,43,18100,NAV_REQUEST,APPROACH,APPROACH: persistent target 0,"{""request_id"": 9}"

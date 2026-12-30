@@ -1,0 +1,32 @@
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#3FB8AE"
+backgroundColor = "#14273A"
+secondaryBackgroundColor = "#1C3449"
+textColor = "#E6EEF4"
+borderColor = "#34526B"
+baseRadius = "8px"
+font = "Barlow"
+headingFont = "Barlow"
+
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-latin-400-normal.woff2"
+weight = 400
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-latin-500-normal.woff2"
+weight = 500
+[[theme.fontFaces]]
+family = "Barlow"
+url = "app/static/barlow-latin-600-normal.woff2"
+weight = 600

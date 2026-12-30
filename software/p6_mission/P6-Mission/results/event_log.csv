@@ -1,0 +1,29 @@
+mode,seq,t_ms,event,state,detail,data
+SIMULATION,0,0,SYSTEM_START,IDLE,Disarmed; waiting for operator,{}
+SIMULATION,1,0,NAV_REQUEST,IDLE,HOLD: startup,"{""request_id"": 1}"
+SIMULATION,2,50,CONVEYOR_STATE,IDLE,STOPPED,{}
+SIMULATION,3,550,STATE_TRANSITION,PREFLIGHT,IDLE -> PREFLIGHT: operator start,"{""reason"": ""operator start"", ""source"": ""IDLE"", ""target"": ""PREFLIGHT""}"
+SIMULATION,4,550,OPERATOR_COMMAND,PREFLIGHT,start: accepted,{}
+SIMULATION,5,550,PREFLIGHT_PASSED,PREFLIGHT,waiting for explicit arm,{}
+SIMULATION,6,1600,STATE_TRANSITION,SEARCH,PREFLIGHT -> SEARCH: operator armed,"{""reason"": ""operator armed"", ""source"": ""PREFLIGHT"", ""target"": ""SEARCH""}"
+SIMULATION,7,1600,NAV_REQUEST,SEARCH,SEARCH: operator armed,"{""request_id"": 2}"
+SIMULATION,8,1600,OPERATOR_COMMAND,SEARCH,arm: accepted,{}
+SIMULATION,9,3100,SIMULATION_INJECTION,SEARCH,waste = True,{}
+SIMULATION,10,3600,TARGET_CONFIRMED,SEARCH,track 0,"{""confidence"": 0.86, ""consecutive_frames"": 5}"
+SIMULATION,11,3600,STATE_TRANSITION,APPROACH,SEARCH -> APPROACH: persistent target 0,"{""reason"": ""persistent target 0"", ""source"": ""SEARCH"", ""target"": ""APPROACH""}"
+SIMULATION,12,3600,NAV_REQUEST,APPROACH,APPROACH: persistent target 0,"{""request_id"": 3}"
+SIMULATION,13,9550,STATE_TRANSITION,COLLECT,APPROACH -> COLLECT: navigation reports collection ready,"{""reason"": ""navigation reports collection ready"", ""source"": ""APPROACH"", ""target"": ""COLLECT""}"
+SIMULATION,14,9550,NAV_REQUEST,COLLECT,HOLD: wait for wings,"{""request_id"": 4}"
+SIMULATION,15,9600,WINGS_OPEN_REQUESTED,COLLECT,accepted by P5; not yet confirmed,{}
+SIMULATION,16,10500,WINGS_LOCK_CONFIRMED,COLLECT,both open switches and both locks,{}
+SIMULATION,17,10550,CONVEYOR_STATE,COLLECT,RUNNING,{}
+SIMULATION,18,10550,CONVEYOR_CONFIRMED,COLLECT,output 0.6,{}
+SIMULATION,19,10550,NAV_REQUEST,COLLECT,COLLECT: move target into intake,"{""request_id"": 5}"
+SIMULATION,20,12500,COLLECTION_CONFIRMED,COLLECT,total 1,"{""event_id"": ""intake-item-0""}"
+SIMULATION,21,12500,NAV_REQUEST,COLLECT,HOLD: clear conveyor,"{""request_id"": 6}"
+SIMULATION,22,13000,STATE_TRANSITION,SEARCH,COLLECT -> SEARCH: item collected,"{""reason"": ""item collected"", ""source"": ""COLLECT"", ""target"": ""SEARCH""}"
+SIMULATION,23,13000,CONVEYOR_STOP_REQUESTED,SEARCH,search,{}
+SIMULATION,24,13000,NAV_REQUEST,SEARCH,SEARCH: item collected,"{""request_id"": 7}"
+SIMULATION,25,13000,WINGS_CLOSE_REQUESTED,SEARCH,accepted by P5,{}
+SIMULATION,26,13050,CONVEYOR_STATE,SEARCH,STOPPED,{}
+SIMULATION,27,13050,CONVEYOR_STOP_CONFIRMED,SEARCH,zero output reported,{}

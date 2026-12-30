@@ -1,0 +1,177 @@
+{
+ "mode": "SIMULATION",
+ "time_base": "simulated milliseconds",
+ "title": "Scenario B: Target lost during approach",
+ "statistics": {
+  "mission_state": "SEARCH",
+  "mission_duration_ms": 6150,
+  "confirmed_collected_items": 0,
+  "state_transitions": 4,
+  "stops_and_faults": 0
+ },
+ "events": [
+  {
+   "seq": 0,
+   "t_ms": 0,
+   "event": "SYSTEM_START",
+   "state": "IDLE",
+   "detail": "Disarmed; waiting for operator",
+   "data": {}
+  },
+  {
+   "seq": 1,
+   "t_ms": 0,
+   "event": "NAV_REQUEST",
+   "state": "IDLE",
+   "detail": "HOLD: startup",
+   "data": {
+    "request_id": 1
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 50,
+   "event": "CONVEYOR_STATE",
+   "state": "IDLE",
+   "detail": "STOPPED",
+   "data": {}
+  },
+  {
+   "seq": 3,
+   "t_ms": 550,
+   "event": "STATE_TRANSITION",
+   "state": "PREFLIGHT",
+   "detail": "IDLE -> PREFLIGHT: operator start",
+   "data": {
+    "source": "IDLE",
+    "target": "PREFLIGHT",
+    "reason": "operator start"
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 550,
+   "event": "OPERATOR_COMMAND",
+   "state": "PREFLIGHT",
+   "detail": "start: accepted",
+   "data": {}
+  },
+  {
+   "seq": 5,
+   "t_ms": 550,
+   "event": "PREFLIGHT_PASSED",
+   "state": "PREFLIGHT",
+   "detail": "waiting for explicit arm",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "t_ms": 1600,
+   "event": "STATE_TRANSITION",
+   "state": "SEARCH",
+   "detail": "PREFLIGHT -> SEARCH: operator armed",
+   "data": {
+    "source": "PREFLIGHT",
+    "target": "SEARCH",
+    "reason": "operator armed"
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 1600,
+   "event": "NAV_REQUEST",
+   "state": "SEARCH",
+   "detail": "SEARCH: operator armed",
+   "data": {
+    "request_id": 2
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 1600,
+   "event": "OPERATOR_COMMAND",
+   "state": "SEARCH",
+   "detail": "arm: accepted",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 3100,
+   "event": "SIMULATION_INJECTION",
+   "state": "SEARCH",
+   "detail": "waste = True",
+   "data": {}
+  },
+  {
+   "seq": 10,
+   "t_ms": 3600,
+   "event": "TARGET_CONFIRMED",
+   "state": "SEARCH",
+   "detail": "track 0",
+   "data": {
+    "confidence": 0.86,
+    "consecutive_frames": 5
+   }
+  },
+  {
+   "seq": 11,
+   "t_ms": 3600,
+   "event": "STATE_TRANSITION",
+   "state": "APPROACH",
+   "detail": "SEARCH -> APPROACH: persistent target 0",
+   "data": {
+    "source": "SEARCH",
+    "target": "APPROACH",
+    "reason": "persistent target 0"
+   }
+  },
+  {
+   "seq": 12,
+   "t_ms": 3600,
+   "event": "NAV_REQUEST",
+   "state": "APPROACH",
+   "detail": "APPROACH: persistent target 0",
+   "data": {
+    "request_id": 3
+   }
+  },
+  {
+   "seq": 13,
+   "t_ms": 5100,
+   "event": "SIMULATION_INJECTION",
+   "state": "APPROACH",
+   "detail": "target_loss = True",
+   "data": {}
+  },
+  {
+   "seq": 14,
+   "t_ms": 5750,
+   "event": "TARGET_LOST",
+   "state": "APPROACH",
+   "detail": "track 0",
+   "data": {}
+  },
+  {
+   "seq": 15,
+   "t_ms": 5750,
+   "event": "STATE_TRANSITION",
+   "state": "SEARCH",
+   "detail": "APPROACH -> SEARCH: approach cancelled: target lost",
+   "data": {
+    "source": "APPROACH",
+    "target": "SEARCH",
+    "reason": "approach cancelled: target lost"
+   }
+  },
+  {
+   "seq": 16,
+   "t_ms": 5750,
+   "event": "NAV_REQUEST",
+   "state": "SEARCH",
+   "detail": "SEARCH: approach cancelled: target lost",
+   "data": {
+    "request_id": 4
+   }
+  }
+ ]
+}

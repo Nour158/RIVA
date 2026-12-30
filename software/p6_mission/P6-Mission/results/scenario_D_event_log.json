@@ -1,0 +1,168 @@
+{
+ "mode": "SIMULATION",
+ "time_base": "simulated milliseconds",
+ "title": "Scenario D: GPS failure, unsafe return rejected",
+ "statistics": {
+  "mission_state": "SAFE_STOP",
+  "mission_duration_ms": 3550,
+  "confirmed_collected_items": 0,
+  "state_transitions": 3,
+  "stops_and_faults": 1
+ },
+ "events": [
+  {
+   "seq": 0,
+   "t_ms": 0,
+   "event": "SYSTEM_START",
+   "state": "IDLE",
+   "detail": "Disarmed; waiting for operator",
+   "data": {}
+  },
+  {
+   "seq": 1,
+   "t_ms": 0,
+   "event": "NAV_REQUEST",
+   "state": "IDLE",
+   "detail": "HOLD: startup",
+   "data": {
+    "request_id": 1
+   }
+  },
+  {
+   "seq": 2,
+   "t_ms": 50,
+   "event": "CONVEYOR_STATE",
+   "state": "IDLE",
+   "detail": "STOPPED",
+   "data": {}
+  },
+  {
+   "seq": 3,
+   "t_ms": 550,
+   "event": "STATE_TRANSITION",
+   "state": "PREFLIGHT",
+   "detail": "IDLE -> PREFLIGHT: operator start",
+   "data": {
+    "source": "IDLE",
+    "target": "PREFLIGHT",
+    "reason": "operator start"
+   }
+  },
+  {
+   "seq": 4,
+   "t_ms": 550,
+   "event": "OPERATOR_COMMAND",
+   "state": "PREFLIGHT",
+   "detail": "start: accepted",
+   "data": {}
+  },
+  {
+   "seq": 5,
+   "t_ms": 550,
+   "event": "PREFLIGHT_PASSED",
+   "state": "PREFLIGHT",
+   "detail": "waiting for explicit arm",
+   "data": {}
+  },
+  {
+   "seq": 6,
+   "t_ms": 1600,
+   "event": "STATE_TRANSITION",
+   "state": "SEARCH",
+   "detail": "PREFLIGHT -> SEARCH: operator armed",
+   "data": {
+    "source": "PREFLIGHT",
+    "target": "SEARCH",
+    "reason": "operator armed"
+   }
+  },
+  {
+   "seq": 7,
+   "t_ms": 1600,
+   "event": "NAV_REQUEST",
+   "state": "SEARCH",
+   "detail": "SEARCH: operator armed",
+   "data": {
+    "request_id": 2
+   }
+  },
+  {
+   "seq": 8,
+   "t_ms": 1600,
+   "event": "OPERATOR_COMMAND",
+   "state": "SEARCH",
+   "detail": "arm: accepted",
+   "data": {}
+  },
+  {
+   "seq": 9,
+   "t_ms": 5100,
+   "event": "SIMULATION_INJECTION",
+   "state": "SEARCH",
+   "detail": "gps_loss = True",
+   "data": {}
+  },
+  {
+   "seq": 10,
+   "t_ms": 5150,
+   "event": "RETURN_REJECTED",
+   "state": "SEARCH",
+   "detail": "LOCALIZATION_LOST; blocked by LOCALIZATION_LOST",
+   "data": {}
+  },
+  {
+   "seq": 11,
+   "t_ms": 5150,
+   "event": "STATE_TRANSITION",
+   "state": "SAFE_STOP",
+   "detail": "SEARCH -> SAFE_STOP: LOCALIZATION_LOST",
+   "data": {
+    "source": "SEARCH",
+    "target": "SAFE_STOP",
+    "reason": "LOCALIZATION_LOST"
+   }
+  },
+  {
+   "seq": 12,
+   "t_ms": 5150,
+   "event": "SAFE_STOP_ENTERED",
+   "state": "SAFE_STOP",
+   "detail": "LOCALIZATION_LOST",
+   "data": {}
+  },
+  {
+   "seq": 13,
+   "t_ms": 5150,
+   "event": "NAV_REQUEST",
+   "state": "SAFE_STOP",
+   "detail": "HOLD: LOCALIZATION_LOST",
+   "data": {
+    "request_id": 3
+   }
+  },
+  {
+   "seq": 14,
+   "t_ms": 5150,
+   "event": "OPERATOR_ASSISTANCE_REQUESTED",
+   "state": "SAFE_STOP",
+   "detail": "LOCALIZATION_LOST",
+   "data": {}
+  },
+  {
+   "seq": 15,
+   "t_ms": 5150,
+   "event": "NEUTRAL_CONFIRMED",
+   "state": "SAFE_STOP",
+   "detail": "P5 reports disarmed and zero outputs",
+   "data": {}
+  },
+  {
+   "seq": 16,
+   "t_ms": 5650,
+   "event": "SIMULATION_INJECTION",
+   "state": "SAFE_STOP",
+   "detail": "gps_loss = False",
+   "data": {}
+  }
+ ]
+}

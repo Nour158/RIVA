@@ -1,0 +1,43 @@
+{
+ "mode": "SIMULATION",
+ "title": "Scenario C: Bin full, return home",
+ "duration_ms": 22100,
+ "inputs": [
+  {
+   "t_ms": 500,
+   "type": "operator",
+   "name": "start",
+   "args": {}
+  },
+  {
+   "t_ms": 1550,
+   "type": "operator",
+   "name": "arm",
+   "args": {}
+  },
+  {
+   "t_ms": 3100,
+   "type": "inject",
+   "name": "auto_intake",
+   "args": {
+    "value": false
+   }
+  },
+  {
+   "t_ms": 3100,
+   "type": "inject",
+   "name": "waste",
+   "args": {
+    "value": true
+   }
+  },
+  {
+   "t_ms": 10550,
+   "type": "inject",
+   "name": "bin_full",
+   "args": {
+    "value": true
+   }
+  }
+ ]
+}

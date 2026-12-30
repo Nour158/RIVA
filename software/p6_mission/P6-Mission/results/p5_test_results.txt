@@ -1,0 +1,77 @@
+SIMULATION ONLY. Jaslim's own P5 test suite, rerun unchanged from his P5-Embedded package.
+
+test_01_disarmed_startup (test_core.TestP5.test_01_disarmed_startup) ... ok
+test_02_valid_command_and_local_limit (test_core.TestP5.test_02_valid_command_and_local_limit) ... ok
+test_03_invalid_command (test_core.TestP5.test_03_invalid_command) ... ok
+test_04_out_of_range_and_bool (test_core.TestP5.test_04_out_of_range_and_bool) ... ok
+test_05_corrupted_crc (test_core.TestP5.test_05_corrupted_crc) ... ok
+test_06_duplicate_sequence (test_core.TestP5.test_06_duplicate_sequence) ... ok
+test_07_missing_heartbeat (test_core.TestP5.test_07_missing_heartbeat) ... ok
+test_08_stale_and_future_command (test_core.TestP5.test_08_stale_and_future_command) ... ok
+test_09_wing_motion_timeout (test_core.TestP5.test_09_wing_motion_timeout) ... ok
+test_10_conflicting_switches (test_core.TestP5.test_10_conflicting_switches) ... ok
+test_11_failed_wing_lock (test_core.TestP5.test_11_failed_wing_lock) ... ok
+test_12_successful_wing_open_and_close (test_core.TestP5.test_12_successful_wing_open_and_close) ... ok
+test_13_conveyor_jam_bounded_pause (test_core.TestP5.test_13_conveyor_jam_bounded_pause) ... ok
+test_14_exhausted_recovery_attempts (test_core.TestP5.test_14_exhausted_recovery_attempts) ... ok
+test_15_full_bin (test_core.TestP5.test_15_full_bin) ... ok
+test_16_low_battery (test_core.TestP5.test_16_low_battery) ... ok
+test_17_leak (test_core.TestP5.test_17_leak) ... ok
+test_18_emergency_stop (test_core.TestP5.test_18_emergency_stop) ... ok
+test_19_manual_override (test_core.TestP5.test_19_manual_override) ... ok
+test_20_safe_reset (test_core.TestP5.test_20_safe_reset) ... ok
+test_21_propulsion_command_timeout (test_core.TestP5.test_21_propulsion_command_timeout) ... ok
+test_22_forward_only (test_core.TestP5.test_22_forward_only) ... ok
+test_23_reconnect_rejects_old_session (test_core.TestP5.test_23_reconnect_rejects_old_session) ... ok
+test_24_serial_fragmentation_and_multiple_frames (test_core.TestP5.test_24_serial_fragmentation_and_multiple_frames) ... ok
+test_25_malformed_and_oversized_frame (test_core.TestP5.test_25_malformed_and_oversized_frame) ... ok
+test_26_overcurrent_and_driver_fault (test_core.TestP5.test_26_overcurrent_and_driver_fault) ... ok
+test_27_wings_not_ready_interlock (test_core.TestP5.test_27_wings_not_ready_interlock) ... ok
+test_28_reverse_only_if_supported (test_core.TestP5.test_28_reverse_only_if_supported) ... ok
+test_29_conveyor_command_timeout (test_core.TestP5.test_29_conveyor_command_timeout) ... ok
+test_30_unlock_timeout (test_core.TestP5.test_30_unlock_timeout) ... ok
+test_31_disarm_neutral_shutdown (test_core.TestP5.test_31_disarm_neutral_shutdown) ... ok
+test_32_hard_conveyor_overcurrent (test_core.TestP5.test_32_hard_conveyor_overcurrent) ... ok
+test_33_wrong_version (test_core.TestP5.test_33_wrong_version) ... ok
+test_34_lock_loss (test_core.TestP5.test_34_lock_loss) ... ok
+test_35_no_auto_restart_after_disconnect (test_core.TestP5.test_35_no_auto_restart_after_disconnect) ... ok
+test_36_wing_stop_and_current_fault (test_core.TestP5.test_36_wing_stop_and_current_fault) ... ok
+test_37_close_stops_conveyor_before_unlock (test_core.TestP5.test_37_close_stops_conveyor_before_unlock) ... ok
+test_38_stale_session_fault_reset_requires_heartbeats (test_core.TestP5.test_38_stale_session_fault_reset_requires_heartbeats) ... ok
+test_39_huge_numeric_value_rejected (test_core.TestP5.test_39_huge_numeric_value_rejected) ... ok
+test_40_repeated_wing_commands_cannot_extend_timeout (test_core.TestP5.test_40_repeated_wing_commands_cannot_extend_timeout) ... ok
+test_41_nan_battery_safe_serial (test_core.TestP5EdgeCases.test_41_nan_battery_safe_serial) ... ok
+test_42_infinite_currents_safe_serial (test_core.TestP5EdgeCases.test_42_infinite_currents_safe_serial) ... ok
+test_43_json_telemetry_multiple_bad_values (test_core.TestP5EdgeCases.test_43_json_telemetry_multiple_bad_values) ... ok
+test_44_invalid_estop (test_core.TestP5EdgeCases.test_44_invalid_estop) ... ok
+test_45_invalid_leak (test_core.TestP5EdgeCases.test_45_invalid_leak) ... ok
+test_46_invalid_driver_fault (test_core.TestP5EdgeCases.test_46_invalid_driver_fault) ... ok
+test_47_strict_boolean_types (test_core.TestP5EdgeCases.test_47_strict_boolean_types) ... ok
+test_48_invalid_wing_limit_switches (test_core.TestP5EdgeCases.test_48_invalid_wing_limit_switches) ... ok
+test_49_invalid_wing_mechanical_lock (test_core.TestP5EdgeCases.test_49_invalid_wing_mechanical_lock) ... ok
+test_50_missing_wing_sensor_group (test_core.TestP5EdgeCases.test_50_missing_wing_sensor_group) ... ok
+test_51_unknown_bin_before_start (test_core.TestP5EdgeCases.test_51_unknown_bin_before_start) ... ok
+test_52_bin_invalid_during_operation (test_core.TestP5EdgeCases.test_52_bin_invalid_during_operation) ... ok
+test_53_no_auto_restart_after_bin_recovery (test_core.TestP5EdgeCases.test_53_no_auto_restart_after_bin_recovery) ... ok
+test_54_bin_invalid_cancels_jam_recovery (test_core.TestP5EdgeCases.test_54_bin_invalid_cancels_jam_recovery) ... ok
+test_55_opening_deadline_before_at_after (test_core.TestP5EdgeCases.test_55_opening_deadline_before_at_after) ... ok
+test_56_closing_deadline_before_at_after (test_core.TestP5EdgeCases.test_56_closing_deadline_before_at_after) ... ok
+test_57_locking_deadline_before_at_after (test_core.TestP5EdgeCases.test_57_locking_deadline_before_at_after) ... ok
+test_58_unlock_close_deadline_before_at_after (test_core.TestP5EdgeCases.test_58_unlock_close_deadline_before_at_after) ... ok
+test_59_unlock_open_deadline_before_at_after (test_core.TestP5EdgeCases.test_59_unlock_open_deadline_before_at_after) ... ok
+test_60_stale_critical_sensor_all_channels (test_core.TestP5EdgeCases.test_60_stale_critical_sensor_all_channels) ... ok
+test_61_fresh_updates_keep_channel_valid (test_core.TestP5EdgeCases.test_61_fresh_updates_keep_channel_valid) ... ok
+test_62_invalid_timestamp_and_declared_validity (test_core.TestP5EdgeCases.test_62_invalid_timestamp_and_declared_validity) ... ok
+test_63_stale_bin_cancels_conveyor_and_needs_new_request (test_core.TestP5EdgeCases.test_63_stale_bin_cancels_conveyor_and_needs_new_request) ... ok
+test_64_critical_recovery_requires_reset_rearm_new_request (test_core.TestP5EdgeCases.test_64_critical_recovery_requires_reset_rearm_new_request) ... ok
+test_65_malformed_transport_during_sensor_fault (test_core.TestP5EdgeCases.test_65_malformed_transport_during_sensor_fault) ... ok
+test_66_large_finite_measurements_fit_frame (test_core.TestP5EdgeCases.test_66_large_finite_measurements_fit_frame) ... ok
+test_67_negative_or_non_numeric_readings (test_core.TestP5EdgeCases.test_67_negative_or_non_numeric_readings) ... ok
+test_68_invalid_critical_prevents_arm (test_core.TestP5EdgeCases.test_68_invalid_critical_prevents_arm) ... ok
+test_69_future_timestamp_does_not_self_heal (test_core.TestP5EdgeCases.test_69_future_timestamp_does_not_self_heal) ... ok
+test_70_declared_invalid_bin_does_not_enable_conveyor (test_core.TestP5EdgeCases.test_70_declared_invalid_bin_does_not_enable_conveyor) ... ok
+
+----------------------------------------------------------------------
+Ran 70 tests in 0.138s
+
+OK
